@@ -1,0 +1,44 @@
+{
+  "action": "bench",
+  "detector": "weights/r32dw-6e-detector.pt",
+  "detector_sha256": "391a5da507267ca1d77f6eb3bc3485a06ca391dbf97f4ae8de3321b26e5def98",
+  "query_sha256": "43e4d87f57dc97e1c399829f3d5ea4fa75340957108f09b26bd85849611869b4",
+  "split": "VisDrone2019-DET-val",
+  "inputs": 160,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 500,
+  "tiles": [
+    8
+  ],
+  "thresholds": [
+    0.18
+  ],
+  "dense_fallback": 1.0,
+  "tile_batch_multiple": 32,
+  "timing_only": true,
+  "warmup": 24,
+  "result": {
+    "dense": {
+      "latency_ms": {
+        "mean": 16.43792624999989,
+        "p50": 15.815649999999515,
+        "p95": 21.305665000000033
+      }
+    },
+    "sparse": {
+      "latency_ms": {
+        "mean": 22.706230625000035,
+        "p50": 18.625400000000347,
+        "p95": 25.213220000000366
+      },
+      "block_fraction": {
+        "mean": 0.1560625,
+        "p50": 0.14375,
+        "p95": 0.31037499999999985
+      },
+      "fallbacks": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Tested local runtime: Python 3.9.25, CUDA 12.6. Install the appropriate torch build first.
+torch==2.8.0
+torchvision==0.23.0
+# Preserve the exact framework checkout used to validate the portable sparse implementation.
+ultralytics @ git+https://github.com/a416z/ultralytics-main.git@d67aaaacd79822d93f775454ea10b9e3a272d5d3
+numpy==2.0.2
+opencv-python==5.0.0.93
+Pillow==11.3.0
+PyYAML==6.0.3
+pycocotools==2.0.11

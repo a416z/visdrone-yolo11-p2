@@ -1,0 +1,13 @@
+{
+  "train": {
+    "images": 6471,
+    "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+  },
+  "val": {
+    "images": 548,
+    "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+  },
+  "test-dev": {
+    "images": 1610
+  }
+}

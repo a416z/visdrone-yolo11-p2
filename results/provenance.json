@@ -1,0 +1,23 @@
+{
+  "source_experiment": "yolo11-p2-standard-20261202",
+  "archived_protocol": "results/formal/protocol.json",
+  "model_builder_original_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+  "sparse_bundle": "YOLO11_P2_\u67e5\u8be2\u4e0e\u5206\u5757\u63a8\u7406_\u4ee3\u7801\u5305.zip",
+  "source_sha256": {
+    "study.py": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+    "score.py": "142447a16dcf60f99c1d5fb9bc28d50c5445c356694916d66ee4c489f90da2c8",
+    "visdrone_ignore.py": "d2b6b484685c6e7d7a0247749bb8534a8b0d87612e2615c814970c2cfe5fdeb7"
+  },
+  "sparse_source_sha256": {
+    "r32dw-6e-val-bench16.json": "078b68d6db3cd1b2d9cb846f9afbf51b3f0af4551f210eb7fa8aa96e7351cc53",
+    "r32dw-6e-val-bench8.json": "42874ab74a90f55510777411da180a10979635c9a8d19cee071be4268da89cb7",
+    "r32dw-6e-val-scan.json": "19476c6ac2dd6412a25dc3f731573f2ea44214671549258ae4d754aa812ed457",
+    "r32dw-6e-val-timing-bucket32.json": "308f253093386425c4b3a828122d22a20425b37bc569e027afcd815140affd0e",
+    "r32dw-6e-val-timing-dynamic.json": "c65adbf741468bf67a4ad7731c4336029e1ac5b09e69349e2d5647b775dac4bb"
+  },
+  "publication_changes": [
+    "Sparse result detector/split paths normalized; measurements preserved.",
+    "Model builder extracted and parameterized; all five state_dicts matched the original builder exactly in the local runtime.",
+    "Shared scoring extracted unchanged; sparse imports converted to a standalone package."
+  ]
+}

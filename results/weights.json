@@ -1,0 +1,28 @@
+{
+  "release_assets": [
+    {
+      "filename": "r32dw-6e-detector.pt",
+      "sha256": "391a5da507267ca1d77f6eb3bc3485a06ca391dbf97f4ae8de3321b26e5def98",
+      "bytes": 5616670,
+      "release_tag": "v0.1.0",
+      "scope": "local six-epoch R32DW detector experiment"
+    },
+    {
+      "filename": "r32dw-6e-query.pt",
+      "sha256": "43e4d87f57dc97e1c399829f3d5ea4fa75340957108f09b26bd85849611869b4",
+      "bytes": 7705,
+      "release_tag": "v0.1.0",
+      "scope": "local six-epoch R32DW detector experiment"
+    }
+  ],
+  "formal_epoch100_weights": {
+    "included": false,
+    "sha256": {
+      "B0": "325641f75eed515d3b6ff2088b1924d333aa1397217bf12853ee5f637575078c",
+      "P2": "be965c9556b364bfe517d36fb1e4523d2ef215060c5f8e9d203db04bcfb79e12",
+      "R32": "0d6e126eb2231105fc0d12535d0985529d9484fc58933192f873d79d750dc3ff",
+      "R32DW": "b0ee3c3b513a66a1f51fc959d231c4fba32fd9b6fc4c2523f66aa64cc041e474",
+      "PPT": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789"
+    }
+  }
+}

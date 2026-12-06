@@ -1,0 +1,176 @@
+{
+  "action": "scan",
+  "detector": "weights/r32dw-6e-detector.pt",
+  "detector_sha256": "391a5da507267ca1d77f6eb3bc3485a06ca391dbf97f4ae8de3321b26e5def98",
+  "query_sha256": "43e4d87f57dc97e1c399829f3d5ea4fa75340957108f09b26bd85849611869b4",
+  "split": "VisDrone2019-DET-val",
+  "inputs": 548,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 500,
+  "tiles": [
+    8,
+    16
+  ],
+  "thresholds": [
+    0.12,
+    0.18,
+    0.24,
+    0.3,
+    0.36,
+    0.48
+  ],
+  "dense_fallback": 1.0,
+  "result": {
+    "small_gt": 26441,
+    "dense_hits": 12015,
+    "p2_only_count": 5000,
+    "settings": {
+      "8/0.12": {
+        "tile": 8,
+        "threshold": 0.12,
+        "retained": 4999,
+        "block_fraction": {
+          "mean": 0.24852645412311775,
+          "p50": 0.24249999225139618,
+          "p95": 0.39162498414516445
+        },
+        "p2_only_retention": 0.9998,
+        "small_recall50": 0.4543701070307477
+      },
+      "8/0.18": {
+        "tile": 8,
+        "threshold": 0.18,
+        "retained": 4985,
+        "block_fraction": {
+          "mean": 0.18155109062603927,
+          "p50": 0.1824999898672104,
+          "p95": 0.3174999952316284
+        },
+        "p2_only_retention": 0.997,
+        "small_recall50": 0.453878446352256
+      },
+      "8/0.24": {
+        "tile": 8,
+        "threshold": 0.24,
+        "retained": 4957,
+        "block_fraction": {
+          "mean": 0.14832572654453888,
+          "p50": 0.1525000035762787,
+          "p95": 0.2775000035762787
+        },
+        "p2_only_retention": 0.9914,
+        "small_recall50": 0.4528951249952725
+      },
+      "8/0.3": {
+        "tile": 8,
+        "threshold": 0.3,
+        "retained": 4887,
+        "block_fraction": {
+          "mean": 0.1253147779710686,
+          "p50": 0.1237499974668026,
+          "p95": 0.23412500023841853
+        },
+        "p2_only_retention": 0.9774,
+        "small_recall50": 0.4504746416550055
+      },
+      "8/0.36": {
+        "tile": 8,
+        "threshold": 0.36,
+        "retained": 4785,
+        "block_fraction": {
+          "mean": 0.10682937672980347,
+          "p50": 0.10499999672174454,
+          "p95": 0.20749999582767487
+        },
+        "p2_only_retention": 0.957,
+        "small_recall50": 0.44778941794939675
+      },
+      "8/0.48": {
+        "tile": 8,
+        "threshold": 0.48,
+        "retained": 4309,
+        "block_fraction": {
+          "mean": 0.07463503459019817,
+          "p50": 0.07000000029802322,
+          "p95": 0.1566249996423721
+        },
+        "p2_only_retention": 0.8618,
+        "small_recall50": 0.43198063613327786
+      },
+      "16/0.12": {
+        "tile": 16,
+        "threshold": 0.12,
+        "retained": 5000,
+        "block_fraction": {
+          "mean": 0.36162407818610653,
+          "p50": 0.35999998450279236,
+          "p95": 0.5299999713897705
+        },
+        "p2_only_retention": 1.0,
+        "small_recall50": 0.45440792708293937
+      },
+      "16/0.18": {
+        "tile": 16,
+        "threshold": 0.18,
+        "retained": 4995,
+        "block_fraction": {
+          "mean": 0.2847992630070415,
+          "p50": 0.28999999165534973,
+          "p95": 0.4399999976158142
+        },
+        "p2_only_retention": 0.999,
+        "small_recall50": 0.454218826821981
+      },
+      "16/0.24": {
+        "tile": 16,
+        "threshold": 0.24,
+        "retained": 4978,
+        "block_fraction": {
+          "mean": 0.24660583292168095,
+          "p50": 0.25,
+          "p95": 0.40649998933076836
+        },
+        "p2_only_retention": 0.9956,
+        "small_recall50": 0.4535380658825309
+      },
+      "16/0.3": {
+        "tile": 16,
+        "threshold": 0.3,
+        "retained": 4952,
+        "block_fraction": {
+          "mean": 0.21846714764697492,
+          "p50": 0.2199999988079071,
+          "p95": 0.3700000047683716
+        },
+        "p2_only_retention": 0.9904,
+        "small_recall50": 0.4525925645777391
+      },
+      "16/0.36": {
+        "tile": 16,
+        "threshold": 0.36,
+        "retained": 4906,
+        "block_fraction": {
+          "mean": 0.19571167348890844,
+          "p50": 0.19999998807907104,
+          "p95": 0.3400000035762787
+        },
+        "p2_only_retention": 0.9812,
+        "small_recall50": 0.45142014295979727
+      },
+      "16/0.48": {
+        "tile": 16,
+        "threshold": 0.48,
+        "retained": 4683,
+        "block_fraction": {
+          "mean": 0.15233576254592868,
+          "p50": 0.14999999105930328,
+          "p95": 0.2800000011920929
+        },
+        "p2_only_retention": 0.9366,
+        "small_recall50": 0.4445747135131046
+      }
+    }
+  }
+}

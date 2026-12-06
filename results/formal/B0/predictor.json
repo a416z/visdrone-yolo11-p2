@@ -1,0 +1,17 @@
+{
+  "weights_sha256": "325641f75eed515d3b6ff2088b1924d333aa1397217bf12853ee5f637575078c",
+  "settings": {
+    "imgsz": 640,
+    "batch": 1,
+    "rect": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 500,
+    "device": 0,
+    "half": false,
+    "agnostic_nms": false,
+    "augment": false,
+    "verbose": false,
+    "save": false
+  }
+}

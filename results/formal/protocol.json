@@ -1,0 +1,115 @@
+{
+  "epochs": 100,
+  "seeds": [
+    0
+  ],
+  "groups": [
+    "B0",
+    "P2",
+    "R32",
+    "R32DW",
+    "PPT"
+  ],
+  "recipe": {
+    "imgsz": 640,
+    "batch": 4,
+    "nbs": 64,
+    "workers": 2,
+    "device": 0,
+    "amp": true,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "cos_lr": true,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "mixup": 0.0,
+    "copy_paste": 0.0,
+    "patience": 0,
+    "deterministic": true,
+    "pretrained": false,
+    "max_det": 500,
+    "val": true,
+    "cache": false,
+    "save": true
+  },
+  "torch": "2.13.0+cu126",
+  "ultralytics": "8.3.163",
+  "cuda": "12.6",
+  "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+  "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "models": {
+    "B0": {
+      "parameters": 2591790,
+      "gflops": 6.4479744000000005,
+      "strides": [
+        8.0,
+        16.0,
+        32.0
+      ],
+      "shared_init_sha256": "858eb86efc59ffd3b4bba282c79f12fdf1f7a63649b157bbdc35ab03bc885eed",
+      "architecture_sha256": "aa19cb14cb42bf8df99379d209612f9b4fceef25a7da31740591930b33ef0774"
+    },
+    "P2": {
+      "parameters": 2667720,
+      "gflops": 10.380134400000001,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "shared_init_sha256": "858eb86efc59ffd3b4bba282c79f12fdf1f7a63649b157bbdc35ab03bc885eed",
+      "architecture_sha256": "41c8fead80ea858353f7cd3988f11351cc081617f20e98fce67999593fb815d1"
+    },
+    "R32": {
+      "parameters": 2628680,
+      "gflops": 8.3747328,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "shared_init_sha256": "858eb86efc59ffd3b4bba282c79f12fdf1f7a63649b157bbdc35ab03bc885eed",
+      "architecture_sha256": "41c8fead80ea858353f7cd3988f11351cc081617f20e98fce67999593fb815d1"
+    },
+    "R32DW": {
+      "parameters": 2613000,
+      "gflops": 7.578470399999999,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "shared_init_sha256": "858eb86efc59ffd3b4bba282c79f12fdf1f7a63649b157bbdc35ab03bc885eed",
+      "architecture_sha256": "41c8fead80ea858353f7cd3988f11351cc081617f20e98fce67999593fb815d1"
+    },
+    "PPT": {
+      "parameters": 2621832,
+      "gflops": 8.037222400000001,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "shared_init_sha256": "858eb86efc59ffd3b4bba282c79f12fdf1f7a63649b157bbdc35ab03bc885eed",
+      "architecture_sha256": "41c8fead80ea858353f7cd3988f11351cc081617f20e98fce67999593fb815d1"
+    }
+  },
+  "selection": "Primary comparison: same fixed 100th-epoch last.pt for all groups and seeds. Validation best.pt is retained for diagnostics.",
+  "initialization": "Matched pretrained layers 0–22 and matched random P3/P4/P5 heads.",
+  "formal_score_sha256": "142447a16dcf60f99c1d5fb9bc28d50c5445c356694916d66ee4c489f90da2c8",
+  "data_audit": "audit/data.json",
+  "model_audit": "audit/models.json",
+  "source_sha256_before_ppt_addition": "29350113a378092219b3dca31d6b27aeac5f0208227f4015e66f42e212c56831",
+  "ppt_addition": {
+    "audit": "audit/ppt-final/preflight.json",
+    "scope": "PPT final P2 regression head reproduced on the shared YOLO11n+P2 topology.",
+    "seed": 0
+  }
+}

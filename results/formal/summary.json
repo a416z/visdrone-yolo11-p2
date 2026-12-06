@@ -1,0 +1,247 @@
+{
+  "checkpoint": "epoch100_last",
+  "complete_paired_seeds": [
+    0
+  ],
+  "planned_seeds": [
+    0
+  ],
+  "ready_for_primary_comparison": true,
+  "groups": {
+    "B0": {
+      "AP": {
+        "mean_percent": 13.14998873161159,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.0
+        ],
+        "paired_delta_mean_pp": 0.0,
+        "paired_delta_std_pp": null
+      },
+      "AP50": {
+        "mean_percent": 23.469889862310684,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.0
+        ],
+        "paired_delta_mean_pp": 0.0,
+        "paired_delta_std_pp": null
+      },
+      "AP75": {
+        "mean_percent": 13.254965869513228,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.0
+        ],
+        "paired_delta_mean_pp": 0.0,
+        "paired_delta_std_pp": null
+      },
+      "AP_S": {
+        "mean_percent": 5.0301535178392145,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.0
+        ],
+        "paired_delta_mean_pp": 0.0,
+        "paired_delta_std_pp": null
+      },
+      "AR500": {
+        "mean_percent": 22.180356798805782,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.0
+        ],
+        "paired_delta_mean_pp": 0.0,
+        "paired_delta_std_pp": null
+      }
+    },
+    "P2": {
+      "AP": {
+        "mean_percent": 14.319651236807518,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.1696625051959286
+        ],
+        "paired_delta_mean_pp": 1.1696625051959286,
+        "paired_delta_std_pp": null
+      },
+      "AP50": {
+        "mean_percent": 25.65991075193611,
+        "std_pp": null,
+        "paired_delta_pp": [
+          2.190020889625427
+        ],
+        "paired_delta_mean_pp": 2.190020889625427,
+        "paired_delta_std_pp": null
+      },
+      "AP75": {
+        "mean_percent": 14.182812197597514,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.9278463280842864
+        ],
+        "paired_delta_mean_pp": 0.9278463280842864,
+        "paired_delta_std_pp": null
+      },
+      "AP_S": {
+        "mean_percent": 6.046151147476,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.0159976296367863
+        ],
+        "paired_delta_mean_pp": 1.0159976296367863,
+        "paired_delta_std_pp": null
+      },
+      "AR500": {
+        "mean_percent": 26.191275883841474,
+        "std_pp": null,
+        "paired_delta_pp": [
+          4.010919085035694
+        ],
+        "paired_delta_mean_pp": 4.010919085035694,
+        "paired_delta_std_pp": null
+      }
+    },
+    "R32": {
+      "AP": {
+        "mean_percent": 14.127605605545824,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.9776168739342339
+        ],
+        "paired_delta_mean_pp": 0.9776168739342339,
+        "paired_delta_std_pp": null
+      },
+      "AP50": {
+        "mean_percent": 25.46127253164136,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.9913826693306769
+        ],
+        "paired_delta_mean_pp": 1.9913826693306769,
+        "paired_delta_std_pp": null
+      },
+      "AP75": {
+        "mean_percent": 13.948792286578424,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.6938264170651964
+        ],
+        "paired_delta_mean_pp": 0.6938264170651964,
+        "paired_delta_std_pp": null
+      },
+      "AP_S": {
+        "mean_percent": 6.0954888941698,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.0653353763305853
+        ],
+        "paired_delta_mean_pp": 1.0653353763305853,
+        "paired_delta_std_pp": null
+      },
+      "AR500": {
+        "mean_percent": 25.862013166403873,
+        "std_pp": null,
+        "paired_delta_pp": [
+          3.6816563675980936
+        ],
+        "paired_delta_mean_pp": 3.6816563675980936,
+        "paired_delta_std_pp": null
+      }
+    },
+    "R32DW": {
+      "AP": {
+        "mean_percent": 14.003303913988264,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.8533151823766738
+        ],
+        "paired_delta_mean_pp": 0.8533151823766738,
+        "paired_delta_std_pp": null
+      },
+      "AP50": {
+        "mean_percent": 25.50028634123355,
+        "std_pp": null,
+        "paired_delta_pp": [
+          2.030396478922869
+        ],
+        "paired_delta_mean_pp": 2.030396478922869,
+        "paired_delta_std_pp": null
+      },
+      "AP75": {
+        "mean_percent": 13.697282112907914,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.4423162433946859
+        ],
+        "paired_delta_mean_pp": 0.4423162433946859,
+        "paired_delta_std_pp": null
+      },
+      "AP_S": {
+        "mean_percent": 6.060319092362236,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.0301655745230218
+        ],
+        "paired_delta_mean_pp": 1.0301655745230218,
+        "paired_delta_std_pp": null
+      },
+      "AR500": {
+        "mean_percent": 25.820089771198855,
+        "std_pp": null,
+        "paired_delta_pp": [
+          3.6397329723930754
+        ],
+        "paired_delta_mean_pp": 3.6397329723930754,
+        "paired_delta_std_pp": null
+      }
+    },
+    "PPT": {
+      "AP": {
+        "mean_percent": 14.088937936329746,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.9389492047181563
+        ],
+        "paired_delta_mean_pp": 0.9389492047181563,
+        "paired_delta_std_pp": null
+      },
+      "AP50": {
+        "mean_percent": 25.466153790336428,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.9962639280257433
+        ],
+        "paired_delta_mean_pp": 1.9962639280257433,
+        "paired_delta_std_pp": null
+      },
+      "AP75": {
+        "mean_percent": 13.905241750307527,
+        "std_pp": null,
+        "paired_delta_pp": [
+          0.6502758807942988
+        ],
+        "paired_delta_mean_pp": 0.6502758807942988,
+        "paired_delta_std_pp": null
+      },
+      "AP_S": {
+        "mean_percent": 6.140981977950144,
+        "std_pp": null,
+        "paired_delta_pp": [
+          1.1108284601109297
+        ],
+        "paired_delta_mean_pp": 1.1108284601109297,
+        "paired_delta_std_pp": null
+      },
+      "AR500": {
+        "mean_percent": 26.203710927800554,
+        "std_pp": null,
+        "paired_delta_pp": [
+          4.023354128994774
+        ],
+        "paired_delta_mean_pp": 4.023354128994774,
+        "paired_delta_std_pp": null
+      }
+    }
+  }
+}
