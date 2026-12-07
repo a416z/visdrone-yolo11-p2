@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .settings/
 datasets/
+configs/data/visdrone.yaml
 weights/
 runs/
 *.pt

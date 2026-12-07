@@ -20,7 +20,7 @@
 0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1
 ```
 
-训练入口校验该摘要，防止不同预训练初始化影响对照。可从 Ultralytics 的 YOLO11 模型资产获取并核对，放到 `weights/yolo11n.pt`。
+训练入口校验该摘要，防止不同预训练初始化影响对照。确切来源是 [Ultralytics assets v8.3.0/yolo11n.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt)，其下载字节已核对符合上述摘要。放到 `weights/yolo11n.pt`。
 
 ## 模型修改
 
@@ -43,10 +43,26 @@
 
 ## 权重范围
 
-`v0.2.0` Release 提供从原训练服务器取回的五组正式第 100 轮 `last.pt`。下载时逐一核对了服务器、本地文件及归档 metrics 中的 SHA-256，五组均一致；本地还检查了参数量、检测尺度和 640 输入的有限前向输出，详见 `results/formal-weight-validation.json`。本次取回没有重跑完整 test-dev 评价，历史指标仍以原归档为准。
+`v0.2.0` Release 提供从原训练服务器取回的五组正式第 100 轮 `last.pt`。下载时逐一核对了服务器、本地文件及归档 metrics 中的 SHA-256，五组均一致；本地还检查了参数量、检测尺度和 640 输入的有限前向输出，详见 `results/formal-weight-validation.json`。权重取回时未重跑完整 test-dev 评价；后续对 PPT 的完整评价复查见下文，历史表格仍以原归档为准。
 
 `v0.1.0` Release 保留六轮 R32DW 检测器及匹配查询头，用于独立短训分块实验。该查询头不能直接用于正式 100 轮检测器；更换检测权重需重新训练查询头。
 
 ## 本地检查
 
 检查记录见 `results/validation.json`。包含真实模型结构、共同初始化、640 前向输出及保存/重载，实际短训入口检查和分块等价性检查。小样本检查仅验证代码流程，不作为正式精度或速度结果。
+
+## 2026-12-07 追加完整性复查
+
+在不继承已有 site-packages、清空 PYTHONPATH 的新 Python 3.9 虚拟环境中，实际执行了 `pip install -r requirements.txt` 和 `pip check`，并通过五种模型的前向、参数量及保存/重载检查。还运行了 R32DW 的两图一轮真实短训、PPT 正式权重的两图评分和单图预测。该环境安装的是 PyTorch 2.8.0 CPU 版，完整包版本记录在 [repository-audit.json](../results/repository-audit.json)。
+
+数据转换工具对全部 6,471 张 train 和 548 张 val 逐一核对标签字节、图像/标签配对和历史指纹，均一致。原始 YOLO11n 下载地址也已实际下载并核对 SHA-256。
+
+另在本机原有 CUDA 环境中，使用正式 PPT 权重重新评价全部 1,610 张 test-dev 图像：
+
+| 来源 | AP / % | AP_S / % |
+| --- | ---: | ---: |
+| 原服务器归档 | 14.088938 | 6.140982 |
+| 本机复查 | 14.103686 | 6.144208 |
+| 差值 / 百分点 | +0.014748 | +0.003226 |
+
+两次使用相同权重 SHA-256，达到 max_det=500 的图像数也同为 1,270 张。运行库和硬件不同，差异来源尚未单独隔离，不能视为逐位复现；原始对照表没有被覆盖。[本机完整指标与环境](../results/recheck/PPT_seed0-local.json) 单独保存。其余四组尚未在当前环境重跑完整 test-dev 评分。

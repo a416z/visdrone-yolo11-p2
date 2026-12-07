@@ -22,17 +22,31 @@ P2 相对 B0 的 AP 提高 1.170 个百分点。PPT 相对 P2 的 GFLOPs 减少�
 
 原始 [逐组指标与训练曲线数据](results/formal/)、[完整对照 CSV](results/formal/comparison.csv)、[训练协议](results/formal/protocol.json) 均保留，可检查每个指标对应的权重 SHA-256。
 
-[网络结构说明](docs/architecture.md) · [100 轮验证曲线](docs/training-curves.png) · [本地检查记录](results/validation.json)
+[网络结构说明](docs/architecture.md) · [100 轮验证曲线](docs/training-curves.png) · [首次检查记录](results/validation.json) · [独立环境与完整性复查](results/repository-audit.json)
 
 ## 安装
 
-建议 Python 3.9 或更高版本、独立虚拟环境。先安装与驱动匹配的 PyTorch / Torchvision，再安装依赖：
+使用 Python **3.9–3.13** 和独立虚拟环境；本项目锁定的 PyTorch 2.8.0 没有 Python 3.14 的 Windows wheel。已用全新 Python 3.9 环境实际安装并检查依赖。
 
 ```bash
 git clone https://github.com/a416z/visdrone-yolo11-p2.git
 cd visdrone-yolo11-p2
+python -m venv .venv
+```
+
+Windows PowerShell 使用 `.\.venv\Scripts\Activate.ps1` 激活；Linux 使用 `source .venv/bin/activate`。激活后安装：
+
+```bash
 python -m pip install -r requirements.txt
 ```
+
+需要 NVIDIA GPU 时，先安装适配驱动的 CUDA 版 PyTorch，再执行上述依赖安装。例如 [PyTorch 官方历史版本说明](https://pytorch.org/get-started/previous-versions/#v280) 中的 CUDA 12.6 构建：
+
+```bash
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu126
+```
+
+只有 CPU 时，将训练和评分命令中的 `--device 0` 改为 `--device cpu`。
 
 依赖固定到已验证的 Ultralytics 检出提交，避免 `Detect` 内部接口变化。正式服务器实验和本地代码验证使用不同环境，详见 [复现说明](docs/reproduction.md)。
 
@@ -64,11 +78,19 @@ python evaluate.py --weights weights/formal/PPT_seed0_epoch100_last.pt --split /
 
 ## 训练与评估
 
-下载并转换 VisDrone 训练/验证数据，复制 `configs/data/visdrone.example.yaml` 并修改数据路径。数据格式及转换口径见 [数据说明](docs/data.md)。准备原始 `yolo11n.pt` 后：
+从 [VisDrone 官方仓库](https://github.com/VisDrone/VisDrone-Dataset) 获取原始 train、val、test-dev 数据。使用项目转换工具生成训练数据：
 
 ```bash
-python train.py --model P2 --data configs/data/visdrone.yaml --pretrained weights/yolo11n.pt --device 0
-python train.py --model PPT --data configs/data/visdrone.yaml --pretrained weights/yolo11n.pt --device 0
+python -m tools.prepare_data --raw /path/to/VisDrone/raw --output /path/to/VisDrone-YOLO
+```
+
+工具会生成 `data.yaml`、复制图像并转换标签，最后核对归档数据指纹。`--output` 必须是新目录；已有转换数据可加 `--check` 只读核验。全部 6,471 张 train 和 548 张 val 的转换已与历史标签及指纹逐一核对。详细规则见 [数据说明](docs/data.md)。
+
+训练所需的原始 [yolo11n.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt) 来自 Ultralytics 的 v8.3.0 资产，下载到 `weights/yolo11n.pt`；其 SHA-256 已核对为训练入口要求的值。然后使用转换工具生成的配置训练：
+
+```bash
+python train.py --model P2 --data /path/to/VisDrone-YOLO/data.yaml --pretrained weights/yolo11n.pt --device 0
+python train.py --model PPT --data /path/to/VisDrone-YOLO/data.yaml --pretrained weights/yolo11n.pt --device 0
 python evaluate.py --weights runs/train/PPT_seed0/weights/last.pt --split /path/to/VisDrone2019-DET-test-dev --device 0
 ```
 
