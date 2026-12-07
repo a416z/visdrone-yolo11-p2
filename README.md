@@ -38,7 +38,7 @@ python -m pip install -r requirements.txt
 
 ## 快速预测
 
-五组正式权重已从服务器取回并校验，当前保存在本地 `weights/formal/`，**尚未公开发布**。正式权重文件如下：
+从 [v0.2.0 正式权重 Release](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 下载所需权重，放到 `weights/formal/`：
 
 | 模型 | 文件 |
 | --- | --- |
@@ -52,7 +52,7 @@ python -m pip install -r requirements.txt
 python predict.py --weights weights/formal/PPT_seed0_epoch100_last.pt --source /path/to/image.jpg --device cpu
 ```
 
-五个文件均从正式训练服务器取回，SHA-256 与上表对应的归档指标逐一一致，并通过本地模型加载与前向检查。本地附 `SHA256SUMS.txt` 和下载清单；[校验记录](results/formal-weight-validation.json) 与 [权重目录](results/weights.json) 可核对来源。预测示例需要先取得正式权重，采用小目标 AP 最高的 PPT；总体 AP 最高的是 P2。
+五个文件均从正式训练服务器取回，SHA-256 与上表对应的归档指标逐一一致，并通过本地模型加载与前向检查。Release 附 `SHA256SUMS.txt` 和下载清单；[校验记录](results/formal-weight-validation.json) 与 [权重目录](results/weights.json) 可核对来源。预测示例采用小目标 AP 最高的 PPT；总体 AP 最高的是 P2。
 
 需要对照正式 test-dev 指标时，使用同一原始划分和项目评分入口：
 
