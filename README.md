@@ -2,7 +2,7 @@
 
 基于 VisDrone 的 YOLO11n 小目标检测实验：增加 P2/4 分支，对 P2 回归头进行轻量化，并探索查询头驱动的分块推理。
 
-**已归档：五组 100 轮、seed 0 对照结果；可运行的五种模型构建、训练、预测、评分和查询分块代码。**
+**已归档：五组 100 轮、seed 0 对照结果和原始正式权重；可运行的五种模型构建、训练、预测、评分和查询分块代码。**
 
 ![精度与计算量对照](docs/comparison.png)
 
@@ -38,13 +38,29 @@ python -m pip install -r requirements.txt
 
 ## 快速预测
 
-从 [v0.1.0 Release](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.1.0) 下载 `r32dw-6e-detector.pt`，放到 `weights/`：
+从 [v0.2.0 正式权重 Release](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 下载所需权重，放到 `weights/formal/`：
+
+| 模型 | 文件 |
+| --- | --- |
+| B0 | `B0_seed0_epoch100_last.pt` |
+| P2 | `P2_seed0_epoch100_last.pt` |
+| R32 | `R32_seed0_epoch100_last.pt` |
+| R32DW | `R32DW_seed0_epoch100_last.pt` |
+| PPT | `PPT_seed0_epoch100_last.pt` |
 
 ```bash
-python predict.py --weights weights/r32dw-6e-detector.pt --source /path/to/image.jpg --device cpu
+python predict.py --weights weights/formal/PPT_seed0_epoch100_last.pt --source /path/to/image.jpg --device cpu
 ```
 
-该演示权重来自 **R32DW 六轮短训**，不是上表中的 100 轮权重。100 轮权重未收录到当前本地发布材料；仓库保留对应指标及校验值，不能用六轮权重复现上表。
+五个文件均从正式训练服务器取回，SHA-256 与上表对应的归档指标逐一一致，并通过本地模型加载与前向检查。Release 附 `SHA256SUMS.txt` 和下载清单；[校验记录](results/formal-weight-validation.json) 与 [权重目录](results/weights.json) 可核对来源。预测示例采用小目标 AP 最高的 PPT；总体 AP 最高的是 P2。
+
+需要对照正式 test-dev 指标时，使用同一原始划分和项目评分入口：
+
+```bash
+python evaluate.py --weights weights/formal/PPT_seed0_epoch100_last.pt --split /path/to/VisDrone2019-DET-test-dev --device 0
+```
+
+[v0.1.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.1.0) 继续提供六轮 R32DW 演示检测器及匹配查询头，用于下面的独立分块实验。
 
 ## 训练与评估
 

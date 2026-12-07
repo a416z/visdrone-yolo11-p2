@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-07",
+  "source": "Original server epoch-100 last.pt files",
+  "archive_metric_hashes_matched": true,
+  "runtime": {
+    "torch": "2.8.0+cu126",
+    "ultralytics": "8.4.184"
+  },
+  "checks": [
+    {
+      "group": "B0",
+      "seed": 0,
+      "epochs": 100,
+      "checkpoint": "epoch100_last",
+      "filename": "B0_seed0_epoch100_last.pt",
+      "bytes": 5457370,
+      "sha256": "325641f75eed515d3b6ff2088b1924d333aa1397217bf12853ee5f637575078c",
+      "parameters": 2591790,
+      "strides": [
+        8.0,
+        16.0,
+        32.0
+      ],
+      "cpu_forward_shape": [
+        1,
+        14,
+        8400
+      ],
+      "finite": true
+    },
+    {
+      "group": "P2",
+      "seed": 0,
+      "epochs": 100,
+      "checkpoint": "epoch100_last",
+      "filename": "P2_seed0_epoch100_last.pt",
+      "bytes": 5732314,
+      "sha256": "be965c9556b364bfe517d36fb1e4523d2ef215060c5f8e9d203db04bcfb79e12",
+      "parameters": 2667720,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "cpu_forward_shape": [
+        1,
+        14,
+        34000
+      ],
+      "finite": true
+    },
+    {
+      "group": "R32",
+      "seed": 0,
+      "epochs": 100,
+      "checkpoint": "epoch100_last",
+      "filename": "R32_seed0_epoch100_last.pt",
+      "bytes": 5653978,
+      "sha256": "0d6e126eb2231105fc0d12535d0985529d9484fc58933192f873d79d750dc3ff",
+      "parameters": 2628680,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "cpu_forward_shape": [
+        1,
+        14,
+        34000
+      ],
+      "finite": true
+    },
+    {
+      "group": "R32DW",
+      "seed": 0,
+      "epochs": 100,
+      "checkpoint": "epoch100_last",
+      "filename": "R32DW_seed0_epoch100_last.pt",
+      "bytes": 5626974,
+      "sha256": "b0ee3c3b513a66a1f51fc959d231c4fba32fd9b6fc4c2523f66aa64cc041e474",
+      "parameters": 2613000,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "cpu_forward_shape": [
+        1,
+        14,
+        34000
+      ],
+      "finite": true
+    },
+    {
+      "group": "PPT",
+      "seed": 0,
+      "epochs": 100,
+      "checkpoint": "epoch100_last",
+      "filename": "PPT_seed0_epoch100_last.pt",
+      "bytes": 5642812,
+      "sha256": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+      "parameters": 2621832,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ],
+      "cpu_forward_shape": [
+        1,
+        14,
+        34000
+      ],
+      "finite": true
+    }
+  ],
+  "full_dataset_evaluation_repeated": false
+}
