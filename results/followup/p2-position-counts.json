@@ -1,0 +1,69 @@
+{
+  "input_size": [
+    640,
+    640
+  ],
+  "counting": "Detection output positions before confidence filtering, decoding or NMS. Halo cells and padded blocks are execution overhead rather than extra output positions.",
+  "positions_by_level": {
+    "P2": 25600,
+    "P3": 6400,
+    "P4": 1600,
+    "P5": 400
+  },
+  "baseline_p3_p4_p5_positions": 8400,
+  "dense_p2_p3_p4_p5_positions": 34000,
+  "static_p2_p3_p4_positions": 33600,
+  "dynamic_p2_block_sparsity": [
+    {
+      "split": "VisDrone2019-DET-val",
+      "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "images": 548,
+      "tile_size": 8,
+      "query_threshold": 0.18,
+      "tile_grid_positions": 400,
+      "source": "ppt-sparse-val.json",
+      "p2_kept_fraction": 0.15664689781021898,
+      "mean_active_blocks": 62.65875912408759,
+      "mean_p2_kept_positions": 4010.1605839416056,
+      "mean_all_kept_positions": 12410.160583941606,
+      "all_dense_positions": 18632000,
+      "all_kept_positions": 6800768,
+      "all_omitted_positions": 11831232,
+      "all_omitted_fraction": 0.6349952769428939
+    },
+    {
+      "split": "VisDrone2019-DET-val",
+      "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "images": 548,
+      "tile_size": 16,
+      "query_threshold": 0.24,
+      "tile_grid_positions": 100,
+      "source": "ppt-sparse-val.json",
+      "p2_kept_fraction": 0.22671532846715328,
+      "mean_active_blocks": 22.67153284671533,
+      "mean_p2_kept_positions": 5803.912408759124,
+      "mean_all_kept_positions": 14203.912408759124,
+      "all_dense_positions": 18632000,
+      "all_kept_positions": 7783744,
+      "all_omitted_positions": 10848256,
+      "all_omitted_fraction": 0.5822378703306139
+    },
+    {
+      "split": "VisDrone2019-DET-test-dev",
+      "device": "NVIDIA GeForce RTX 2080 Ti",
+      "images": 1610,
+      "tile_size": 8,
+      "query_threshold": 0.18,
+      "tile_grid_positions": 400,
+      "source": "unified-test-dev.json",
+      "p2_kept_fraction": 0.13578260869565217,
+      "mean_active_blocks": 54.31304347826087,
+      "mean_p2_kept_positions": 3476.034782608696,
+      "mean_all_kept_positions": 11876.034782608696,
+      "all_dense_positions": 54740000,
+      "all_kept_positions": 19120416,
+      "all_omitted_positions": 35619584,
+      "all_omitted_fraction": 0.6507048593350384
+    }
+  ]
+}

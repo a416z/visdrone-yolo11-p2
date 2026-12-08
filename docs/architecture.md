@@ -6,11 +6,11 @@
 
 P2–P5 表示特征图尺度。以下大小以 640×640 输入为例，括号内为 Detect 输入层号。
 
-| 结构 | P2 / stride 4<br>160×160 | P3 / stride 8<br>80×80 | P4 / stride 16<br>40×40 | P5 / stride 32<br>20×20 |
-| --- | --- | --- | --- | --- |
-| [YOLO11n 基线 B0](../configs/models/yolo11n-baseline.yaml) | — | 16 | 19 | 22 |
-| [P2 / R32 / R32DW / PPT 四头](../configs/models/yolo11n-p2-head64.yaml) | 25 | 16 | 19 | 22 |
-| PPT 静态三头 | 22 | 16 | 19 | — |
+| 结构 | P2 / stride 4<br>160×160 | P3 / stride 8<br>80×80 | P4 / stride 16<br>40×40 | P5 / stride 32<br>20×20 | 每图预测位置 |
+| --- | --- | --- | --- | --- | ---: |
+| [YOLO11n 基线 B0](../configs/models/yolo11n-baseline.yaml) | — | 16 | 19 | 22 | 8,400 |
+| [P2 / R32 / R32DW / PPT 四头](../configs/models/yolo11n-p2-head64.yaml) | 25 | 16 | 19 | 22 | 34,000 |
+| PPT 静态三头 | 22 | 16 | 19 | — | 33,600 |
 
 四头的 Detect 输入顺序为 `[16, 19, 22, 25]`，对应 P3、P4、P5、P2。静态三头的顺序为 `[16, 19, 22]`，对应 P3、P4、P2，其中层 22 已变为 P2 融合输出。
 
@@ -70,4 +70,4 @@ flowchart TD
 
 ## 动态分块
 
-PPT 四头的 Backbone 和 Neck 先生成全图特征。P3 查询头输出热图，分块掩码控制 P2 分类与回归卷积在哪些位置执行。P3–P5 继续进行稠密预测，P2 的全图融合仍在前向过程中执行。 [分块推理流程](optimization-results.md#分块推理流程) · [算量与延迟](optimization-results.md#筛减与算量实测)
+PPT 四头的 Backbone 和 Neck 先生成全图特征。P3 查询头输出热图，分块掩码控制 P2 分类与回归卷积在哪些位置执行。P3–P5 继续进行稠密预测，P2 的全图融合仍在前向过程中执行。`8×8` 配置把 P2 网格划成 400 个块，每个选中块输出 64 个位置。 [分块推理流程](optimization-results.md#分块推理流程) · [预测位置统计](optimization-results.md#预测位置统计) · [算量与延迟](optimization-results.md#筛减与算量实测)

@@ -2,7 +2,13 @@
 
 在 YOLO11n 上增加步长为 4 的 P2 检测分支，并比较轻量回归头、静态三头与查询分块在 VisDrone 上的精度、算量和单帧延迟。
 
-[优化路线](#优化路线) · [网络结构](docs/architecture.md) · [正式结果](#五组正式结果) · [同机测速](#同机延迟对照) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[成果结论](#成果结论) · [优化路线](#优化路线) · [网络结构](docs/architecture.md) · [实验报告](docs/optimization-results.md) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
+
+## 成果结论
+
+- **P2 提升小目标精度，PPT 回归头降低新增算量。** 原 P2 将 AP<sub>S</sub> 从 **5.03% 提到 6.05%**，PPT 在同配方中达到 **6.14%**，全网算量比原 P2 低 **22.6%**。 [五组正式结果](#五组正式结果)
+- **静态三头取得最快的实测尾延迟。** 统一测速中 P95 从 **6.22 降到 5.77 ms**。500 和 1000 框配对复测中，小目标 AP 基本持平，P95 分别降低 **8.85% 和 8.09%**，AP<sub>L</sub> 低约 **0.34–0.39 个百分点**。 [配对复测与种子核验](docs/optimization-results.md#候选框上限与复训核验)
+- **动态分块平均把 test-dev 每图位置从 34,000 减到约 11,876。** 同次测试保留 **94.59%** 的 P2 独有小目标，实际分块 P95 为 **6.73 ms**，同掩码全图后筛为 **6.64 ms**。 [位置统计与分块实测](docs/optimization-results.md#预测位置统计)
 
 ## 优化路线
 
@@ -19,8 +25,8 @@ flowchart TD
 | --- | --- |
 | [增加 P2](docs/architecture.md#p2-旁路) | 将 P3 Neck 上采样，与 Backbone P2 融合。相对 YOLO11n，AP<sub>S</sub> **+1.02 个百分点**，AR500 **+4.01 个百分点**。 |
 | [轻量化回归头](docs/architecture.md#p2-回归头) | 原 P2 的新增算量约 **78%** 来自回归头。R32DW 的算量低于原 P2 **27.0%**。PPT 的 AP<sub>S</sub> 为 **6.14%**，算量低于原 P2 **22.6%**。 |
-| [静态三头](docs/architecture.md#静态三头) | 去掉 P5 预测和专用末端 Neck。四头与三头各微调 20 轮，同机复测三头的 **P95 从 6.22 降至 5.77 ms**。 |
-| [动态分块](docs/optimization-results.md#分块推理流程) | P3 查询热图筛选需要运行 P2 检测头的位置。验证集上保留 **99.15%** 的 P2 独有小目标，整网估算 **8.04 → 7.24 GFLOPs**。同机测试中，当前分块实现的 P95 高于稠密计算。 |
+| [静态三头](docs/architecture.md#静态三头) | 去掉 P5 预测和专用末端 Neck，保留参与融合的深层 Backbone。四头与三头从同一份 PPT 末轮权重各微调 20 轮。 |
+| [动态分块](docs/optimization-results.md#分块推理流程) | P3 查询热图选择 P2 块，分块卷积配合全图上下文适配器。验证集上保留 **99.15%** 的 P2 独有小目标，整网估算 **8.04 → 7.24 GFLOPs**。 |
 
 ## 五组正式结果
 
@@ -51,7 +57,7 @@ VisDrone2019-DET test-dev（1,610 张），640 输入。五组采用同一训练
 
 三头相对四头的 P95 降低 **7.3%**，两者的 AP<sub>S</sub> 接近。分块和稠密后筛在 test-dev 都保留 **94.59%（7,618 / 8,054）** 的 P2 独有小目标，分块 P95 高 **0.09 ms**。
 
-[七条路径完整结果](docs/optimization-results.md#统一测速) · [原始精度与延迟数据](results/followup/unified-test-dev.json) · [三头 AP_L 与配对实验](docs/optimization-results.md#p2p4-三头的同机对照)
+[七条路径完整结果](docs/optimization-results.md#统一测速) · [原始精度与延迟数据](results/followup/unified-test-dev.json) · [500 和 1000 框配对复测](docs/optimization-results.md#候选框上限与复训核验)
 
 ## 快速预测
 
