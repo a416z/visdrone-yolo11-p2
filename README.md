@@ -2,7 +2,7 @@
 
 基于 VisDrone 的 YOLO11n 小目标检测实验，比较 P2 高分辨率分支、轻量回归头、查询分块和 P2–P4 三头结构。
 
-[最新实验](#最新实验) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases) · [数据归档](results/README.md)
+[最新实验](#最新实验) · [P2 筛减流程](docs/optimization-results.md#分块推理流程) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases) · [数据归档](results/README.md)
 
 ## 最新实验
 
@@ -20,7 +20,9 @@
 
 ### P2 空间筛减
 
-在 548 张 VisDrone 验证图上，`8×8` 分块平均只启用 **15.66%** 的块，保留 **99.15%** 的 P2 独有小目标，整网估算算量从 **8.04 降到 7.24 GFLOPs**。RTX 4070 Laptop 同场对照的 P95 从 **19.94 增至 24.73 ms**，当前分块实现仍有执行开销。 [筛减与算量对照](docs/optimization-results.md#p2-空间筛减)
+用 P3 查询热图选出需要计算的 P2 区域，对选中区域打包执行卷积，并用全图上下文增强分类和回归特征。 [推理流程图](docs/optimization-results.md#分块推理流程) · [三篇论文与实现对照](docs/optimization-results.md#论文思想与项目实现)
+
+在 548 张 VisDrone 验证图上，`8×8` 分块、`0.18` 门限平均启用 **15.66%** 的块，保留 **99.15%** 的 P2 独有小目标，整网估算算量从 **8.04 降到 7.24 GFLOPs**。RTX 4070 Laptop 同场对照的 P95 从 **19.94 增至 24.73 ms**。 [筛减与算量实测](docs/optimization-results.md#筛减与算量实测)
 
 ## 快速预测
 

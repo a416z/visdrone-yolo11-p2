@@ -5,6 +5,7 @@
 | 想了解什么 | 文档 |
 | --- | --- |
 | 哪种优化有效，精度和延迟如何变化 | [优化路径与实验结果](optimization-results.md) |
+| P3 如何筛选 P2 区域，三篇论文怎样融入 | [分块推理流程](optimization-results.md#分块推理流程) · [论文与实现对照](optimization-results.md#论文思想与项目实现) |
 | 怎样安装、下载权重、训练和评分 | [使用指南](quickstart.md) |
 | 如何准备原始 VisDrone 数据和转换标签 | [数据准备](data.md) |
 | P2、R32、R32DW 和 PPT 的结构差异 | [网络结构](architecture.md) |
