@@ -1,0 +1,14 @@
+# 文档索引
+
+[项目首页](../README.md) · [结果归档](../results/README.md) · [GitHub Releases](https://github.com/a416z/visdrone-yolo11-p2/releases)
+
+| 想了解什么 | 文档 |
+| --- | --- |
+| 哪种优化有效，精度和延迟如何变化 | [优化路径与实验结果](optimization-results.md) |
+| 怎样安装、下载权重、训练和评分 | [使用指南](quickstart.md) |
+| 如何准备原始 VisDrone 数据和转换标签 | [数据准备](data.md) |
+| P2、R32、R32DW 和 PPT 的结构差异 | [网络结构](architecture.md) |
+| 评分口径、历史环境和复现检查 | [复现与结果边界](reproduction.md) |
+| 怎样复核早期空间筛减实验 | [六轮 R32DW 分块试验](sparse-results.md) |
+
+五组标准训练的图表见 [精度与计算量](comparison.png) 和 [训练曲线](training-curves.png)。Release 说明见 [v0.2.0 正式权重](release-notes-v0.2.0.md) 和 [v0.1.0 分块演示权重](release-notes.md)。
