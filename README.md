@@ -1,34 +1,61 @@
 # YOLO11-P2 无人机小目标检测
 
-基于 VisDrone 的 YOLO11n 小目标检测实验，比较 P2 高分辨率分支、轻量回归头、查询分块和 P2–P4 三头结构。
+在 YOLO11n 上增加步长为 4 的 P2 检测分支，并比较轻量回归头、静态三头与查询分块在 VisDrone 上的精度、算量和单帧延迟。
 
-[最新实验](#最新实验) · [P2 筛减流程](docs/optimization-results.md#分块推理流程) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases) · [数据归档](results/README.md)
+[优化路线](#优化路线) · [网络结构](docs/architecture.md) · [正式结果](#五组正式结果) · [同机测速](#同机延迟对照) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
-## 最新实验
+## 优化路线
 
-### P2–P4 三头同机对照
+```mermaid
+flowchart TD
+    B0["YOLO11n 基线 · P3–P5"] -->|增加 stride 4 分支| P2["原 P2 · P2–P5"]
+    P2 -->|分别替换 P2 回归头| Light["R32 / R32DW / PPT"]
+    Light -->|以 PPT 四头为起点| PPT["PPT 四头 · 100 轮权重"]
+    PPT -->|固定裁除 P5| Static["静态三头 · 保留 P2–P4"]
+    PPT -->|P3 查询选择 P2 位置| Sparse["动态分块 · 保留四个尺度"]
+```
 
-四头和三头从同一份 PPT 权重各微调 20 轮。以下使用 **1,610 张 VisDrone test-dev 图像、RTX 2080 Ti、640 输入、FP32、batch 1**。
+| 实验 | 改动与观察 |
+| --- | --- |
+| [增加 P2](docs/architecture.md#p2-旁路) | 将 P3 Neck 上采样，与 Backbone P2 融合。相对 YOLO11n，AP<sub>S</sub> **+1.02 个百分点**，AR500 **+4.01 个百分点**。 |
+| [轻量化回归头](docs/architecture.md#p2-回归头) | 原 P2 的新增算量约 **78%** 来自回归头。R32DW 的算量低于原 P2 **27.0%**。PPT 的 AP<sub>S</sub> 为 **6.14%**，算量低于原 P2 **22.6%**。 |
+| [静态三头](docs/architecture.md#静态三头) | 去掉 P5 预测和专用末端 Neck。四头与三头各微调 20 轮，同机复测三头的 **P95 从 6.22 降至 5.77 ms**。 |
+| [动态分块](docs/optimization-results.md#分块推理流程) | P3 查询热图筛选需要运行 P2 检测头的位置。验证集上保留 **99.15%** 的 P2 独有小目标，整网估算 **8.04 → 7.24 GFLOPs**。同机测试中，当前分块实现的 P95 高于稠密计算。 |
 
-| 模型 | GFLOPs | AP_S | AP_L | P95 延迟 |
-| --- | ---: | ---: | ---: | ---: |
-| PPT 四头＋20 轮 | 8.04 | 6.21% | 33.70% | 6.92 ms |
-| **P2–P4 三头＋20 轮** | **7.44** | **6.22%** | 33.31% | **6.33 ms** |
-| R32DW 第 100 轮参考 | 7.58 | 6.06% | **35.17%** | 6.64 ms |
+## 五组正式结果
 
-三头组较四头组的 **P95 降低 8.5%**，小目标 AP 基本持平，大目标 AP_L 下降 0.39 个百分点。AP_S 和 AP_L 按原图框面积划分，精度来自 seed 0。 [结构与同机测试](docs/optimization-results.md#p2p4-三头的同机对照)
+VisDrone2019-DET test-dev（1,610 张），640 输入。五组采用同一训练配方，均使用 seed 0、第 100 轮的 `last.pt`。AP<sub>S</sub> 按原图框面积 ≤ 1,024 px² 统计。
 
-### P2 空间筛减
+| 模型 | 参数量 | GFLOPs ↓ | AP50–95 ↑ | AP<sub>S</sub> ↑ | AR500 ↑ | 权重 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| YOLO11n（B0） | 2.592 M | **6.45** | 13.15% | 5.03% | 22.18% | [下载][b0] |
+| 原 P2 | 2.668 M | 10.38 | **14.32%** | 6.05% | 26.19% | [下载][p2] |
+| R32 | 2.629 M | 8.37 | 14.13% | 6.10% | 25.86% | [下载][r32] |
+| R32DW | 2.613 M | 7.58 | 14.00% | 6.06% | 25.82% | [下载][r32dw] |
+| PPT | 2.622 M | 8.04 | 14.09% | **6.14%** | **26.20%** | [下载][ppt] |
 
-用 P3 查询热图选出需要计算的 P2 区域，对选中区域打包执行卷积，并用全图上下文增强分类和回归特征。 [推理流程图](docs/optimization-results.md#分块推理流程) · [三篇论文与实现对照](docs/optimization-results.md#论文思想与项目实现)
+![五组模型的总 AP、小目标 AP 与 GFLOPs 对比，横轴越靠左算量越小](docs/comparison.png)
 
-在 548 张 VisDrone 验证图上，`8×8` 分块、`0.18` 门限平均启用 **15.66%** 的块，保留 **99.15%** 的 P2 独有小目标，整网估算算量从 **8.04 降到 7.24 GFLOPs**。RTX 4070 Laptop 同场对照的 P95 从 **19.94 增至 24.73 ms**。 [筛减与算量实测](docs/optimization-results.md#筛减与算量实测)
+[完整指标 CSV](results/formal/comparison.csv) · [训练曲线](docs/training-curves.png) · [实验协议](results/formal/protocol.json)
+
+## 同机延迟对照
+
+以下四种路径取自同一轮 RTX 2080 Ti 测试。使用 VisDrone test-dev 全部 1,610 张图、640 输入、FP32、batch 1、每图最多 500 框。延迟从内存图像预处理计到预测框回传。
+
+| 对照 | 路径 | AP50–95 | AP<sub>S</sub> | P50 | P95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 静态裁剪 | PPT 四头＋20 轮 | 14.18% | 6.21% | 5.54 ms | 6.22 ms |
+| 静态裁剪 | **P2–P4 三头＋20 轮** | **14.19%** | **6.22%** | **5.10 ms** | **5.77 ms** |
+| 同掩码 | 稠密计算后筛选 | 14.14% | 6.14% | 5.89 ms | 6.64 ms |
+| 同掩码 | 卷积前分块（8×8 / 0.18） | 14.14% | 6.14% | 5.62 ms | 6.73 ms |
+
+三头相对四头的 P95 降低 **7.3%**，两者的 AP<sub>S</sub> 接近。分块和稠密后筛在 test-dev 都保留 **94.59%（7,618 / 8,054）** 的 P2 独有小目标，分块 P95 高 **0.09 ms**。
+
+[七条路径完整结果](docs/optimization-results.md#统一测速) · [原始精度与延迟数据](results/followup/unified-test-dev.json) · [三头 AP_L 与配对实验](docs/optimization-results.md#p2p4-三头的同机对照)
 
 ## 快速预测
 
-### 安装
-
-使用 Python **3.9–3.13**。项目已在独立 Python 3.9 环境检查安装和推理。GPU 用户可先安装与驱动匹配的 PyTorch 构建，命令见 [GPU 安装](docs/quickstart.md#gpu-安装)。
+使用 Python **3.9–3.13**。项目已在独立 Python 3.9 环境通过安装与推理检查。GPU 用户可按 [GPU 安装说明](docs/quickstart.md#gpu-安装) 选择 PyTorch 构建。
 
 ```bash
 git clone https://github.com/a416z/visdrone-yolo11-p2.git
@@ -36,45 +63,36 @@ cd visdrone-yolo11-p2
 python -m venv .venv
 ```
 
-Windows PowerShell 运行 `.\.venv\Scripts\Activate.ps1`。Linux 运行 `source .venv/bin/activate`。激活虚拟环境后安装依赖。
+Windows PowerShell 运行 `./.venv/Scripts/Activate.ps1`。Linux 运行 `source .venv/bin/activate`。激活后安装依赖。
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 运行示例
-
-从 [v0.2.0 下载示例 PPT 权重](https://github.com/a416z/visdrone-yolo11-p2/releases/download/v0.2.0/PPT_seed0_epoch100_last.pt)，放入 `weights/formal/` 后执行，结果位于 `runs/predict/` 下。将 `--device cpu` 改为 `--device 0` 可使用 GPU。
+将 [PPT 正式权重][ppt] 放入 `weights/formal/`，执行预测。将 `--device cpu` 改为 `--device 0` 可使用 GPU。结果写入 `runs/predict/`。
 
 ```bash
 python predict.py --weights weights/formal/PPT_seed0_epoch100_last.pt --source /path/to/image.jpg --device cpu
 ```
 
-[v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组 100 轮正式权重，[v0.1.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.1.0) 提供匹配的六轮 R32DW 检测器和查询头。近期的三头微调与 PPT 融合实验见 [结果报告](docs/optimization-results.md)。
+[v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组正式权重。[v0.1.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.1.0) 提供匹配的六轮 R32DW 检测器与查询头，用于 [分块复现](docs/quickstart.md#查询头与分块推理)。本文的 PPT 融合与三头测速权重见 [实验范围说明](docs/optimization-results.md#当前结论)。
 
-## 模型与正式结果
+## 文档与代码
 
-标准 100 轮对照中，原 P2 相对 YOLO11n 基线的 AP50–95 从 **13.15% 提高到 14.32%**，小目标 AP_S 从 **5.03% 提高到 6.05%**。PPT 回归头将原 P2 的算量从 **10.38 降至 8.04 GFLOPs**，AP_S 为 **6.14%**。 [五组完整对照](docs/optimization-results.md#五组标准训练) · [精度与算量图](docs/comparison.png) · [训练曲线](docs/training-curves.png)
-
-## 文档与数据
-
-| 任务 | 入口 |
+| 入口 | 内容 |
 | --- | --- |
-| 查优化路径、精度和延迟 | [完整实验报告](docs/optimization-results.md) |
-| 准备数据、正式训练与评分 | [使用指南](docs/quickstart.md#训练与评估) · [数据转换](docs/data.md) |
-| 运行查询头与分块推理（实验性） | [使用指南](docs/quickstart.md#查询头与分块推理) · [六轮独立试验](docs/sparse-results.md) |
-| 核对权重、原始指标与环境 | [数据归档](results/README.md) · [复现与结果边界](docs/reproduction.md) |
-
-## 仓库结构
-
-| 目录或文件 | 内容 |
-| --- | --- |
-| [`docs/`](docs/README.md) · [`results/`](results/README.md) | 文档导航、实验记录和复现依据 |
-| [`configs/`](configs/) · [`models/`](models/) | 训练配置、模型结构和初始化 |
-| [`evaluation/`](evaluation/) · [`sparse/`](sparse/) | VisDrone 评分、查询头和分块推理 |
-| [`tools/`](tools/) | 数据转换、结构与权重检查 |
-| [`train.py`](train.py) · [`evaluate.py`](evaluate.py) · [`predict.py`](predict.py) | 训练、评估、预测入口 |
+| [网络结构](docs/architecture.md) · [结果报告](docs/optimization-results.md) | 新增与裁掉的网络层、回归头算子、精度和延迟 |
+| [使用指南](docs/quickstart.md) · [数据转换](docs/data.md) · [复现说明](docs/reproduction.md) | 安装、训练、评分与评测口径 |
+| [结果归档](results/README.md) | 正式指标、训练曲线、后续对照和权重校验 |
+| [模型配置](configs/models/) · [模型构建](models/) · [分块推理](sparse/) | 网络定义、回归头替换与推理实现 |
+| [train.py](train.py) · [evaluate.py](evaluate.py) · [predict.py](predict.py) | 训练、评估与预测入口 |
 
 ## 许可证与来源
 
-本项目使用 [AGPL-3.0](LICENSE)，保留 [Ultralytics](https://github.com/ultralytics/ultralytics) 原始许可证。运行依赖固定到 [本项目验证的 Ultralytics 提交](https://github.com/a416z/ultralytics-main/tree/d67aaaacd79822d93f775454ea10b9e3a272d5d3)。VisDrone 数据按 [官方使用条款](https://github.com/VisDrone/VisDrone-Dataset) 获取。
+项目使用 [AGPL-3.0](LICENSE)，保留 [Ultralytics](https://github.com/ultralytics/ultralytics) 原始许可证。依赖固定到本项目 [已验证的 Ultralytics 提交](https://github.com/a416z/ultralytics-main/tree/d67aaaacd79822d93f775454ea10b9e3a272d5d3)。VisDrone 数据按 [官方使用条款](https://github.com/VisDrone/VisDrone-Dataset) 获取。
+
+[b0]: https://github.com/a416z/visdrone-yolo11-p2/releases/download/v0.2.0/B0_seed0_epoch100_last.pt
+[p2]: https://github.com/a416z/visdrone-yolo11-p2/releases/download/v0.2.0/P2_seed0_epoch100_last.pt
+[r32]: https://github.com/a416z/visdrone-yolo11-p2/releases/download/v0.2.0/R32_seed0_epoch100_last.pt
+[r32dw]: https://github.com/a416z/visdrone-yolo11-p2/releases/download/v0.2.0/R32DW_seed0_epoch100_last.pt
+[ppt]: https://github.com/a416z/visdrone-yolo11-p2/releases/download/v0.2.0/PPT_seed0_epoch100_last.pt

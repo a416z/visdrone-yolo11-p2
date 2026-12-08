@@ -1,0 +1,321 @@
+{
+  "split": "VisDrone2019-DET-val",
+  "metric_units": "AP, recall, block fractions and retention are ratios; latency is in milliseconds.",
+  "compute": {
+    "images": 548,
+    "dense_ppt_gflops": 8.037222400000001,
+    "dense_p2_head_gflops": 1.1616256,
+    "fixed_gflops": 6.872320000000001,
+    "query_gflops": 0.0114688,
+    "projection_gflops": 0.0131072,
+    "settings": {
+      "8": {
+        "threshold": 0.18,
+        "useful_blocks": {
+          "mean": 62.65875912408759,
+          "p50": 62.5,
+          "p95": 112.29999999999995
+        },
+        "executed_blocks": {
+          "mean": 78.42335766423358,
+          "p50": 64.0,
+          "p95": 128.0
+        },
+        "output_positions": {
+          "mean": 4010.1605839416056,
+          "p50": 4000.0,
+          "p95": 7187.199999999997
+        },
+        "p2_head_gflops": {
+          "mean": 0.34732109734306565,
+          "p50": 0.290332672,
+          "p95": 0.5729665023999999
+        },
+        "estimated_network_gflops": {
+          "mean": 7.244658643153286,
+          "p50": 7.187740672000001,
+          "p95": 7.470782464000001
+        },
+        "savings_vs_dense_ppt_percent": 9.861164932386524,
+        "reference_latency_ms": {
+          "mean": 17.415663686131634,
+          "p50": 17.1316000000008,
+          "p95": 19.939289999996923
+        },
+        "sparse_latency_ms": {
+          "mean": 20.89009525547451,
+          "p50": 20.341799999998855,
+          "p95": 24.73125999999999
+        }
+      },
+      "16": {
+        "threshold": 0.24,
+        "useful_blocks": {
+          "mean": 22.67153284671533,
+          "p50": 23.0,
+          "p95": 37.0
+        },
+        "executed_blocks": {
+          "mean": 36.43795620437956,
+          "p50": 32.0,
+          "p95": 64.0
+        },
+        "output_positions": {
+          "mean": 5803.912408759124,
+          "p50": 5888.0,
+          "p95": 9472.0
+        },
+        "p2_head_gflops": {
+          "mean": 0.49929151719708037,
+          "p50": 0.44597248,
+          "p95": 0.870121472
+        },
+        "estimated_network_gflops": {
+          "mean": 7.396858663240876,
+          "p50": 7.343622144000001,
+          "p95": 7.768229888000001
+        },
+        "savings_vs_dense_ppt_percent": 7.967475638836651,
+        "reference_latency_ms": {
+          "mean": 17.5253554744526,
+          "p50": 17.30919999999969,
+          "p95": 19.72334999999914
+        },
+        "sparse_latency_ms": {
+          "mean": 20.483531021897768,
+          "p50": 20.19484999999932,
+          "p95": 23.4656649999998
+        }
+      }
+    },
+    "accounting": "Ultralytics/THOP unfused model-count convention, real mask replay, full tile geometry and batch padding; tensor indexing, context normalizing math, memory traffic and NMS not credited as FLOPs."
+  },
+  "benchmarks": {
+    "16": {
+      "detector_sha256": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+      "query_sha256": null,
+      "inputs": 548,
+      "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 500,
+      "tiles": [
+        16
+      ],
+      "thresholds": [
+        0.24
+      ],
+      "dense_fallback": 1.0,
+      "tile_batch_multiple": 32,
+      "timing_only": false,
+      "warmup": 32,
+      "result": {
+        "dense": {
+          "latency_ms": {
+            "mean": 17.5253554744526,
+            "p50": 17.30919999999969,
+            "p95": 19.72334999999914
+          },
+          "metrics": {
+            "AP": 0.1712099182091779,
+            "AP50": 0.3036618273592474,
+            "AP75": 0.16468412262703586,
+            "AP_S": 0.09452967563707201,
+            "AR500": 0.2837198213148534
+          }
+        },
+        "sparse": {
+          "latency_ms": {
+            "mean": 20.483531021897768,
+            "p50": 20.19484999999932,
+            "p95": 23.4656649999998
+          },
+          "metrics": {
+            "AP": 0.17216383191472784,
+            "AP50": 0.3053381791642662,
+            "AP75": 0.16517931092042637,
+            "AP_S": 0.0953493157182558,
+            "AR500": 0.2860588472913298
+          },
+          "block_fraction": {
+            "mean": 0.22671532846715328,
+            "p50": 0.23,
+            "p95": 0.37
+          },
+          "fallbacks": 0
+        }
+      },
+      "fusion_sha256": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9"
+    },
+    "8": {
+      "detector_sha256": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+      "query_sha256": null,
+      "inputs": 548,
+      "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 500,
+      "tiles": [
+        8
+      ],
+      "thresholds": [
+        0.18
+      ],
+      "dense_fallback": 1.0,
+      "tile_batch_multiple": 32,
+      "timing_only": false,
+      "warmup": 32,
+      "result": {
+        "dense": {
+          "latency_ms": {
+            "mean": 17.415663686131634,
+            "p50": 17.1316000000008,
+            "p95": 19.939289999996923
+          },
+          "metrics": {
+            "AP": 0.1712099182091779,
+            "AP50": 0.3036618273592474,
+            "AP75": 0.16468412262703586,
+            "AP_S": 0.09452967563707201,
+            "AR500": 0.2837198213148534
+          },
+          "p2_only_count": 5308,
+          "p2_only_retained": 5139,
+          "p2_only_retention": 0.9681612660135644,
+          "crowded": {
+            "images": 137,
+            "min_small_gt": 67,
+            "small_recall50": 0.5432080387048753,
+            "latency_ms": {
+              "mean": 17.953732846715262,
+              "p50": 17.692100000004984,
+              "p95": 20.470479999997337
+            }
+          }
+        },
+        "context-dense": {
+          "latency_ms": {
+            "mean": 18.009501094890627,
+            "p50": 17.819350000002565,
+            "p95": 20.383005000001653
+          },
+          "metrics": {
+            "AP": 0.1721731192995256,
+            "AP50": 0.3052346196382567,
+            "AP75": 0.16522744529770025,
+            "AP_S": 0.09538970703481472,
+            "AR500": 0.2859909631478935
+          },
+          "p2_only_count": 5308,
+          "p2_only_retained": 5308,
+          "p2_only_retention": 1.0,
+          "crowded": {
+            "images": 137,
+            "min_small_gt": 67,
+            "small_recall50": 0.5442500930405657,
+            "latency_ms": {
+              "mean": 18.33458978102235,
+              "p50": 18.179000000003498,
+              "p95": 20.70258000000962
+            }
+          }
+        },
+        "coarse": {
+          "latency_ms": {
+            "mean": 15.704227189781035,
+            "p50": 15.492749999999944,
+            "p95": 17.843220000001025
+          },
+          "metrics": {
+            "AP": 0.15042727053653218,
+            "AP50": 0.260550937381926,
+            "AP75": 0.1480777237160327,
+            "AP_S": 0.06924355607905201,
+            "AR500": 0.23820132240714958
+          },
+          "p2_only_count": 5308,
+          "p2_only_retained": 0,
+          "p2_only_retention": 0.0,
+          "crowded": {
+            "images": 137,
+            "min_small_gt": 67,
+            "small_recall50": 0.37513956084852995,
+            "latency_ms": {
+              "mean": 15.860796350364813,
+              "p50": 15.651200000000642,
+              "p95": 18.08026000000069
+            }
+          }
+        },
+        "mask": {
+          "latency_ms": {
+            "mean": 19.214283576642323,
+            "p50": 19.024350000000467,
+            "p95": 21.812754999997708
+          },
+          "metrics": {
+            "AP": 0.17213761084762397,
+            "AP50": 0.30526577074065125,
+            "AP75": 0.16522696608472925,
+            "AP_S": 0.09536673354744836,
+            "AR500": 0.286062997505512
+          },
+          "block_fraction": {
+            "mean": 0.15664689781021898,
+            "p50": 0.15625,
+            "p95": 0.2807499999999999
+          },
+          "fallbacks": 0,
+          "p2_only_count": 5308,
+          "p2_only_retained": 5263,
+          "p2_only_retention": 0.9915222305953278,
+          "crowded": {
+            "images": 137,
+            "min_small_gt": 67,
+            "small_recall50": 0.544101228135467,
+            "latency_ms": {
+              "mean": 19.582550364963282,
+              "p50": 19.442200000000298,
+              "p95": 22.171620000001724
+            }
+          }
+        },
+        "sparse": {
+          "latency_ms": {
+            "mean": 20.89009525547451,
+            "p50": 20.341799999998855,
+            "p95": 24.73125999999999
+          },
+          "metrics": {
+            "AP": 0.1721376217685676,
+            "AP50": 0.3052658767542399,
+            "AP75": 0.16522700618882433,
+            "AP_S": 0.09536673358409434,
+            "AR500": 0.286062997505512
+          },
+          "block_fraction": {
+            "mean": 0.15664689781021898,
+            "p50": 0.15625,
+            "p95": 0.2807499999999999
+          },
+          "fallbacks": 0,
+          "p2_only_count": 5308,
+          "p2_only_retained": 5263,
+          "p2_only_retention": 0.9915222305953278,
+          "crowded": {
+            "images": 137,
+            "min_small_gt": 67,
+            "small_recall50": 0.544101228135467,
+            "latency_ms": {
+              "mean": 21.329478102189658,
+              "p50": 20.840599999999654,
+              "p95": 25.177619999999475
+            }
+          }
+        }
+      },
+      "fusion_sha256": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9",
+      "p2_only_reference": "context-dense"
+    }
+  }
+}

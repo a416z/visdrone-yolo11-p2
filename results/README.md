@@ -7,7 +7,9 @@
 | 五组标准 100 轮 | [对照表](formal/comparison.csv) · [训练协议](formal/protocol.json) · [数据指纹](formal/dataset_manifest.json) · [逐组训练与指标](formal/) |
 | PPT 正式权重复查 | [同一权重的本机 test-dev 复测](recheck/PPT_seed0-local.json) |
 | 六轮 R32DW 空间筛减 | [逐门限与延迟记录](sparse/) · [试验说明](../docs/sparse-results.md) |
-| PPT 融合与 P2–P4 微调 | [空间筛减和同机三头对照](../docs/optimization-results.md) |
+| PPT 融合验证集，RTX 4070 Laptop | [8×8、16×16 分块精度、延迟与算量](followup/ppt-sparse-val.json) |
+| PPT 四头、P2–P4 三头与 R32DW，RTX 2080 Ti | [20 轮微调与配对 test-dev 对照](followup/paired-heads-test-dev.json) |
+| 七条路径统一 test-dev，RTX 2080 Ti | [精度、延迟、掩码与权重指纹](followup/unified-test-dev.json) |
 | 权重与环境验证 | [权重目录](weights.json) · [正式权重校验](formal-weight-validation.json) · [入口检查](validation.json) · [独立环境审计](repository-audit.json) |
 
-历史五组 test-dev 指标、六轮分块的验证集指标、20 轮微调的同机 test-dev 对照使用各自的实验设置。数据划分、设备和权重轮次见对应报告。
+正式五组、六轮分块和后续实验使用各自的实验设置。后续 JSON 保留测量数值和权重摘要，路径统一为数据集名称。RTX 2080 Ti 的配对测试和七条路径统一测试是两场独立测量，延迟按各场次解读。 [实验说明](../docs/optimization-results.md)

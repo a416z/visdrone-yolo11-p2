@@ -1,0 +1,251 @@
+{
+  "split": "VisDrone2019-DET-test-dev",
+  "inputs": 1610,
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "torch": "2.13.0+cu126",
+  "ultralytics": "8.3.163",
+  "weights": {
+    "dense": {
+      "sha256": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789"
+    },
+    "static-three": {
+      "sha256": "2a06861efb797d7bf49749c35124717d6e2cfd7f1e651e1887f48ff7b0e4c905"
+    },
+    "fusion": {
+      "sha256": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9"
+    },
+    "finetuned-four": {
+      "sha256": "27c46966479985097ee826088556872f058b90ef572d753af46d7bc7b74b3b05"
+    }
+  },
+  "primary_modes": [
+    "static-three",
+    "dense",
+    "mask",
+    "sparse"
+  ],
+  "settings": {
+    "imgsz": [
+      640,
+      640
+    ],
+    "batch": 1,
+    "dtype": "FP32",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 500,
+    "tile": 8,
+    "threshold": 0.18,
+    "tile_batch": 32,
+    "dense_fallback": 1.0,
+    "warmup": 32,
+    "timing_only": false,
+    "tf32": false
+  },
+  "timing": "Interleaved mode order on each image; preprocessing through CPU boxes. Excludes image loading, annotation processing and stage profiling.",
+  "p2_only_reference": "The context-dense model versus its P3-P5 path",
+  "result": {
+    "static-three": {
+      "latency_ms": {
+        "mean": 5.178611929620969,
+        "p50": 5.100648995721713,
+        "p95": 5.771156767150387
+      },
+      "metrics": {
+        "AP": 0.14192125934157046,
+        "AP50": 0.2563309021273121,
+        "AP75": 0.14085219274388355,
+        "AP_S": 0.06224459622422785,
+        "AR500": 0.26204385909914274
+      },
+      "p2_only_count": 8054,
+      "p2_only_retained": 7351,
+      "p2_only_retention": 0.9127141792897939,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.42761224047773755,
+        "latency_ms": {
+          "mean": 5.367589659253204,
+          "p50": 5.219284037593752,
+          "p95": 6.090987526113167
+        }
+      }
+    },
+    "dense": {
+      "latency_ms": {
+        "mean": 5.616446922682168,
+        "p50": 5.532215494895354,
+        "p95": 6.187670319923199
+      },
+      "metrics": {
+        "AP": 0.14088937936329746,
+        "AP50": 0.25466153790336427,
+        "AP75": 0.13905241750307526,
+        "AP_S": 0.06140981977950144,
+        "AR500": 0.26203710927800555
+      },
+      "p2_only_count": 8054,
+      "p2_only_retained": 7781,
+      "p2_only_retention": 0.9661037993543581,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.4217333457099539,
+        "latency_ms": {
+          "mean": 5.802752921347453,
+          "p50": 5.681540002115071,
+          "p95": 6.631598010426387
+        }
+      }
+    },
+    "mask": {
+      "latency_ms": {
+        "mean": 5.987809870828823,
+        "p50": 5.889440537430346,
+        "p95": 6.642515998100862
+      },
+      "metrics": {
+        "AP": 0.14139013468246311,
+        "AP50": 0.25491542315662574,
+        "AP75": 0.1397983388986564,
+        "AP_S": 0.061391043474468075,
+        "AR500": 0.26222693406258357
+      },
+      "block_fraction": {
+        "mean": 0.13578260869565217,
+        "p50": 0.1275,
+        "p95": 0.2575
+      },
+      "fallbacks": 0,
+      "p2_only_count": 8054,
+      "p2_only_retained": 7618,
+      "p2_only_retention": 0.9458654084926744,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.41631857421331103,
+        "latency_ms": {
+          "mean": 6.204043708956761,
+          "p50": 6.092453026212752,
+          "p95": 7.064680790062994
+        }
+      }
+    },
+    "sparse": {
+      "latency_ms": {
+        "mean": 5.83539903514602,
+        "p50": 5.62339203315787,
+        "p95": 6.7293650936335325
+      },
+      "metrics": {
+        "AP": 0.14139013750133914,
+        "AP50": 0.25491542646342874,
+        "AP75": 0.1397983256799072,
+        "AP_S": 0.06139106661360748,
+        "AR500": 0.26222693406258357
+      },
+      "block_fraction": {
+        "mean": 0.13578260869565217,
+        "p50": 0.1275,
+        "p95": 0.2575
+      },
+      "fallbacks": 0,
+      "p2_only_count": 8054,
+      "p2_only_retained": 7618,
+      "p2_only_retention": 0.9458654084926744,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.41631857421331103,
+        "latency_ms": {
+          "mean": 6.288716147501589,
+          "p50": 5.853037000633776,
+          "p95": 7.430290407501161
+        }
+      }
+    },
+    "context-dense": {
+      "latency_ms": {
+        "mean": 5.938084189373687,
+        "p50": 5.861268466105685,
+        "p95": 6.5012038219720125
+      },
+      "metrics": {
+        "AP": 0.1414164781563412,
+        "AP50": 0.25512769628909054,
+        "AP75": 0.1398230043074892,
+        "AP_S": 0.06143726545125487,
+        "AR500": 0.2625465041121463
+      },
+      "p2_only_count": 8054,
+      "p2_only_retained": 8054,
+      "p2_only_retention": 1.0,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.41953649555988737,
+        "latency_ms": {
+          "mean": 6.1109030145307415,
+          "p50": 5.9808819787576795,
+          "p95": 6.785089988261461
+        }
+      }
+    },
+    "coarse": {
+      "latency_ms": {
+        "mean": 4.335548272696237,
+        "p50": 4.294698475860059,
+        "p95": 4.625483290874399
+      },
+      "metrics": {
+        "AP": 0.1269350090974288,
+        "AP50": 0.2236767849643152,
+        "AP75": 0.12925034684612843,
+        "AP_S": 0.046518129475725194,
+        "AR500": 0.22028395027066325
+      },
+      "p2_only_count": 8054,
+      "p2_only_retained": 0,
+      "p2_only_retention": 0.0,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.28091834524583065,
+        "latency_ms": {
+          "mean": 4.366319359415177,
+          "p50": 4.3229080038145185,
+          "p95": 4.645109607372433
+        }
+      }
+    },
+    "finetuned-four": {
+      "latency_ms": {
+        "mean": 5.621973887087361,
+        "p50": 5.540205485885963,
+        "p95": 6.222730351146311
+      },
+      "metrics": {
+        "AP": 0.14178661002128748,
+        "AP50": 0.25633082239385147,
+        "AP75": 0.14023680742525652,
+        "AP_S": 0.0620876381196828,
+        "AR500": 0.26186676583011337
+      },
+      "p2_only_count": 8054,
+      "p2_only_retained": 7345,
+      "p2_only_retention": 0.9119692078470325,
+      "crowded": {
+        "images": 407,
+        "min_small_gt": 40,
+        "small_recall50": 0.4276431820291469,
+        "latency_ms": {
+          "mean": 5.808500244673479,
+          "p50": 5.652777035720646,
+          "p95": 6.65684751002118
+        }
+      }
+    }
+  },
+  "metric_units": "AP, recall, block fractions and retention are ratios; latency is in milliseconds."
+}
