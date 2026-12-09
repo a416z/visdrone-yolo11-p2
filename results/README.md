@@ -1,6 +1,6 @@
 # 实验数据归档
 
-[项目首页](../README.md) · [最新实验报告](../docs/optimization-results.md) · [复现说明](../docs/reproduction.md)
+[项目首页](../README.md) · [优化实验报告](../docs/optimization-results.md) · [查询预算阶段报告](../docs/query-budget-results.md) · [复现说明](../docs/reproduction.md)
 
 | 数据 | 口径与入口 |
 | --- | --- |
@@ -11,6 +11,7 @@
 | PPT 四头、P2–P4 三头与 R32DW，RTX 2080 Ti | [20 轮微调与配对 test-dev 对照](followup/paired-heads-test-dev.json) |
 | 七条路径统一 test-dev，RTX 2080 Ti | [精度、延迟、掩码与权重指纹](followup/unified-test-dev.json) |
 | P2 空间筛减的位置账目 | [各尺度、分配置均值与整套数据累计值](followup/p2-position-counts.json) |
+| A–F 查询预算与执行实测 | [固定逐图预算、实际分块、离线换块、补齐与索引复测、B10 服务器同场数据](followup/query-budget-summary.json) |
 | 四头与三头后续 20 轮复训，500 与 1000 框 | [末轮摘要、逐张量核验、逐次延迟及精度](followup/paired-heads-recheck.json) · [证据口径](../docs/optimization-results.md#候选框上限与复训核验) |
 | 权重与环境验证 | [权重目录](weights.json) · [正式权重校验](formal-weight-validation.json) · [入口检查](validation.json) · [独立环境审计](repository-audit.json) |
 

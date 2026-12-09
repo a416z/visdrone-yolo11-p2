@@ -2,13 +2,13 @@
 
 在 YOLO11n 上增加步长为 4 的 P2 检测分支，并比较轻量回归头、静态三头与查询分块在 VisDrone 上的精度、算量和单帧延迟。
 
-[成果结论](#成果结论) · [优化路线](#优化路线) · [网络结构](docs/architecture.md) · [实验报告](docs/optimization-results.md) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[成果结论](#成果结论) · [优化路线](#优化路线) · [查询预算阶段报告](docs/query-budget-results.md) · [网络结构](docs/architecture.md) · [实验报告](docs/optimization-results.md) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
 ## 成果结论
 
 - **P2 提升小目标精度，PPT 回归头降低新增算量。** 原 P2 将 AP<sub>S</sub> 从 **5.03% 提到 6.05%**，PPT 在同配方中达到 **6.14%**，全网算量比原 P2 低 **22.6%**。 [五组正式结果](#五组正式结果)
 - **静态三头取得最快的实测尾延迟。** 统一测速中 P95 从 **6.22 降到 5.77 ms**。500 和 1000 框配对复测中，小目标 AP 基本持平，P95 分别降低 **8.85% 和 8.09%**，AP<sub>L</sub> 低约 **0.34–0.39 个百分点**。 [配对复测与种子核验](docs/optimization-results.md#候选框上限与复训核验)
-- **动态分块平均把 test-dev 每图位置从 34,000 减到约 11,876。** 同次测试保留 **94.59%** 的 P2 独有小目标，实际分块 P95 为 **6.73 ms**，同掩码全图后筛为 **6.64 ms**。 [位置统计与分块实测](docs/optimization-results.md#预测位置统计)
+- **动态分块已验证空间冗余，紧预算下继续用 C20 作查询基线。** 初始动态查询在 test-dev 上把每图位置从 **34,000** 减到约 **11,876**。A–F 组验证中，**30,660 块**下的最佳实际结果保留 **5,260** 个 P2 独有目标，距原预算 B10 的 **5,272** 个还差 12 个。 [位置统计](docs/optimization-results.md#预测位置统计) · [A–F 组与最新实测](docs/query-budget-results.md)
 
 ## 优化路线
 
@@ -27,6 +27,7 @@ flowchart TD
 | [轻量化回归头](docs/architecture.md#p2-回归头) | 原 P2 的新增算量约 **78%** 来自回归头。R32DW 的算量低于原 P2 **27.0%**。PPT 的 AP<sub>S</sub> 为 **6.14%**，算量低于原 P2 **22.6%**。 |
 | [静态三头](docs/architecture.md#静态三头) | 去掉 P5 预测和专用末端 Neck，保留参与融合的深层 Backbone。四头与三头从同一份 PPT 末轮权重各微调 20 轮。 |
 | [动态分块](docs/optimization-results.md#分块推理流程) | P3 查询热图选择 P2 块，分块卷积配合全图上下文适配器。验证集上保留 **99.15%** 的 P2 独有小目标，整网估算 **8.04 → 7.24 GFLOPs**。 |
+| [查询预算优化](docs/query-budget-results.md) | 用困难正块监督改进紧预算选块。验证集 90% 档的离线换块在同样 **30,660** 块下找回 **48** 个漏检，训练后的查询头仍在验证如何保住既有命中。 |
 
 ## 五组正式结果
 
@@ -58,6 +59,8 @@ VisDrone2019-DET test-dev（1,610 张），640 输入。五组采用同一训练
 三头相对四头的 P95 降低 **7.3%**，两者的 AP<sub>S</sub> 接近。分块和稠密后筛在 test-dev 都保留 **94.59%（7,618 / 8,054）** 的 P2 独有小目标，分块 P95 高 **0.09 ms**。
 
 [七条路径完整结果](docs/optimization-results.md#统一测速) · [原始精度与延迟数据](results/followup/unified-test-dev.json) · [500 和 1000 框配对复测](docs/optimization-results.md#候选框上限与复训核验)
+
+B10 后续同场复测中，动态分块和静态三头的 P95 分别为 **6.25 和 5.72 ms**，分别保留 **7,696 和 7,351** 个 P2 独有参考目标。 [B10 同场复测](docs/query-budget-results.md#算得更少以后尾延迟怎样变化)
 
 ## 快速预测
 

@@ -1,0 +1,480 @@
+{
+  "as_of": "2026-12-09",
+  "protocol": {
+    "dataset": "VisDrone2019-DET",
+    "validation_images": 548,
+    "validation_p2_only_references": 5308,
+    "test_dev_images": 1610,
+    "test_dev_p2_only_references": 8054,
+    "input_size": 640,
+    "inference_dtype": "FP32",
+    "batch": 1,
+    "max_detections": 500,
+    "tile_size": 8,
+    "default_tile_batch_padding": 32,
+    "fixed_per_image": "Dense inference followed by per-image Top-K masking of P2 output using original per-image budgets.",
+    "threshold_sparse": "Actual sparse inference using thresholds calibrated on val to match dataset-level block totals.",
+    "reference": "Small targets matched by the fused dense path at same-class IoU >= 0.5 and missed by the same detector with only P3-P5."
+  },
+  "fixed_per_image_ablation": {
+    "A20_vs_initial_val_original": {
+      "blocks_total": 34337,
+      "candidate_retained": 5262,
+      "baseline_retained": 5263,
+      "delta": -1
+    },
+    "B10_vs_initial_val_original": {
+      "blocks_total": 34337,
+      "candidate_retained": 5273,
+      "baseline_retained": 5263,
+      "delta": 10
+    },
+    "B10_vs_initial_test_dev_original": {
+      "blocks_total": 87444,
+      "candidate_retained": 7654,
+      "baseline_retained": 7618,
+      "delta": 36
+    },
+    "C20_seed_1_vs_B10_val_80": {
+      "blocks_total": 27249,
+      "candidate_retained": 5223,
+      "baseline_retained": 5198,
+      "delta": 25
+    },
+    "C20_seed_2_vs_B10_val_80": {
+      "blocks_total": 27249,
+      "candidate_retained": 5225,
+      "baseline_retained": 5198,
+      "delta": 27
+    },
+    "D20_vs_C20_val_90": {
+      "blocks_total": 30660,
+      "candidate_retained": 5261,
+      "baseline_retained": 5260,
+      "delta": 1
+    },
+    "D20_vs_C20_val_80": {
+      "blocks_total": 27249,
+      "candidate_retained": 5216,
+      "baseline_retained": 5223,
+      "delta": -7
+    },
+    "E10_seed_1_vs_C20_val_90": {
+      "blocks_total": 30660,
+      "candidate_retained": 5241,
+      "baseline_retained": 5260,
+      "delta": -19
+    },
+    "E10_seed_2_vs_C20_val_90": {
+      "blocks_total": 30660,
+      "candidate_retained": 5239,
+      "baseline_retained": 5258,
+      "delta": -19
+    },
+    "F20_vs_C20_val_original": {
+      "blocks_total": 34337,
+      "candidate_retained": 5280,
+      "baseline_retained": 5276,
+      "delta": 4
+    },
+    "F20_vs_C20_val_90": {
+      "blocks_total": 30660,
+      "candidate_retained": 5257,
+      "baseline_retained": 5260,
+      "delta": -3
+    },
+    "F20_vs_C20_val_80": {
+      "blocks_total": 27249,
+      "candidate_retained": 5223,
+      "baseline_retained": 5223,
+      "delta": 0
+    }
+  },
+  "val_annotation_guided_swap": {
+    "original_blocks": 34337,
+    "budget_blocks": 30660,
+    "p2_only_targets": 5308,
+    "baseline_hits": 5260,
+    "after_swap_hits": 5308,
+    "recovered_targets": 48,
+    "swaps": 44,
+    "checked_sparse": 62,
+    "checked_sparse_swap": 40,
+    "zero_budget_misses": 0,
+    "no_direct_support_misses": 0,
+    "selected_support_misses": 0,
+    "no_verified_swap_misses": 0,
+    "positive_teacher_blocks": 44,
+    "positive_teacher_images": 40,
+    "images": 548,
+    "budget_fraction": 0.9
+  },
+  "val_fixed_90_subgroups": {
+    "E10_seed_1": {
+      "c20_missed": {
+        "images": 40,
+        "found": 11,
+        "lost": 6,
+        "net": 5
+      },
+      "c20_preserved_all": {
+        "images": 508,
+        "found": 0,
+        "lost": 24,
+        "net": -24
+      }
+    },
+    "E10_seed_2": {
+      "c20_missed": {
+        "images": 41,
+        "found": 12,
+        "lost": 5,
+        "net": 7
+      },
+      "c20_preserved_all": {
+        "images": 507,
+        "found": 0,
+        "lost": 26,
+        "net": -26
+      }
+    },
+    "F20_seed_1": {
+      "c20_missed": {
+        "images": 40,
+        "found": 7,
+        "lost": 2,
+        "net": 5
+      },
+      "c20_preserved_all": {
+        "images": 508,
+        "found": 0,
+        "lost": 8,
+        "net": -8
+      }
+    }
+  },
+  "F_teacher_supervision": {
+    "query_seed": 1,
+    "train_images": 6471,
+    "C_positive_blocks_retained": 799,
+    "E_positive_blocks": 805,
+    "overlap": 419,
+    "additional_positive_blocks": 386,
+    "images_with_additional_blocks": 360,
+    "additional_loss_weight": 0.5
+  },
+  "val_sparse_threshold_runs": {
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "runtime": {
+      "torch": "2.8.0+cu126",
+      "ultralytics": "8.4.184"
+    },
+    "runs": {
+      "C20_95": {
+        "C20": {
+          "retained": 5266,
+          "ap_s_percent": 9.534812,
+          "p50_ms": 22.46405,
+          "p95_ms": 26.37885,
+          "threshold": 0.294444590806961,
+          "active_blocks_total": 32372,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 41248
+        },
+        "B10_same_budget": {
+          "retained": 5254,
+          "ap_s_percent": 9.536434,
+          "p50_ms": 22.20595,
+          "p95_ms": 26.594225,
+          "threshold": 0.230383977293968,
+          "active_blocks_total": 32372,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 41440
+        },
+        "B10_original_budget": {
+          "retained": 5272,
+          "ap_s_percent": 9.537429,
+          "p50_ms": 22.38115,
+          "p95_ms": 26.692225,
+          "threshold": 0.204417869448662,
+          "active_blocks_total": 34337,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 42976
+        }
+      },
+      "C20_90": {
+        "C20": {
+          "retained": 5257,
+          "ap_s_percent": 9.534901,
+          "p50_ms": 21.85625,
+          "p95_ms": 26.340415,
+          "threshold": 0.320441365242004,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39424
+        },
+        "B10_same_budget": {
+          "retained": 5242,
+          "ap_s_percent": 9.533233,
+          "p50_ms": 22.1744,
+          "p95_ms": 26.580835,
+          "threshold": 0.255969524383545,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39712
+        },
+        "B10_original_budget": {
+          "retained": 5272,
+          "ap_s_percent": 9.537429,
+          "p50_ms": 22.39975,
+          "p95_ms": 26.11181,
+          "threshold": 0.204417869448662,
+          "active_blocks_total": 34337,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 42976
+        }
+      },
+      "C20_85": {
+        "C20": {
+          "retained": 5251,
+          "ap_s_percent": 9.535016,
+          "p50_ms": 21.2937,
+          "p95_ms": 26.720435,
+          "threshold": 0.349019587039948,
+          "active_blocks_total": 28923,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 37184
+        },
+        "B10_same_budget": {
+          "retained": 5224,
+          "ap_s_percent": 9.524651,
+          "p50_ms": 21.0085,
+          "p95_ms": 26.731875,
+          "threshold": 0.285657942295074,
+          "active_blocks_total": 28923,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 37312
+        },
+        "B10_original_budget": {
+          "retained": 5272,
+          "ap_s_percent": 9.537429,
+          "p50_ms": 21.22385,
+          "p95_ms": 27.064765,
+          "threshold": 0.204417869448662,
+          "active_blocks_total": 34337,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 42976
+        }
+      },
+      "D20_90": {
+        "D20": {
+          "retained": 5260,
+          "ap_s_percent": 9.535662,
+          "p50_ms": 21.9447,
+          "p95_ms": 26.103705,
+          "threshold": 0.308139055967331,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 38944
+        },
+        "matched_C20": {
+          "retained": 5257,
+          "ap_s_percent": 9.534901,
+          "p50_ms": 21.57365,
+          "p95_ms": 26.118855,
+          "threshold": 0.320441365242004,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39424
+        }
+      },
+      "E10_seed_1_90": {
+        "E10_seed_1": {
+          "retained": 5241,
+          "ap_s_percent": 9.532244,
+          "p50_ms": 22.66105,
+          "p95_ms": 25.921905,
+          "threshold": 0.290461987257004,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39104
+        },
+        "matched_C20": {
+          "retained": 5257,
+          "ap_s_percent": 9.534901,
+          "p50_ms": 22.7808,
+          "p95_ms": 26.360825,
+          "threshold": 0.320441365242004,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39424
+        }
+      },
+      "E10_seed_2_90": {
+        "E10_seed_2": {
+          "retained": 5244,
+          "ap_s_percent": 9.531695,
+          "p50_ms": 20.9889,
+          "p95_ms": 25.09997,
+          "threshold": 0.314767897129059,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39232
+        },
+        "matched_C20": {
+          "retained": 5254,
+          "ap_s_percent": 9.534812,
+          "p50_ms": 20.9793,
+          "p95_ms": 24.95905,
+          "threshold": 0.309130847454071,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39328
+        }
+      },
+      "F20_90": {
+        "F20": {
+          "retained": 5254,
+          "ap_s_percent": 9.534139,
+          "p50_ms": 21.03035,
+          "p95_ms": 25.24871,
+          "threshold": 0.330306828022003,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39200
+        },
+        "matched_C20": {
+          "retained": 5257,
+          "ap_s_percent": 9.534901,
+          "p50_ms": 21.0723,
+          "p95_ms": 25.434495,
+          "threshold": 0.320441365242004,
+          "active_blocks_total": 30660,
+          "dense_fallbacks": 0,
+          "padded_blocks_total": 39424
+        }
+      }
+    }
+  },
+  "local_execution": {
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "padding_sweep_separate_sessions": [
+      {
+        "padding_multiple": 32,
+        "active_blocks_total": 34337,
+        "padded_blocks_total": 43072,
+        "p50_ms": 20.1886,
+        "p95_ms": 24.649815
+      },
+      {
+        "padding_multiple": 16,
+        "active_blocks_total": 34337,
+        "padded_blocks_total": 38416,
+        "p50_ms": 20.30585,
+        "p95_ms": 25.262165
+      },
+      {
+        "padding_multiple": 8,
+        "active_blocks_total": 34337,
+        "padded_blocks_total": 36232,
+        "p50_ms": 21.27875,
+        "p95_ms": 27.48222
+      }
+    ],
+    "reuse_32_online_paired_sessions": [
+      {
+        "session": "with_padding_8",
+        "warmup_images": 32,
+        "rounds": [
+          {
+            "p50_delta_ms": -0.1459,
+            "p95_delta_ms": 0.3203
+          },
+          {
+            "p50_delta_ms": -0.1014,
+            "p95_delta_ms": -0.39571
+          },
+          {
+            "p50_delta_ms": -0.2541,
+            "p95_delta_ms": -0.374275
+          }
+        ]
+      },
+      {
+        "session": "padding_32_only",
+        "warmup_images": 64,
+        "rounds": [
+          {
+            "p50_delta_ms": -0.35055,
+            "p95_delta_ms": 0.39671
+          },
+          {
+            "p50_delta_ms": -0.2826,
+            "p95_delta_ms": -0.161105
+          },
+          {
+            "p50_delta_ms": -0.3785,
+            "p95_delta_ms": -0.35015
+          }
+        ]
+      }
+    ],
+    "fixed_mask_parity_images": 548,
+    "fixed_mask_parity_retained": 5276,
+    "fixed_mask_parity_max_abs_box_delta": 0.0,
+    "fixed_mask_parity_max_abs_score_delta": 0.0,
+    "boundary_cases_passed": 36
+  },
+  "server_test_dev_b10_paired_session": {
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "runtime": {
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163"
+    },
+    "weight_sha256": {
+      "detector": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+      "original": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9",
+      "trained": "f10a44f5a1bab687cc9886bca46c4dbb19f4413edfdc3b2fe5993b5453df94a9",
+      "static-three": "2a06861efb797d7bf49749c35124717d6e2cfd7f1e651e1887f48ff7b0e4c905"
+    },
+    "val_calibration": {
+      "images": 548,
+      "threshold": 0.2044178694486618,
+      "target_active_blocks": 34337,
+      "pooled_active_blocks": 34337,
+      "selected_epoch": 10
+    },
+    "paths": {
+      "fused_dense": {
+        "retained": 8054,
+        "ap_s_percent": 6.143727,
+        "p50_ms": 5.838127,
+        "p95_ms": 6.432988
+      },
+      "original_dynamic": {
+        "retained": 7618,
+        "ap_s_percent": 6.139107,
+        "p50_ms": 5.585219,
+        "p95_ms": 6.261732,
+        "threshold": 0.18,
+        "active_blocks_total": 87444,
+        "dense_fallbacks": 0
+      },
+      "B10_locked_dynamic": {
+        "retained": 7696,
+        "ap_s_percent": 6.140275,
+        "p50_ms": 5.575706,
+        "p95_ms": 6.253706,
+        "threshold": 0.2044178694486618,
+        "active_blocks_total": 90615,
+        "dense_fallbacks": 0
+      },
+      "static_P2_P3_P4": {
+        "retained": 7351,
+        "ap_s_percent": 6.22446,
+        "p50_ms": 5.110192,
+        "p95_ms": 5.722584
+      }
+    }
+  }
+}
