@@ -1,9 +1,22 @@
 # 实验数据归档
 
-[项目首页](../README.md) · [优化实验报告](../docs/optimization-results.md) · [查询预算阶段报告](../docs/query-budget-results.md) · [复现说明](../docs/reproduction.md)
+[项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
+
+## 2026-12-10 后续实验
+
+[实验目录与 SHA-256 校验](followup/2026-12-10/README.md)包含 G–M、C20 单查询、跨图配额校准，以及后处理、输入缓冲与索引复用的跟进数据。
+
+| 想复核的结论 | 数据 |
+| --- | --- |
+| 严格预算下的排序、换块、阈值和跨图分配 | [查询与配额报告](../docs/query-budget-followup.md) · [K 实跑](followup/2026-12-10/k-budget-sweep.json) · [M1 等预算](followup/2026-12-10/m1-equal-quota.json) · [M2 配额回放](followup/2026-12-10/m2-image-quota.json) |
+| 延迟花在何处，两项等价优化各自省多少 | [执行结果报告](../docs/runtime-results.md) · [M3 分段](followup/2026-12-10/m3-stage-profile.json) · [后处理逐图](followup/2026-12-10/postprocess-timing.json) · [预处理与索引逐图](followup/2026-12-10/preprocess-timing.json) |
+| 单查询和跨图策略是否达到验收条件 | [结果总表](followup/2026-12-10/runtime-and-quota-summary.json) · [单查询 test-dev](followup/2026-12-10/single-query-test-dev.json) · [跨图五折](followup/2026-12-10/quota-abstention.json) |
+
+## 基础和历史对照
 
 | 数据 | 口径与入口 |
 | --- | --- |
+| 早期方案筛选 | [分辨率、P2 融合宽度、回归头、SPD 和 SAHI 摘要](followup/early-screening.json) · [口径与结论](../docs/optimization-results.md#早期方案筛选) |
 | 五组标准 100 轮 | [对照表](formal/comparison.csv) · [训练协议](formal/protocol.json) · [数据指纹](formal/dataset_manifest.json) · [逐组训练与指标](formal/) |
 | PPT 正式权重复查 | [同一权重的本机 test-dev 复测](recheck/PPT_seed0-local.json) |
 | 六轮 R32DW 空间筛减 | [逐门限与延迟记录](sparse/) · [试验说明](../docs/sparse-results.md) |

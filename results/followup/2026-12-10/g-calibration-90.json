@@ -1,0 +1,84 @@
+{
+  "split": "VisDrone2019-DET-val",
+  "images": 548,
+  "full_split": true,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "versions": {
+    "torch": "2.8.0+cu126",
+    "ultralytics": "8.4.184"
+  },
+  "weights": {
+    "detector": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+    "original": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9",
+    "reference": "3c32f8cdec4a169cfca37008d8fe5851cff44b9156d7f31b370b576c77f18304",
+    "candidate": "c452f184782d3d5dea792a3cfd39c50944d7d9e2be0ba886eecbb7ed102f572c"
+  },
+  "settings": {
+    "input_size": 640,
+    "dtype": "FP32",
+    "batch": 1,
+    "tile": 8,
+    "tile_batch": 32,
+    "original_threshold": 0.18,
+    "blocks_per_image": 400,
+    "target_rule": "sum of per-image floored budgets",
+    "threshold_rule": "score strictly greater than threshold"
+  },
+  "budgets": {
+    "0.9": {
+      "target_active_blocks": 30660,
+      "fixed_per_image_workload": {
+        "active_blocks": 30660,
+        "active_blocks_per_image": {
+          "mean": 55.948905109489054,
+          "p50": 55.5,
+          "p95": 100.29999999999995
+        },
+        "active_p2_positions_per_image": 3580.7299270072995,
+        "padded_sparse_blocks": 39104,
+        "padded_sparse_blocks_per_image": {
+          "mean": 71.35766423357664,
+          "p50": 64.0,
+          "p95": 128.0
+        },
+        "dense_fallback_images": 0
+      },
+      "reference": {
+        "threshold": 0.3204413652420044,
+        "blocks_equal_to_threshold": 1,
+        "active_blocks": 30660,
+        "active_blocks_per_image": {
+          "mean": 55.948905109489054,
+          "p50": 56.0,
+          "p95": 101.29999999999995
+        },
+        "active_p2_positions_per_image": 3580.7299270072995,
+        "padded_sparse_blocks": 39424,
+        "padded_sparse_blocks_per_image": {
+          "mean": 71.94160583941606,
+          "p50": 64.0,
+          "p95": 128.0
+        },
+        "dense_fallback_images": 0
+      },
+      "candidate": {
+        "threshold": 0.31933751702308655,
+        "blocks_equal_to_threshold": 1,
+        "active_blocks": 30660,
+        "active_blocks_per_image": {
+          "mean": 55.948905109489054,
+          "p50": 56.0,
+          "p95": 101.64999999999998
+        },
+        "active_p2_positions_per_image": 3580.7299270072995,
+        "padded_sparse_blocks": 39200,
+        "padded_sparse_blocks_per_image": {
+          "mean": 71.53284671532846,
+          "p50": 64.0,
+          "p95": 128.0
+        },
+        "dense_fallback_images": 0
+      }
+    }
+  }
+}

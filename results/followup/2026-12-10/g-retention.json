@@ -1,0 +1,150 @@
+{
+  "validation_images": 548,
+  "validation_p2_only_references": 5308,
+  "train_images": 6471,
+  "train_exchange_images": 683,
+  "train_swaps": 805,
+  "training_seconds": 239.0,
+  "fixed": {
+    "C20": {
+      "original": {
+        "enabled_blocks": 34337,
+        "retained": 5276
+      },
+      "90": {
+        "enabled_blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "enabled_blocks": 27249,
+        "retained": 5223
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    },
+    "G02": {
+      "original": {
+        "enabled_blocks": 34337,
+        "retained": 5277
+      },
+      "90": {
+        "enabled_blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "enabled_blocks": 27249,
+        "retained": 5223
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    },
+    "G04": {
+      "original": {
+        "enabled_blocks": 34337,
+        "retained": 5279
+      },
+      "90": {
+        "enabled_blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "enabled_blocks": 27249,
+        "retained": 5224
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    },
+    "G06": {
+      "original": {
+        "enabled_blocks": 34337,
+        "retained": 5277
+      },
+      "90": {
+        "enabled_blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "enabled_blocks": 27249,
+        "retained": 5222
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 1,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 1
+        }
+      }
+    }
+  },
+  "actual_90": {
+    "C20": {
+      "enabled_blocks": 30660,
+      "padded_blocks": 39424,
+      "retained": 5257,
+      "AP_S_percent": 9.534901486745193,
+      "p50_ms": 21.568599999998384,
+      "p95_ms": 25.393739999996967,
+      "threshold": 0.320441365242004,
+      "fallbacks": 0
+    },
+    "G04": {
+      "enabled_blocks": 30660,
+      "padded_blocks": 39200,
+      "retained": 5257,
+      "AP_S_percent": 9.535145108246725,
+      "p50_ms": 21.535750000005294,
+      "p95_ms": 25.27256499999737,
+      "threshold": 0.319337517023087,
+      "fallbacks": 0
+    }
+  },
+  "target": {
+    "enabled_blocks": 30660,
+    "minimum_retained": 5272,
+    "deficit": 15
+  },
+  "train_swap_diagnostic_G04": {
+    "matched_cached_initial_masks": 385,
+    "matched_cached_swapped_masks": 16,
+    "retained_original_unchanged_blocks": 32936,
+    "correct_score_order_pairs": 33,
+    "added_block_selected_pairs": 31,
+    "both_sides_follow_swap_pairs": 23,
+    "median_incoming_minus_outgoing_logit": -0.22202444076538086
+  }
+}

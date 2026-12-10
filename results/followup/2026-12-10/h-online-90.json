@@ -1,0 +1,162 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "versions": {
+    "torch": "2.8.0+cu126",
+    "ultralytics": "8.4.184"
+  },
+  "inputs": 548,
+  "split": "VisDrone2019-DET-val",
+  "settings": {
+    "image_size": 640,
+    "batch": 1,
+    "inference_dtype": "FP32",
+    "threshold": 0.18,
+    "tile": 8,
+    "tile_batch": 32,
+    "warmup": 32,
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 500,
+    "matched_threshold_only": true,
+    "trained_threshold": 0.319156259298325,
+    "reference_threshold": 0.320441365242004
+  },
+  "weights": {
+    "detector": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+    "original": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9",
+    "trained": "56d1a2b9c8f30a34121f18116d3bac3a372e394c6487817fa5b7304ebbfa6fc4",
+    "reference": "3c32f8cdec4a169cfca37008d8fe5851cff44b9156d7f31b370b576c77f18304"
+  },
+  "threshold_benchmark": {
+    "context-dense": {
+      "latency_ms": {
+        "mean": 20.217922810218784,
+        "p50": 20.205599999999713,
+        "p95": 23.365025000004277
+      },
+      "p2_only_count": 5308,
+      "p2_only_retained": 5308,
+      "p2_only_retention": 1.0,
+      "crowded": {
+        "images": 137,
+        "min_small_gt": 67,
+        "small_recall50": 0.5442500930405657,
+        "latency_ms": {
+          "mean": 20.921892700729718,
+          "p50": 20.79249999999888,
+          "p95": 24.129720000004795
+        }
+      }
+    },
+    "coarse": {
+      "latency_ms": {
+        "mean": 16.628709306569487,
+        "p50": 16.52234999999891,
+        "p95": 19.1775150000014
+      },
+      "p2_only_count": 5308,
+      "p2_only_retained": 0,
+      "p2_only_retention": 0.0,
+      "crowded": {
+        "images": 137,
+        "min_small_gt": 67,
+        "small_recall50": 0.37513956084852995,
+        "latency_ms": {
+          "mean": 16.631164233576648,
+          "p50": 16.494700000002638,
+          "p95": 19.324100000002886
+        }
+      }
+    },
+    "reference-sparse": {
+      "latency_ms": {
+        "mean": 22.097418248175043,
+        "p50": 21.90899999999729,
+        "p95": 25.934604999998534
+      },
+      "metrics": {
+        "AP": 0.17213061600185287,
+        "AP50": 0.30532675307256835,
+        "AP75": 0.16523454443385718,
+        "AP_S": 0.09534901486745194,
+        "AR500": 0.28584626426668436
+      },
+      "block_fraction": {
+        "mean": 0.13987226277372264,
+        "p50": 0.14,
+        "p95": 0.25324999999999986
+      },
+      "fallbacks": 0,
+      "active_blocks": {
+        "mean": 55.948905109489054,
+        "p50": 56.0,
+        "p95": 101.29999999999995
+      },
+      "active_p2_positions_mean": 3580.7299270072995,
+      "padded_sparse_blocks": {
+        "images": 548,
+        "mean": 71.94160583941606,
+        "p50": 64.0,
+        "p95": 128.0
+      },
+      "p2_only_count": 5308,
+      "p2_only_retained": 5257,
+      "p2_only_retention": 0.9903918613413715,
+      "crowded": {
+        "images": 137,
+        "min_small_gt": 67,
+        "small_recall50": 0.5438779307778191,
+        "latency_ms": {
+          "mean": 22.85317153284707,
+          "p50": 22.640300000000835,
+          "p95": 27.340440000001816
+        }
+      }
+    },
+    "trained-calibrated-sparse": {
+      "latency_ms": {
+        "mean": 22.095283576642345,
+        "p50": 21.74994999999935,
+        "p95": 25.945074999997964
+      },
+      "metrics": {
+        "AP": 0.17212486125846083,
+        "AP50": 0.3053259402599473,
+        "AP75": 0.16520148997366546,
+        "AP_S": 0.09534867320470011,
+        "AR500": 0.2858121207535636
+      },
+      "block_fraction": {
+        "mean": 0.1398722627737226,
+        "p50": 0.14,
+        "p95": 0.25487499999999985
+      },
+      "fallbacks": 0,
+      "active_blocks": {
+        "mean": 55.948905109489054,
+        "p50": 56.0,
+        "p95": 101.94999999999993
+      },
+      "active_p2_positions_mean": 3580.7299270072995,
+      "padded_sparse_blocks": {
+        "images": 548,
+        "mean": 71.5912408759124,
+        "p50": 64.0,
+        "p95": 128.0
+      },
+      "p2_only_count": 5308,
+      "p2_only_retained": 5257,
+      "p2_only_retention": 0.9903918613413715,
+      "crowded": {
+        "images": 137,
+        "min_small_gt": 67,
+        "small_recall50": 0.5438034983252699,
+        "latency_ms": {
+          "mean": 22.80494744525542,
+          "p50": 22.301099999999963,
+          "p95": 27.23869999999948
+        }
+      }
+    }
+  }
+}

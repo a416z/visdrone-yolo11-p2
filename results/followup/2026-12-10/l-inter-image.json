@@ -1,0 +1,236 @@
+{
+  "sequence": [
+    "K validation six-tier actual sweep",
+    "K local three-round timing",
+    "K independent server score and three timing rounds",
+    "L0 bounded label-guided allocation",
+    "L1 train-only quota shift and validation sparse benchmark"
+  ],
+  "k_results": "k-budget-sweep.json",
+  "expected_blocks": 30660,
+  "acceptance_retained": 5272,
+  "reference_targets": 5308,
+  "images": 548,
+  "l0": {
+    "baseline": {
+      "active_blocks": 30660,
+      "padded_blocks": 39424,
+      "dense_fallback_images": 0,
+      "padded_sparse_blocks": 39424,
+      "active_blocks_per_image": {
+        "mean": 55.948905109489054,
+        "p50": 56.0,
+        "p95": 101.29999999999995
+      },
+      "padded_blocks_per_image": {
+        "mean": 71.94160583941606,
+        "p50": 64.0,
+        "p95": 128.0
+      }
+    },
+    "selected": {
+      "active_blocks": 30660,
+      "padded_blocks": 35200,
+      "dense_fallback_images": 0,
+      "padded_sparse_blocks": 35200,
+      "active_blocks_per_image": {
+        "mean": 55.948905109489054,
+        "p50": 58.0,
+        "p95": 96.0
+      },
+      "padded_blocks_per_image": {
+        "mean": 64.23357664233576,
+        "p50": 64.0,
+        "p95": 96.0
+      }
+    },
+    "comparison": {
+      "images": 548,
+      "changed_images": 213,
+      "found": 22,
+      "lost": 0,
+      "net": 22,
+      "baseline_retained": 5257,
+      "selected_retained": 5279,
+      "baseline_missed": {
+        "images": 42,
+        "changed_images": 26,
+        "found": 22,
+        "lost": 0,
+        "net": 22,
+        "baseline_retained": 438,
+        "selected_retained": 460
+      },
+      "baseline_complete": {
+        "images": 506,
+        "changed_images": 187,
+        "found": 0,
+        "lost": 0,
+        "net": 0,
+        "baseline_retained": 4819,
+        "selected_retained": 4819
+      }
+    },
+    "parity": {
+      "baseline_masks_verified": 548,
+      "selected_masks_verified": 548,
+      "distinct_selected_masks_verified": 213,
+      "mismatched_target_identities": 0
+    },
+    "blocks_moved": 602,
+    "offset_counts": {
+      "-8": 46,
+      "-7": 1,
+      "-6": 2,
+      "-5": 3,
+      "-4": 30,
+      "-3": 3,
+      "-2": 19,
+      "-1": 33,
+      "0": 335,
+      "2": 1,
+      "8": 75
+    },
+    "scope": "Label-guided offline allocation. The optimum applies only to the tested quotas with frozen C20 ranking and preserved baseline hit identities. This is neither a learned policy nor a latency measurement."
+  },
+  "l1": {
+    "fit_seed": 1,
+    "dropped_budget_mismatch": 1,
+    "training": {
+      "fit": {
+        "images": 5176,
+        "positives": {
+          "gain_proxy_next_8": 187,
+          "sole_support_risk_proxy_last_8": 572
+        },
+        "highest_pressure_decile_images": 517,
+        "highest_pressure_decile_positives": {
+          "gain_proxy_next_8": 29,
+          "sole_support_risk_proxy_last_8": 80
+        }
+      },
+      "held": {
+        "images": 1294,
+        "positives": {
+          "gain_proxy_next_8": 54,
+          "sole_support_risk_proxy_last_8": 134
+        },
+        "highest_pressure_decile_images": 129,
+        "highest_pressure_decile_positives": {
+          "gain_proxy_next_8": 6,
+          "sole_support_risk_proxy_last_8": 13
+        }
+      }
+    },
+    "calibration": {
+      "inputs": 548,
+      "threshold": 0.3196687400341034,
+      "label_free": true,
+      "active_blocks": 30660,
+      "blocks_equal_to_threshold": 1,
+      "offsets": {
+        "mean": -0.0010258782875444445,
+        "p50": -0.0008875455823726952,
+        "p95": 0.0023732541361823675
+      }
+    },
+    "baseline": {
+      "latency_ms": {
+        "mean": 17.413789598539626,
+        "p50": 17.1424999999914,
+        "p95": 20.39552999998477
+      },
+      "metrics": {
+        "AP": 0.17213061600185287,
+        "AP50": 0.30532675307256835,
+        "AP75": 0.16523454443385718,
+        "AP_S": 0.09534901486745194,
+        "AR500": 0.28584626426668436
+      },
+      "block_fraction": {
+        "mean": 0.13987226277372264,
+        "p50": 0.14,
+        "p95": 0.25324999999999986
+      },
+      "fallbacks": 0,
+      "active_blocks": {
+        "mean": 55.948905109489054,
+        "p50": 56.0,
+        "p95": 101.29999999999995
+      },
+      "active_p2_positions_mean": 3580.7299270072995,
+      "padded_sparse_blocks": {
+        "images": 548,
+        "mean": 71.94160583941606,
+        "p50": 64.0,
+        "p95": 128.0
+      },
+      "p2_only_count": 5308,
+      "p2_only_retained": 5257,
+      "p2_only_retention": 0.9903918613413715,
+      "crowded": {
+        "images": 137,
+        "min_small_gt": 67,
+        "small_recall50": 0.5438779307778191,
+        "latency_ms": {
+          "mean": 18.149140875912956,
+          "p50": 17.758299999997007,
+          "p95": 21.997139999996307
+        }
+      },
+      "active_blocks_total": 30660,
+      "padded_sparse_blocks_total": 39424
+    },
+    "quota": {
+      "latency_ms": {
+        "mean": 18.12878795620418,
+        "p50": 17.800300000004654,
+        "p95": 21.013029999997457
+      },
+      "metrics": {
+        "AP": 0.17213038757293597,
+        "AP50": 0.3053253533880759,
+        "AP75": 0.16523539655696545,
+        "AP_S": 0.09534907102105389,
+        "AR500": 0.28584135428612084
+      },
+      "block_fraction": {
+        "mean": 0.13987226277372264,
+        "p50": 0.14125,
+        "p95": 0.25324999999999986
+      },
+      "fallbacks": 0,
+      "active_blocks": {
+        "mean": 55.948905109489054,
+        "p50": 56.5,
+        "p95": 101.29999999999995
+      },
+      "active_p2_positions_mean": 3580.7299270072995,
+      "padded_sparse_blocks": {
+        "images": 548,
+        "mean": 71.7080291970803,
+        "p50": 64.0,
+        "p95": 128.0
+      },
+      "p2_only_count": 5308,
+      "p2_only_retained": 5257,
+      "p2_only_retention": 0.9903918613413715,
+      "crowded": {
+        "images": 137,
+        "min_small_gt": 67,
+        "small_recall50": 0.5438034983252699,
+        "latency_ms": {
+          "mean": 18.86367007299308,
+          "p50": 18.535200000002305,
+          "p95": 22.963659999993524
+        }
+      },
+      "active_blocks_total": 30660,
+      "padded_sparse_blocks_total": 39296
+    },
+    "p95_delta_ms": 0.6175000000126865,
+    "retained_delta": 0,
+    "acceptance_gap": 15,
+    "notes": "Gain and sole-support risk are J train-only block proxies, not quota-oracle or exact removal labels. Every block on an image receives the same score shift, preserving within-image C20 order. The cutoff uses only validation scores before the final ground-truth benchmark."
+  }
+}

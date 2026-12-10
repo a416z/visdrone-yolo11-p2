@@ -1,0 +1,63 @@
+{
+  "scope": "Historical experiment summaries. AP and latency use the stated protocol within each experiment.",
+  "resolution_and_p2_fusion": {
+    "dataset": "VisDrone2019-DET-val",
+    "images": 548,
+    "train_images": 6471,
+    "epochs": 6,
+    "seed": 0,
+    "train_batch": 4,
+    "max_det": 100,
+    "scoring": "COCO diagnostics on converted YOLO labels without original VisDrone ignore regions",
+    "metrics": [
+      {"group": "B0", "input": 640, "change": "three-scale baseline", "ap_s_percent": 3.36, "small_recall_percent": 16.79, "ap_l_percent": 25.79},
+      {"group": "R1", "input": 960, "change": "baseline trained at 960", "ap_s_percent": 6.22, "small_recall_percent": 28.17, "ap_l_percent": 28.87},
+      {"group": "S1", "input": 640, "change": "32-channel P2 fusion", "ap_s_percent": 3.58, "small_recall_percent": 17.74, "ap_l_percent": 18.20},
+      {"group": "S2", "input": 640, "change": "16-channel P2 fusion", "ap_s_percent": 3.28, "small_recall_percent": 14.90, "ap_l_percent": 17.64},
+      {"group": "S3", "input": 640, "change": "32-channel P2 fusion, P2 last in Detect inputs", "ap_s_percent": 3.60, "small_recall_percent": 17.64, "ap_l_percent": 20.06}
+    ],
+    "structural_gflops": {"B0": 6.509, "R1": 14.819}
+  },
+  "p2_regression_short_train": {
+    "dataset": "VisDrone2019-DET-test-dev",
+    "images": 1610,
+    "epochs": 6,
+    "seed": 0,
+    "input": 640,
+    "max_det": 500,
+    "scoring": "COCO metrics after VisDrone ignore-region processing",
+    "latency_scope": "60 source images, three interleaved repeats, decoded input through CPU detections",
+    "metrics": [
+      {"group": "P2", "gflops": 10.44, "ap_percent": 7.65, "ap_s_percent": 3.01, "p95_ms": 16.50},
+      {"group": "R32", "gflops": 8.44, "ap_percent": 7.53, "ap_s_percent": 2.95, "p95_ms": 15.59},
+      {"group": "R32DW", "gflops": 7.64, "ap_percent": 7.50, "ap_s_percent": 3.21, "p95_ms": 15.90}
+    ]
+  },
+  "spd_single_layer_short_train": {
+    "dataset": "VisDrone2019-DET-test-dev",
+    "epochs": 6,
+    "seed": 0,
+    "input": 640,
+    "design": "D0 and D3 share reinitialization of backbone layer 3 and Detect. D3 replaces layer 3 with SPD-Conv.",
+    "scoring": "Historical COCO diagnostics on converted labels without original VisDrone ignore regions",
+    "latency_scope": "model forward only",
+    "metrics": [
+      {"group": "D0", "gflops": 6.5093, "ap_s_percent": 1.7343, "p95_ms": 10.114},
+      {"group": "D3", "gflops": 7.9248, "ap_s_percent": 2.2936, "p95_ms": 10.267}
+    ],
+    "recheck_delta_ap_s_points_at_max_det_500_with_ignore_processing": 0.5705
+  },
+  "sahi_same_weights": {
+    "dataset": "VisDrone2019-DET-test-dev",
+    "images": 1610,
+    "checkpoint": "B0, six epochs, seed 0",
+    "tile_size": 640,
+    "overlap": 0.25,
+    "max_det": 500,
+    "latency_scope": "60 matched source frames, decoded input through merged and limited detections",
+    "metrics": [
+      {"group": "whole_frame", "visdrone_toolkit_ap_percent": 11.0528, "coco_ap_s_percent": 2.7229, "p95_ms": 69.230},
+      {"group": "sahi", "visdrone_toolkit_ap_percent": 15.7597, "coco_ap_s_percent": 6.2796, "p95_ms": 1043.563}
+    ]
+  }
+}

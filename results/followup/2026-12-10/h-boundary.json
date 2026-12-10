@@ -1,0 +1,179 @@
+{
+  "train_images": 6471,
+  "train_seconds": 230.39100000000326,
+  "seed": 1,
+  "val_images": 548,
+  "p2_only_target_count": 5308,
+  "selected": "H02",
+  "fixed": {
+    "C20": {
+      "original": {
+        "blocks": 34337,
+        "retained": 5276
+      },
+      "90": {
+        "blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "blocks": 27249,
+        "retained": 5223
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    },
+    "H02": {
+      "original": {
+        "blocks": 34337,
+        "retained": 5278
+      },
+      "90": {
+        "blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "blocks": 27249,
+        "retained": 5225
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    },
+    "H04": {
+      "original": {
+        "blocks": 34337,
+        "retained": 5277
+      },
+      "90": {
+        "blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "blocks": 27249,
+        "retained": 5225
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    },
+    "H06": {
+      "original": {
+        "blocks": 34337,
+        "retained": 5277
+      },
+      "90": {
+        "blocks": 30660,
+        "retained": 5260
+      },
+      "80": {
+        "blocks": 27249,
+        "retained": 5225
+      },
+      "groups_90": {
+        "C20_already_missed": {
+          "images": 40,
+          "found": 0,
+          "lost": 0
+        },
+        "C20_all_preserved": {
+          "images": 508,
+          "found": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "actual_90": {
+    "C20": {
+      "blocks": 30660,
+      "padded_blocks": 39424,
+      "retained": 5257,
+      "AP_S_percent": 9.534901486745193,
+      "p50_ms": 21.90899999999729,
+      "p95_ms": 25.934604999998534,
+      "threshold": 0.320441365242004
+    },
+    "H02": {
+      "blocks": 30660,
+      "padded_blocks": 39232,
+      "retained": 5257,
+      "AP_S_percent": 9.534867320470012,
+      "p50_ms": 21.74994999999935,
+      "p95_ms": 25.945074999997964,
+      "threshold": 0.319156259298325
+    }
+  },
+  "acceptance": {
+    "blocks": 30660,
+    "minimum_retained": 5272,
+    "deficit": 15
+  },
+  "train_exchange_diagnostic": {
+    "images": 683,
+    "pairs": 805,
+    "C20": {
+      "matched_cached_initial_masks": 683,
+      "matched_cached_swapped_masks": 0,
+      "retained_original_unchanged_blocks": 33028,
+      "correct_score_order_pairs": 0,
+      "added_block_selected_pairs": 0,
+      "both_sides_follow_swap_pairs": 0,
+      "median_incoming_minus_outgoing_logit": -0.23198771476745605
+    },
+    "G04": {
+      "matched_cached_initial_masks": 385,
+      "matched_cached_swapped_masks": 16,
+      "retained_original_unchanged_blocks": 32936,
+      "correct_score_order_pairs": 33,
+      "added_block_selected_pairs": 31,
+      "both_sides_follow_swap_pairs": 23,
+      "median_incoming_minus_outgoing_logit": -0.22202444076538086
+    },
+    "H02": {
+      "matched_cached_initial_masks": 440,
+      "matched_cached_swapped_masks": 18,
+      "retained_original_unchanged_blocks": 32966,
+      "correct_score_order_pairs": 36,
+      "added_block_selected_pairs": 36,
+      "both_sides_follow_swap_pairs": 26,
+      "median_incoming_minus_outgoing_logit": -0.21836543083190918
+    },
+    "H04": {
+      "matched_cached_initial_masks": 408,
+      "matched_cached_swapped_masks": 23,
+      "retained_original_unchanged_blocks": 32954,
+      "correct_score_order_pairs": 46,
+      "added_block_selected_pairs": 40,
+      "both_sides_follow_swap_pairs": 32,
+      "median_incoming_minus_outgoing_logit": -0.22038698196411133
+    }
+  }
+}

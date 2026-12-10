@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-10",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "combination_timed": false,
+  "postprocess": {
+    "conclusion": "passed_runtime_and_equivalence",
+    "images": 1610,
+    "p95_median_ms": {
+      "baseline": 6.2429412035271525,
+      "optimized": 6.05437729973346
+    },
+    "paired_p95_delta_ms": {
+      "rounds": [
+        -0.29247100464999587,
+        -0.15639728517271667,
+        -0.1885639037936926
+      ],
+      "median": -0.1885639037936926
+    },
+    "artifact": "postprocess-timing.json"
+  },
+  "preprocess_and_indices": {
+    "images": 1610,
+    "results": {
+      "pinned-uint8": {
+        "conclusion": "passed_runtime_and_equivalence",
+        "p95_median_ms": {
+          "baseline": 6.458349333843216,
+          "candidate": 5.665863252943382
+        },
+        "paired": {
+          "p50": {
+            "delta_ms_by_round": [
+              -0.7763500325381756,
+              -0.766096927691251,
+              -0.7877490133978426
+            ],
+            "stock_between_rounds_span_ms": 0.16790750669315457,
+            "all_rounds_decreased": true,
+            "every_reduction_exceeds_stock_span": true
+          },
+          "p95": {
+            "delta_ms_by_round": [
+              -0.8157891687005758,
+              -0.7392007508315155,
+              -0.7924860808998346
+            ],
+            "stock_between_rounds_span_ms": 0.20521102123893709,
+            "all_rounds_decreased": true,
+            "every_reduction_exceeds_stock_span": true
+          }
+        }
+      },
+      "reuse-tile-indices": {
+        "conclusion": "equivalent_smaller_change_within_stock_run_span",
+        "p95_median_ms": {
+          "baseline": 6.309872976271436,
+          "candidate": 6.250258849468081
+        },
+        "paired": {
+          "p50": {
+            "delta_ms_by_round": [
+              -0.058591540437191725,
+              -0.06629800191149116,
+              -0.08372397860512137
+            ],
+            "stock_between_rounds_span_ms": 0.13510650023818016,
+            "all_rounds_decreased": true,
+            "every_reduction_exceeds_stock_span": false
+          },
+          "p95": {
+            "delta_ms_by_round": [
+              -0.10419664322398603,
+              -0.05961412680335432,
+              -0.15008333721198142
+            ],
+            "stock_between_rounds_span_ms": 0.44062448432669044,
+            "all_rounds_decreased": true,
+            "every_reduction_exceeds_stock_span": false
+          }
+        }
+      }
+    },
+    "artifact": "preprocess-timing.json"
+  },
+  "single_query": {
+    "conclusion": "improved_budget_imitation_with_no_consistent_p95_gain",
+    "fit_images": 5617,
+    "heldout_images": 854,
+    "fit_epochs": 40,
+    "checkpoint_epoch": 26,
+    "heldout_quota_mae": {
+      "single": 3.957845449447632,
+      "frozen": 4.318500995635986
+    },
+    "val": {
+      "b10": {
+        "active": 34338,
+        "padded": 42976,
+        "p2_only_retained": 5272,
+        "ap_small": 0.09537429075030769,
+        "crowded_small_recall50": 0.5440267956829178
+      },
+      "c20-at-b10": {
+        "active": 34338,
+        "padded": 42976,
+        "p2_only_retained": 5276,
+        "ap_small": 0.0953669625523186,
+        "crowded_small_recall50": 0.5440267956829178
+      },
+      "c20-0.99": {
+        "active": 33742,
+        "padded": 42432,
+        "p2_only_retained": 5273,
+        "ap_small": 0.09534573275968372,
+        "crowded_small_recall50": 0.5439523632303684
+      },
+      "c20-single-quota": {
+        "active": 34181,
+        "padded": 42912,
+        "p2_only_retained": 5273,
+        "ap_small": 0.0953577046522788,
+        "crowded_small_recall50": 0.544101228135467
+      }
+    },
+    "test_dev": {
+      "b10": {
+        "active": 90615,
+        "padded": 115808,
+        "p2_only_retained": 7696,
+        "ap_small": 0.061402752115223516,
+        "crowded_small_recall50": 0.41730870385841146
+      },
+      "c20-at-b10": {
+        "active": 90615,
+        "padded": 115808,
+        "p2_only_retained": 7754,
+        "ap_small": 0.061391134703571076,
+        "crowded_small_recall50": 0.4181750672978743
+      },
+      "c20-0.99": {
+        "active": 96843,
+        "padded": 122368,
+        "p2_only_retained": 7825,
+        "ap_small": 0.06138023913951827,
+        "crowded_small_recall50": 0.4182369504006931
+      },
+      "c20-single-quota": {
+        "active": 91075,
+        "padded": 116352,
+        "p2_only_retained": 7768,
+        "ap_small": 0.061387376765809895,
+        "crowded_small_recall50": 0.4178965933351898
+      }
+    },
+    "test_dev_target_changes": {
+      "single_vs_b10": {
+        "candidate": "c20-single-quota",
+        "reference": "b10",
+        "found": 149,
+        "lost": 77,
+        "net": 72
+      },
+      "single_vs_matched": {
+        "candidate": "c20-single-quota",
+        "reference": "c20-at-b10",
+        "found": 41,
+        "lost": 27,
+        "net": 14
+      },
+      "single_vs_frozen": {
+        "candidate": "c20-single-quota",
+        "reference": "c20-0.99",
+        "found": 7,
+        "lost": 64,
+        "net": -57
+      },
+      "matched_vs_b10": {
+        "candidate": "c20-at-b10",
+        "reference": "b10",
+        "found": 137,
+        "lost": 79,
+        "net": 58
+      }
+    },
+    "test_dev_p95_ms": {
+      "b10": 6.234485207824036,
+      "c20-at-b10": 6.275823415489867,
+      "c20-0.99": 6.209156475961208,
+      "c20-single-quota": 6.237578298896551
+    },
+    "test_dev_paired_p95_delta_ms": {
+      "b10": [
+        0.11727835517376661,
+        0.0030930910725155414,
+        0.0469521153718242
+      ],
+      "c20-at-b10": [
+        0.10211259359493852,
+        -0.0382451165933162,
+        -0.0313909025862813
+      ],
+      "c20-0.99": [
+        0.05945884622633457,
+        0.02842182293534279,
+        0.04009192343801349
+      ]
+    },
+    "artifacts": [
+      "single-query-train.json",
+      "single-query-val.json",
+      "single-query-test-dev.json",
+      "single-query-timing.json"
+    ]
+  },
+  "inter_image_quota": {
+    "conclusion": "train_only_gate_failed",
+    "training_gate": {
+      "passed": false,
+      "conditions": {
+        "pooled_raw_gain": false,
+        "pooled_weighted_gain": false,
+        "at_least_three_positive_folds": false,
+        "no_negative_fold": true,
+        "no_donor_loss": true,
+        "no_fold_padding_increase": true,
+        "exact_budgets_and_coverage": true
+      },
+      "pooled": {
+        "images": 1618,
+        "active_blocks": 82570,
+        "baseline_blocks": 82570,
+        "padded_blocks": 106752,
+        "padded_delta": 0,
+        "coverage_cap": 110,
+        "changed": 0,
+        "donor_images": 0,
+        "recipient_images": 0,
+        "transferred_blocks": 0,
+        "reference_targets": 10297,
+        "baseline_retained": 9621,
+        "retained": 9621,
+        "found": 0,
+        "lost": 0,
+        "donor_lost": 0,
+        "net": 0,
+        "weighted_net": 0.0,
+        "predicted_gain_events": 0.0,
+        "predicted_loss_events": 0.0,
+        "realized_gain_events": 0,
+        "realized_loss_events": 0
+      }
+    },
+    "artifact": "quota-abstention.json"
+  }
+}

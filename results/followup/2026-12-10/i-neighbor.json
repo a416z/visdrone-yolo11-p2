@@ -1,0 +1,300 @@
+{
+  "validation_images": 548,
+  "reference_targets": 5308,
+  "acceptance": {
+    "active_blocks": 30660,
+    "retained": 5272
+  },
+  "offline_label_guided": {
+    "actual_radius_1": {
+      "original_blocks": 34337,
+      "budget_blocks": 30660,
+      "p2_only_targets": 5308,
+      "baseline_hits": 5257,
+      "after_swap_hits": 5297,
+      "recovered_targets": 40,
+      "swaps": 38,
+      "checked_sparse": 64,
+      "checked_sparse_swap": 38,
+      "zero_budget_misses": 0,
+      "no_direct_support_misses": 0,
+      "selected_support_misses": 0,
+      "no_verified_swap_misses": 11,
+      "incoming_candidates": 43663,
+      "baseline_missed": 51,
+      "padded_blocks": 39424,
+      "baseline_missed_with_neighbor_support": 44,
+      "positive_teacher_blocks": 38,
+      "positive_teacher_images": 38,
+      "seconds": 28.813000000000102
+    },
+    "actual_radius_2": {
+      "original_blocks": 34337,
+      "budget_blocks": 30660,
+      "p2_only_targets": 5308,
+      "baseline_hits": 5257,
+      "after_swap_hits": 5299,
+      "recovered_targets": 42,
+      "swaps": 39,
+      "checked_sparse": 64,
+      "checked_sparse_swap": 39,
+      "zero_budget_misses": 0,
+      "no_direct_support_misses": 0,
+      "selected_support_misses": 0,
+      "no_verified_swap_misses": 9,
+      "incoming_candidates": 78486,
+      "baseline_missed": 51,
+      "padded_blocks": 39424,
+      "baseline_missed_with_neighbor_support": 47,
+      "positive_teacher_blocks": 39,
+      "positive_teacher_images": 39,
+      "seconds": 26.20300000000043
+    },
+    "fixed_radius_1": {
+      "original_blocks": 34337,
+      "budget_blocks": 30660,
+      "p2_only_targets": 5308,
+      "baseline_hits": 5260,
+      "after_swap_hits": 5298,
+      "recovered_targets": 38,
+      "swaps": 36,
+      "checked_sparse": 62,
+      "checked_sparse_swap": 36,
+      "zero_budget_misses": 0,
+      "no_direct_support_misses": 0,
+      "selected_support_misses": 0,
+      "no_verified_swap_misses": 10,
+      "incoming_candidates": 43775,
+      "baseline_missed": 48,
+      "padded_blocks": 39104,
+      "baseline_missed_with_neighbor_support": 41,
+      "positive_teacher_blocks": 36,
+      "positive_teacher_images": 36,
+      "seconds": 25.89099999999962
+    },
+    "fixed_radius_2": {
+      "original_blocks": 34337,
+      "budget_blocks": 30660,
+      "p2_only_targets": 5308,
+      "baseline_hits": 5260,
+      "after_swap_hits": 5301,
+      "recovered_targets": 41,
+      "swaps": 38,
+      "checked_sparse": 62,
+      "checked_sparse_swap": 38,
+      "zero_budget_misses": 0,
+      "no_direct_support_misses": 0,
+      "selected_support_misses": 0,
+      "no_verified_swap_misses": 7,
+      "incoming_candidates": 78700,
+      "baseline_missed": 48,
+      "padded_blocks": 39104,
+      "baseline_missed_with_neighbor_support": 45,
+      "positive_teacher_blocks": 38,
+      "positive_teacher_images": 38,
+      "seconds": 25.96900000000005
+    }
+  },
+  "online": {
+    "I1": {
+      "policy": {
+        "type": "heuristic",
+        "radius": 1,
+        "outgoing_window": 16,
+        "support_weight": 0.75,
+        "min_advantage": 0.005,
+        "max_probability_drop": 0.04,
+        "maximum_swaps_per_image": 1
+      },
+      "workload": {
+        "active_blocks": 30660,
+        "padded_blocks": 39424,
+        "fallbacks": 0
+      },
+      "metrics": {
+        "baseline": {
+          "p2_only_retained": 5257,
+          "p2_only_count": 5308,
+          "metrics": {
+            "AP": 0.17213061600185287,
+            "AP50": 0.30532675307256835,
+            "AP75": 0.16523454443385718,
+            "AP_S": 0.09534901486745194,
+            "AR500": 0.28584626426668436
+          },
+          "latency_ms": {
+            "mean": 17.081942883211685,
+            "p50": 16.700750000000042,
+            "p95": 20.54404499999904
+          }
+        },
+        "neighbor": {
+          "p2_only_retained": 5258,
+          "p2_only_count": 5308,
+          "metrics": {
+            "AP": 0.17212830557660622,
+            "AP50": 0.3053038168402741,
+            "AP75": 0.16523621025225033,
+            "AP_S": 0.09535010956687168,
+            "AR500": 0.2858311336492855
+          },
+          "latency_ms": {
+            "mean": 17.583095802919768,
+            "p50": 17.28464999999879,
+            "p95": 20.382169999999533
+          }
+        }
+      },
+      "comparison": {
+        "images": 548,
+        "found": 3,
+        "lost": 2,
+        "net": 1,
+        "swaps": 442,
+        "images_with_loss": 2,
+        "baseline_missed": {
+          "images": 42,
+          "found": 3,
+          "lost": 1,
+          "net": 2,
+          "swaps": 39,
+          "images_with_loss": 1
+        },
+        "baseline_complete": {
+          "images": 506,
+          "found": 0,
+          "lost": 1,
+          "net": -1,
+          "swaps": 403,
+          "images_with_loss": 1
+        }
+      },
+      "gap": 14,
+      "matched_offline_r1_pair": 1,
+      "matched_offline_r1_incoming": 3
+    },
+    "I2_seed1": {
+      "policy": {
+        "type": "learned",
+        "radius": 1,
+        "outgoing_window": 16,
+        "metadata": {
+          "objective": "frozen P3 and C20 neighborhood swap scorer",
+          "decision_threshold": -0.0025828368961811066,
+          "train_negative_cap": 0.05
+        },
+        "maximum_swaps_per_image": 1
+      },
+      "workload": {
+        "active_blocks": 30660,
+        "padded_blocks": 39424,
+        "fallbacks": 0
+      },
+      "metrics": {
+        "baseline": {
+          "p2_only_retained": 5257,
+          "p2_only_count": 5308,
+          "metrics": {
+            "AP": 0.17213061600185287,
+            "AP50": 0.30532675307256835,
+            "AP75": 0.16523454443385718,
+            "AP_S": 0.09534901486745194,
+            "AR500": 0.28584626426668436
+          },
+          "latency_ms": {
+            "mean": 16.979332299270148,
+            "p50": 16.694200000001658,
+            "p95": 20.11691500000028
+          }
+        },
+        "neighbor": {
+          "p2_only_retained": 5257,
+          "p2_only_count": 5308,
+          "metrics": {
+            "AP": 0.17212801499531508,
+            "AP50": 0.3053164056727794,
+            "AP75": 0.16523483924783636,
+            "AP_S": 0.09534898379334193,
+            "AR500": 0.285828679272546
+          },
+          "latency_ms": {
+            "mean": 17.94089124087592,
+            "p50": 17.715900000000673,
+            "p95": 20.913575000000684
+          }
+        }
+      },
+      "comparison": {
+        "images": 548,
+        "found": 0,
+        "lost": 0,
+        "net": 0,
+        "swaps": 8,
+        "images_with_loss": 0,
+        "baseline_missed": {
+          "images": 42,
+          "found": 0,
+          "lost": 0,
+          "net": 0,
+          "swaps": 0,
+          "images_with_loss": 0
+        },
+        "baseline_complete": {
+          "images": 506,
+          "found": 0,
+          "lost": 0,
+          "net": 0,
+          "swaps": 8,
+          "images_with_loss": 0
+        }
+      },
+      "gap": 15,
+      "matched_offline_r1_pair": 0,
+      "matched_offline_r1_incoming": 0
+    }
+  },
+  "train_I2": {
+    "images": 6471,
+    "verified_pairs": 493,
+    "recovered": 518,
+    "teacher_seconds": 297.17199999999957,
+    "run": {
+      "version": 1,
+      "objective": "frozen P3 and C20 neighborhood swap scorer",
+      "split": "VisDrone2019-DET-train",
+      "seed": 1,
+      "epochs": 8,
+      "batch": 16,
+      "tile": 8,
+      "radius": 1,
+      "outgoing_window": 16,
+      "pivot_sha256": "3c32f8cdec4a169cfca37008d8fe5851cff44b9156d7f31b370b576c77f18304",
+      "detector_sha256": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+      "teacher_sha256": "0c80330a620ecde3be41645755011c3f5d4894dac5f20052e74566d17d85a33b",
+      "pivot_threshold": 0.320441365242004,
+      "channels": 68,
+      "decision_threshold": -0.0025828368961811066,
+      "train_positive_images": 395,
+      "train_negative_images": 1760,
+      "skipped_outside_geometry_train": 0,
+      "skipped_outside_geometry_heldout": 0,
+      "calibration": {
+        "positive_images": 98,
+        "known_negative_images": 440,
+        "positive_top_is_verified_pair": 0,
+        "verified_pairs_selected": 0,
+        "other_pairs_selected_on_positive_images": 8,
+        "negative_images_selected": 22,
+        "negative_swap_cap": 0.05
+      },
+      "elapsed_seconds": 43.90700000000015
+    },
+    "checkpoint_sha256": "cba9a0fb17424e568614f4b9a9f144af1242c7196dfc03cc40afa92725746162"
+  },
+  "decision": {
+    "c20_remains_baseline": true,
+    "because": "No learned online net recovery; validation accuracy gate not reached.",
+    "seed2_positive_pilot_gate_met": false,
+    "server_accuracy_gate_met": false
+  }
+}

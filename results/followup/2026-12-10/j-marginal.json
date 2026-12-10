@@ -1,0 +1,175 @@
+{
+  "acceptance": {
+    "active_blocks": 30660,
+    "retained": 5272
+  },
+  "teacher": {
+    "split": "VisDrone2019-DET-train",
+    "images": 6471,
+    "counts": {
+      "budget_blocks": 331902,
+      "p2_only_targets": 41464,
+      "baseline_hits": 40759,
+      "gain_candidates": 563,
+      "risk_candidates": 2367,
+      "images_with_gain": 493,
+      "distinct_recoverable_targets": 579,
+      "traced_incoming_candidates": 563,
+      "checked_sparse": 36,
+      "checked_sparse_swap": 13,
+      "positive_teacher_blocks": 563,
+      "positive_teacher_images": 493
+    },
+    "seconds": 275.96900000000005,
+    "gain_definition": "The incoming tile has a verified one-swap witness with no loss of baseline hits.",
+    "risk_definition": "A donor is the only traced dense-P2 support of a currently retained reference target."
+  },
+  "validation_runs": {
+    "seed-1": {
+      "seed": 1,
+      "train_seconds": 48.35900000000038,
+      "training_samples_after_geometry_check": 2154,
+      "skipped_fit": 1,
+      "workload": {
+        "active_blocks": 30660,
+        "padded_blocks": 39424,
+        "fallbacks": 0
+      },
+      "baseline": {
+        "p2_only_retained": 5257,
+        "p2_only_count": 5308,
+        "metrics": {
+          "AP": 0.17213061600185287,
+          "AP50": 0.30532675307256835,
+          "AP75": 0.16523454443385718,
+          "AP_S": 0.09534901486745194,
+          "AR500": 0.28584626426668436
+        },
+        "latency_ms": {
+          "mean": 16.942997627737146,
+          "p50": 16.601549999998966,
+          "p95": 19.868795000000272
+        }
+      },
+      "arms": {
+        "j-p3": {
+          "held_training": {
+            "positive_images": 98,
+            "known_negative_images": 440,
+            "top_verified_incoming": 11,
+            "selected_verified_incoming": 0,
+            "selected_verified_incoming_without_risk_proxy": 0,
+            "positive_images_selected": 3,
+            "negative_images_selected": 22,
+            "selected_risky_donor_proxy": 0,
+            "negative_swap_cap": 0.05
+          },
+          "actual_val": {
+            "p2_only_retained": 5257,
+            "p2_only_count": 5308,
+            "metrics": {
+              "AP": 0.1721307196352239,
+              "AP50": 0.3053270789653011,
+              "AP75": 0.16523455058598566,
+              "AP_S": 0.09534891852023063,
+              "AR500": 0.2858426872170349
+            },
+            "latency_ms": {
+              "mean": 17.990400182481793,
+              "p50": 17.685849999999448,
+              "p95": 20.604055000001864
+            }
+          },
+          "changes": {
+            "images": 548,
+            "found": 0,
+            "lost": 0,
+            "net": 0,
+            "swaps": 38,
+            "images_with_loss": 0,
+            "baseline_missed": {
+              "images": 42,
+              "found": 0,
+              "lost": 0,
+              "net": 0,
+              "swaps": 4,
+              "images_with_loss": 0
+            },
+            "baseline_complete": {
+              "images": 506,
+              "found": 0,
+              "lost": 0,
+              "net": 0,
+              "swaps": 34,
+              "images_with_loss": 0
+            }
+          },
+          "gap": 15,
+          "exact_match_to_one_offline_example": 0,
+          "same_offline_incoming": 0
+        },
+        "j-p3-p2": {
+          "held_training": {
+            "positive_images": 98,
+            "known_negative_images": 440,
+            "top_verified_incoming": 17,
+            "selected_verified_incoming": 1,
+            "selected_verified_incoming_without_risk_proxy": 1,
+            "positive_images_selected": 8,
+            "negative_images_selected": 22,
+            "selected_risky_donor_proxy": 0,
+            "negative_swap_cap": 0.05
+          },
+          "actual_val": {
+            "p2_only_retained": 5257,
+            "p2_only_count": 5308,
+            "metrics": {
+              "AP": 0.1721303085548538,
+              "AP50": 0.3053259085864478,
+              "AP75": 0.1652343702888796,
+              "AP_S": 0.09534869175253916,
+              "AR500": 0.28584626426668436
+            },
+            "latency_ms": {
+              "mean": 18.00863248175205,
+              "p50": 17.744699999998836,
+              "p95": 20.713955000001505
+            }
+          },
+          "changes": {
+            "images": 548,
+            "found": 0,
+            "lost": 0,
+            "net": 0,
+            "swaps": 21,
+            "images_with_loss": 0,
+            "baseline_missed": {
+              "images": 42,
+              "found": 0,
+              "lost": 0,
+              "net": 0,
+              "swaps": 2,
+              "images_with_loss": 0
+            },
+            "baseline_complete": {
+              "images": 506,
+              "found": 0,
+              "lost": 0,
+              "net": 0,
+              "swaps": 19,
+              "images_with_loss": 0
+            }
+          },
+          "gap": 15,
+          "exact_match_to_one_offline_example": 0,
+          "same_offline_incoming": 0
+        }
+      }
+    }
+  },
+  "decision": {
+    "on_policy_accuracy_gate_met": false,
+    "baseline": "C20",
+    "seeds": 1
+  }
+}

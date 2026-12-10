@@ -1,0 +1,10 @@
+{
+  "name": "c20-0.99",
+  "fraction": "0.99",
+  "threshold": 0.27622702717781067,
+  "active_blocks": 33741,
+  "padded_blocks": 42432,
+  "retained": 5273,
+  "target": 5272,
+  "calibration_sha256": "54ecb2b4325d21ed139da6ef59211ea9b03217a0f2bda3b369aefa3c876b2110"
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "Independent test-dev, 1610 images, 8054 reference targets; exact per-image B10 active/padded quotas for matched C20.",
+  "results": {
+    "b10": {
+      "enabled_blocks": 90615,
+      "padded_blocks": 115808,
+      "retained": 7696,
+      "ap_s_percent": 6.140275211522352,
+      "crowded_small_recall50": 0.41730870385841146,
+      "p95_ms_rounds": [
+        6.25655833282508,
+        6.301893247291446,
+        6.433490104973316
+      ],
+      "p95_median_ms": 6.301893247291446
+    },
+    "c20-at-b10": {
+      "enabled_blocks": 90615,
+      "padded_blocks": 115808,
+      "retained": 7754,
+      "ap_s_percent": 6.139113470357108,
+      "crowded_small_recall50": 0.4181750672978743,
+      "p95_ms_rounds": [
+        6.232625915436074,
+        6.374716910067946,
+        6.520623521646485
+      ],
+      "p95_median_ms": 6.374716910067946
+    },
+    "c20-0.99": {
+      "enabled_blocks": 96843,
+      "padded_blocks": 122368,
+      "retained": 7825,
+      "ap_s_percent": 6.138023913951827,
+      "crowded_small_recall50": 0.4182369504006931,
+      "p95_ms_rounds": [
+        6.3571292674168935,
+        6.2973320891615,
+        6.416073371656239
+      ],
+      "p95_median_ms": 6.3571292674168935
+    }
+  },
+  "changes": {
+    "same_budget_ordering": {
+      "candidate": "c20-at-b10",
+      "reference": "b10",
+      "found": 137,
+      "lost": 79,
+      "net": 58
+    },
+    "changed_budget_and_allocation": {
+      "candidate": "c20-0.99",
+      "reference": "c20-at-b10",
+      "found": 83,
+      "lost": 12,
+      "net": 71
+    },
+    "frozen_threshold_overall": {
+      "candidate": "c20-0.99",
+      "reference": "b10",
+      "found": 179,
+      "lost": 50,
+      "net": 129
+    }
+  },
+  "paired_p95_delta_ms_vs_b10": [
+    -0.023932417389005423,
+    0.07282366277649999,
+    0.08713341667316854
+  ]
+}

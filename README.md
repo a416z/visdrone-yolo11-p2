@@ -1,14 +1,19 @@
-# YOLO11-P2 无人机小目标检测
+# YOLO11-P2 航拍小目标检测
 
-在 YOLO11n 上增加步长为 4 的 P2 检测分支，并比较轻量回归头、静态三头与查询分块在 VisDrone 上的精度、算量和单帧延迟。
+在 YOLO11n 上增加步长为 4 的 P2 检测分支，提高 VisDrone 航拍图像中的小目标覆盖。项目分别测量轻量回归头、静态三头、动态分块和推理链路优化的精度、算量与单帧延迟。
 
-[成果结论](#成果结论) · [优化路线](#优化路线) · [查询预算阶段报告](docs/query-budget-results.md) · [网络结构](docs/architecture.md) · [实验报告](docs/optimization-results.md) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[最新结果](#成果结论) · [优化路线](#优化路线) · [实验数据](results/README.md) · [快速预测](#快速预测) · [训练与复现](docs/quickstart.md) · [权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
 ## 成果结论
 
-- **P2 提升小目标精度，PPT 回归头降低新增算量。** 原 P2 将 AP<sub>S</sub> 从 **5.03% 提到 6.05%**，PPT 在同配方中达到 **6.14%**，全网算量比原 P2 低 **22.6%**。 [五组正式结果](#五组正式结果)
-- **静态三头取得最快的实测尾延迟。** 统一测速中 P95 从 **6.22 降到 5.77 ms**。500 和 1000 框配对复测中，小目标 AP 基本持平，P95 分别降低 **8.85% 和 8.09%**，AP<sub>L</sub> 低约 **0.34–0.39 个百分点**。 [配对复测与种子核验](docs/optimization-results.md#候选框上限与复训核验)
-- **动态分块已验证空间冗余，紧预算下继续用 C20 作查询基线。** 初始动态查询在 test-dev 上把每图位置从 **34,000** 减到约 **11,876**。A–F 组验证中，**30,660 块**下的最佳实际结果保留 **5,260** 个 P2 独有目标，距原预算 B10 的 **5,272** 个还差 12 个。 [位置统计](docs/optimization-results.md#预测位置统计) · [A–F 组与最新实测](docs/query-budget-results.md)
+| 路线 | 已验证结果 | 报告 |
+| --- | --- | --- |
+| P2 与轻量回归 | AP<sub>S</sub> 从基线 **5.03%** 提升到原 P2 的 **6.05%**。PPT 达到 **6.14%**，全网算量比原 P2 低 **22.6%**。 | [结构对照](docs/optimization-results.md) |
+| 静态 P2–P4 三头 | 配对复测在 500 和 1000 框上限下 P95 分别降 **8.85%** 和 **8.09%**，AP<sub>S</sub> 基本持平，AP<sub>L</sub> 下降约 **0.34–0.39 个百分点**。 | [配对复测](docs/optimization-results.md#候选框上限与复训核验) |
+| C20 动态分块 | 最新单查询在 test-dev 平均输出约 **12,020** 个位置，比稠密四头少 **64.6%**。比 B10 净多保留 **72** 个 P2 独有目标，有效块只多 **0.51%**，P95 基本持平。 | [预算与查询复测](docs/query-budget-followup.md) |
+| 预处理与后处理 | 两项独立 A/B 均通过 **1,610 张图**的检测输出一致性检查。后处理 P95 中位数 **6.243 → 6.054 ms**，输入缓冲复用 **6.458 → 5.666 ms**。 | [延迟分段和完整对照](docs/runtime-results.md) |
+
+**当前验收进度。** 在验证集的严格档 **30,660 个有效块**下，在线最佳结果是 **5,260** 个 P2 独有目标，距原预算 B10 的 **5,272** 个还差 12 个。后处理和输入缓冲已各自通过测试，组合配置与静态三头还需同场计时。 [截至 2026-12-10 的数据与校验](results/followup/2026-12-10/README.md)
 
 ## 优化路线
 
@@ -17,17 +22,13 @@ flowchart TD
     B0["YOLO11n 基线 · P3–P5"] -->|增加 stride 4 分支| P2["原 P2 · P2–P5"]
     P2 -->|分别替换 P2 回归头| Light["R32 / R32DW / PPT"]
     Light -->|以 PPT 四头为起点| PPT["PPT 四头 · 100 轮权重"]
-    PPT -->|固定裁除 P5| Static["静态三头 · 保留 P2–P4"]
-    PPT -->|P3 查询选择 P2 位置| Sparse["动态分块 · 保留四个尺度"]
+    PPT -->|固定裁除 P5| Static["静态 P2–P4"]
+    PPT -->|P3 查询选择 P2 位置| Sparse["动态 P2 分块"]
+    Sparse --> Quota["排序与配额 · B10、C20、跨图分配"]
+    Sparse --> Runtime["执行链路 · 补齐、预处理、后处理"]
 ```
 
-| 实验 | 改动与观察 |
-| --- | --- |
-| [增加 P2](docs/architecture.md#p2-旁路) | 将 P3 Neck 上采样，与 Backbone P2 融合。相对 YOLO11n，AP<sub>S</sub> **+1.02 个百分点**，AR500 **+4.01 个百分点**。 |
-| [轻量化回归头](docs/architecture.md#p2-回归头) | 原 P2 的新增算量约 **78%** 来自回归头。R32DW 的算量低于原 P2 **27.0%**。PPT 的 AP<sub>S</sub> 为 **6.14%**，算量低于原 P2 **22.6%**。 |
-| [静态三头](docs/architecture.md#静态三头) | 去掉 P5 预测和专用末端 Neck，保留参与融合的深层 Backbone。四头与三头从同一份 PPT 末轮权重各微调 20 轮。 |
-| [动态分块](docs/optimization-results.md#分块推理流程) | P3 查询热图选择 P2 块，分块卷积配合全图上下文适配器。验证集上保留 **99.15%** 的 P2 独有小目标，整网估算 **8.04 → 7.24 GFLOPs**。 |
-| [查询预算优化](docs/query-budget-results.md) | 用困难正块监督改进紧预算选块。验证集 90% 档的离线换块在同样 **30,660** 块下找回 **48** 个漏检，训练后的查询头仍在验证如何保住既有命中。 |
+[网络结构图](docs/architecture.md) · [三篇论文与分块实现](docs/optimization-results.md#论文思想与项目实现) · [A–F 组查询训练](docs/query-budget-results.md) · [G–M 与新配额测试](docs/query-budget-followup.md)
 
 ## 五组正式结果
 
@@ -41,13 +42,11 @@ VisDrone2019-DET test-dev（1,610 张），640 输入。五组采用同一训练
 | R32DW | 2.613 M | 7.58 | 14.00% | 6.06% | 25.82% | [下载][r32dw] |
 | PPT | 2.622 M | 8.04 | 14.09% | **6.14%** | **26.20%** | [下载][ppt] |
 
-![五组模型的总 AP、小目标 AP 与 GFLOPs 对比，横轴越靠左算量越小](docs/comparison.png)
-
-[完整指标 CSV](results/formal/comparison.csv) · [训练曲线](docs/training-curves.png) · [实验协议](results/formal/protocol.json)
+[完整指标 CSV](results/formal/comparison.csv) · [精度与算量图](docs/comparison.png) · [训练曲线](docs/training-curves.png) · [实验协议](results/formal/protocol.json)
 
 ## 同机延迟对照
 
-以下四种路径取自同一轮 RTX 2080 Ti 测试。使用 VisDrone test-dev 全部 1,610 张图、640 输入、FP32、batch 1、每图最多 500 框。延迟从内存图像预处理计到预测框回传。
+以下四种路径取自同一轮 RTX 2080 Ti 历史基准。使用 VisDrone test-dev 全部 1,610 张图、640 输入、FP32、batch 1、每图最多 500 框。延迟从内存图像预处理计到预测框回传。
 
 | 对照 | 路径 | AP50–95 | AP<sub>S</sub> | P50 | P95 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -56,11 +55,7 @@ VisDrone2019-DET test-dev（1,610 张），640 输入。五组采用同一训练
 | 同掩码 | 稠密计算后筛选 | 14.14% | 6.14% | 5.89 ms | 6.64 ms |
 | 同掩码 | 卷积前分块（8×8 / 0.18） | 14.14% | 6.14% | 5.62 ms | 6.73 ms |
 
-三头相对四头的 P95 降低 **7.3%**，两者的 AP<sub>S</sub> 接近。分块和稠密后筛在 test-dev 都保留 **94.59%（7,618 / 8,054）** 的 P2 独有小目标，分块 P95 高 **0.09 ms**。
-
-[七条路径完整结果](docs/optimization-results.md#统一测速) · [原始精度与延迟数据](results/followup/unified-test-dev.json) · [500 和 1000 框配对复测](docs/optimization-results.md#候选框上限与复训核验)
-
-B10 后续同场复测中，动态分块和静态三头的 P95 分别为 **6.25 和 5.72 ms**，分别保留 **7,696 和 7,351** 个 P2 独有参考目标。 [B10 同场复测](docs/query-budget-results.md#算得更少以后尾延迟怎样变化)
+同掩码的两种路径都保留 **7,618 / 8,054** 个 P2 独有目标。最新两项改动的降幅各自相对当场基线统计，组合配置的 P95 还需实测。 [七条历史路径](results/followup/unified-test-dev.json) · [500 和 1000 框配对复测](docs/optimization-results.md#候选框上限与复训核验) · [最新执行测试](docs/runtime-results.md)
 
 ## 快速预测
 
@@ -90,7 +85,7 @@ python predict.py --weights weights/formal/PPT_seed0_epoch100_last.pt --source /
 
 | 入口 | 内容 |
 | --- | --- |
-| [网络结构](docs/architecture.md) · [结果报告](docs/optimization-results.md) | 新增与裁掉的网络层、回归头算子、精度和延迟 |
+| [文档索引](docs/README.md) | 按结构精度、查询配额、执行效率和复现入口查阅 |
 | [使用指南](docs/quickstart.md) · [数据转换](docs/data.md) · [复现说明](docs/reproduction.md) | 安装、训练、评分与评测口径 |
 | [结果归档](results/README.md) | 正式指标、训练曲线、后续对照和权重校验 |
 | [模型配置](configs/models/) · [模型构建](models/) · [分块推理](sparse/) | 网络定义、回归头替换与推理实现 |

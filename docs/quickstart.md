@@ -4,7 +4,7 @@
 
 ## GPU 安装
 
-按 [README 安装步骤](../README.md#安装) 创建并激活虚拟环境。使用 NVIDIA GPU 时，先按 [PyTorch 的对应版本说明](https://pytorch.org/get-started/previous-versions/#v280) 安装适配驱动的 PyTorch 构建，再安装本项目依赖。下面的命令使用 CUDA 12.6 构建。
+按 [README 安装步骤](../README.md#快速预测) 创建并激活虚拟环境。使用 NVIDIA GPU 时，先按 [PyTorch 的对应版本说明](https://pytorch.org/get-started/previous-versions/#v280) 安装适配驱动的 PyTorch 构建，再安装本项目依赖。下面的命令使用 CUDA 12.6 构建。
 
 ```bash
 python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu126
