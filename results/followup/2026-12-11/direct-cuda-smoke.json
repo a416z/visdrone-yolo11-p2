@@ -1,0 +1,59 @@
+{
+  "scope": "Subset validation of stock versus combined implementation within each architecture.",
+  "archived_date": "2026-12-11",
+  "split": "VisDrone2019-DET-val",
+  "images": 24,
+  "full_split": false,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "versions": {
+    "torch": "2.8.0+cu126",
+    "torchvision": "0.23.0+cu126",
+    "ultralytics": "8.4.184"
+  },
+  "settings": {
+    "input_size": 640,
+    "batch": 1,
+    "dtype": "FP32",
+    "tf32": false,
+    "tile": 8,
+    "pad": 32,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 500,
+    "index_reuse": false,
+    "b10_threshold": 0.2044178694486618,
+    "warmup": 8,
+    "timing_only": false,
+    "accuracy_only": false,
+    "include_matched": true
+  },
+  "checkpoint_and_calibration_sha256": {
+    "weights": "5cd45d452a369f8de9b39c8bb7ddf684738872bfdf59d4e3e7be6a345aa16789",
+    "original": "3dded03f4ac2b1bf215f42bd799ff9f9b4e8a79e1c006d1f602812773bfaeaf9",
+    "b10": "f10a44f5a1bab687cc9886bca46c4dbb19f4413edfdc3b2fe5993b5453df94a9",
+    "c20": "3c32f8cdec4a169cfca37008d8fe5851cff44b9156d7f31b370b576c77f18304",
+    "budgets": "54ecb2b4325d21ed139da6ef59211ea9b03217a0f2bda3b369aefa3c876b2110",
+    "quota": "97b63d0753cd9bdf8cb5998be0aebdbcc4b4134291f52c5c14eb687c4a98b304",
+    "three-head": "2a06861efb797d7bf49749c35124717d6e2cfd7f1e651e1887f48ff7b0e4c905"
+  },
+  "exact_input_raw_prediction_workload_detection_parity_images_by_architecture": {
+    "static": 24,
+    "c20-single": 24,
+    "c20-at-b10": 24
+  },
+  "exact_dynamic_mask_parity_images_by_route": {
+    "c20-single": 24,
+    "c20-at-b10": 24
+  },
+  "scored_architectures": [
+    "static",
+    "c20-single",
+    "c20-at-b10"
+  ],
+  "interleaved_timing_smoke": {
+    "rounds": 1,
+    "images": 24,
+    "exact_detection_workload_images": 24
+  },
+  "source_report_sha256": "05c5ba770e0b3747e8990e67cd4f89c9728ededfe62176f615d4261e0869336d"
+}

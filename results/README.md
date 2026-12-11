@@ -2,6 +2,10 @@
 
 [项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
+## 静态三头与动态分块的合并验证
+
+[24 张 val 图 CUDA 一致性记录](followup/2026-12-11/direct-cuda-smoke.json)包含静态三头、C20 单查询及 C20 按 B10 配额诊断组的原版与合并版通过数、权重摘要和设置。 [四路对照设计与全量口径](../docs/direct-comparison.md)
+
 ## 2026-12-10 后续实验
 
 [实验目录与 SHA-256 校验](followup/2026-12-10/README.md)包含 G–M、C20 单查询、跨图配额校准，以及后处理、输入缓冲与索引复用的跟进数据。
