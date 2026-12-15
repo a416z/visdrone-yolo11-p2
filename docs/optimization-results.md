@@ -1,6 +1,6 @@
 # YOLO11n P2 优化路径与实验结果
 
-[项目首页](../README.md) · [文档索引](README.md) · [数据归档](../results/README.md) · [A–F 查询预算](query-budget-results.md) · [G–M 与最新配额结果](query-budget-followup.md) · [最新延迟对照](runtime-results.md)
+[项目首页](../README.md) · [文档索引](README.md) · [数据归档](../results/README.md) · [A–F 查询预算](query-budget-results.md) · [G–M 与最新配额结果](query-budget-followup.md) · [运行时对照](runtime-results.md) · [seed 1 六组实测](seed1.md)
 
 加入 P2 提高了小目标精度和召回，压缩回归头降低了新增成本。后续从同一份 PPT 权重出发，分别测试静态裁剪和动态分块。本页保留结构、算量和基础同场基准，后续预算与推理执行结果见上方专题。
 

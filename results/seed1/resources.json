@@ -1,0 +1,50 @@
+{
+  "A1": {
+    "parameters": 2591790,
+    "gflops": 6.5092608,
+    "weight_bytes": 5457370,
+    "peak_MiB": 72.22412109375,
+    "images": 16,
+    "positions": 8400
+  },
+  "B1": {
+    "parameters": 2667720,
+    "gflops": 10.4414208,
+    "weight_bytes": 5732314,
+    "peak_MiB": 97.66552734375,
+    "images": 16,
+    "positions": 34000
+  },
+  "C1": {
+    "parameters": 2621832,
+    "gflops": 8.0985088,
+    "weight_bytes": 5642876,
+    "peak_MiB": 97.49072265625,
+    "images": 16,
+    "positions": 34000
+  },
+  "D1": {
+    "parameters": 2591790,
+    "gflops": 6.5092608,
+    "weight_bytes": 5447322,
+    "peak_MiB": 72.22412109375,
+    "images": 16,
+    "positions": 8400
+  },
+  "E1": {
+    "parameters": 2621832,
+    "gflops": 8.0985088,
+    "weight_bytes": 5632764,
+    "peak_MiB": 97.49072265625,
+    "images": 16,
+    "positions": 34000
+  },
+  "F1": {
+    "parameters": 1881598,
+    "gflops": 7.5035648,
+    "weight_bytes": 4108720,
+    "peak_MiB": 93.7705078125,
+    "images": 16,
+    "positions": 33600
+  }
+}

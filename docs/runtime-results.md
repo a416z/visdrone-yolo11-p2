@@ -47,4 +47,4 @@ P3 查询头通过池化和阈值选择 P2 块，分类和回归卷积只执行�
 - **预处理。** 把排布后的图像写入可复用的锁页 uint8 缓冲，异步复制到设备，再在 GPU 转成 FP32 并归一化。1,610 张图的归一化输入、在线掩码、解码预测和检测框一致。三轮 P50 均下降约 0.77–0.79 ms。128 图分段中，CUDA 流侧预处理 P50 从 1.457 降至 0.882 ms，LetterBox 与通道排布时间接近。现有 `.to(device, dtype)` 同时处理传输和类型转换，本次拆测未单独记录其传输字节数。 [预处理原始计时](../results/followup/2026-12-10/preprocess-timing.json)
 - **索引。** 同一组块坐标用于统计启用块、判断回退与取块。全量一致性通过，三轮 P95 均下降，但每轮改善都小于该对照基线跨轮的 0.441 ms 波动范围。 [索引复用原始计时](../results/followup/2026-12-10/preprocess-timing.json)
 
-两项优化已共同接入静态三头和 C20 单查询路径，24 张 val 图的 CUDA 一致性检查通过。合并实现的全量精度和 P50/P95 对应新的四路实验。上表的两个降幅各自来自独立配对。 [合并实现与四路对照](direct-comparison.md) · [本轮结论汇总](../results/followup/2026-12-10/runtime-and-quota-summary.json)
+两项优化已共同接入静态三头和 C20 单查询路径。两者各自的原版与合并版均已通过 548 张 val 和 1,610 张 test-dev 的 CUDA 一致性检查。上表的两个降幅各自来自独立配对。 [合并实现与四路对照](direct-comparison.md) · [阶段定版与验收](phase-final.md) · [本轮结论汇总](../results/followup/2026-12-10/runtime-and-quota-summary.json)

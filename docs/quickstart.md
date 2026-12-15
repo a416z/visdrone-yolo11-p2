@@ -1,6 +1,6 @@
 # 安装、训练与评估
 
-[项目首页](../README.md) · [文档索引](README.md) · [实验结果](optimization-results.md)
+[项目首页](../README.md) · [文档索引](README.md) · [历史实验](optimization-results.md) · [最新六组结果与复核](seed1.md)
 
 ## GPU 安装
 

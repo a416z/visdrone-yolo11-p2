@@ -2,7 +2,15 @@
 
 [项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
+## 2026-12-15 六组训练与统一评测
+
+[结果解读](../docs/seed1.md) · [数据字典与复核步骤](seed1/README.md) · [360 轮训练日志](seed1/epochs.csv) · [val 与 test-dev 精度](seed1/accuracy-500.csv) · [三轮延迟](seed1/latency.csv) · [验收判定](seed1/acceptance.json)
+
+A1–F1 共用 seed 1 和 CIoU + DFL。A1、B1、C1 各 100 轮，D1 从 A1、E1 和 F1 从 C1 分别追加 20 轮。下方阶段定版及五组正式训练使用历史权重，独立保留。
+
 ## 静态三头与动态分块的合并验证
+
+[阶段定版](../docs/phase-final.md) · [配对微调、四路全量对照及 128 图诊断摘要](phase-final/evidence.json) · [定版复测](phase-final/benchmark.json) · [验收结果](phase-final/acceptance.json)
 
 [24 张 val 图 CUDA 一致性记录](followup/2026-12-11/direct-cuda-smoke.json)包含静态三头、C20 单查询及 C20 按 B10 配额诊断组的原版与合并版通过数、权重摘要和设置。 [四路对照设计与全量口径](../docs/direct-comparison.md)
 

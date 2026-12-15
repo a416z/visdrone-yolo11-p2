@@ -8,7 +8,7 @@ CLASSES = ("pedestrian", "people", "bicycle", "car", "van", "truck", "tricycle",
 METRICS = ("AP", "AP50", "AP75", "AP_S", "AR500")
 
 
-def coco(cleaned):
+def coco(cleaned, *, by_size=False):
     import numpy as np
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
@@ -17,6 +17,7 @@ def coco(cleaned):
         dict(id=index, file_name=item["name"], width=item["width"], height=item["height"])
         for index, item in enumerate(cleaned, 1)
     ]
+    keys = METRICS + ("AP_M", "AP_L") if by_size else METRICS
     class_scores = {}
     for category, name in enumerate(CLASSES, 1):
         annotations, detections = [], []
@@ -51,6 +52,9 @@ def coco(cleaned):
             evaluation.params.maxDets = [500]
             evaluation.params.areaRng = [[0, 1e10], [0, 1024]]
             evaluation.params.areaRngLbl = ["all", "small"]
+            if by_size:
+                evaluation.params.areaRng.extend([[1024, 9216], [9216, 1e10]])
+                evaluation.params.areaRngLbl.extend(["medium", "large"])
             evaluation.evaluate()
             evaluation.accumulate()
         precision = evaluation.eval["precision"]
@@ -62,14 +66,16 @@ def coco(cleaned):
             precision[:, :, 0, 1, 0],
             recall[:, 0, 0, 0],
         )
+        if by_size:
+            arrays += (precision[:, :, 0, 2, 0], precision[:, :, 0, 3, 0])
         class_scores[name] = {
             key: float(np.mean(values[values > -1])) if (values > -1).any() else None
-            for key, values in zip(METRICS, arrays)
+            for key, values in zip(keys, arrays)
         }
         class_scores[name]["gt"] = len(annotations)
         class_scores[name]["small_gt"] = sum(row["area"] <= 1024 for row in annotations)
     scores = {}
-    for key in METRICS:
+    for key in keys:
         values = [row[key] for row in class_scores.values() if row[key] is not None]
         scores[key] = statistics.mean(values) if values else None
     return scores, class_scores

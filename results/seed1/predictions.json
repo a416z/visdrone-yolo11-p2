@@ -1,0 +1,86 @@
+{
+  "val_A1": {
+    "images": 548,
+    "sha256": "5df601a21ba4d8c8ee364873a0b1437b5dd5946343e4cd85689480a4303576d4",
+    "at500": 279,
+    "at1000": 20,
+    "mismatches": {}
+  },
+  "val_B1": {
+    "images": 548,
+    "sha256": "1b55d614fa62530c6ff6a15de325d53f3decc3193465bb66497cc90a41b0ffd2",
+    "at500": 475,
+    "at1000": 339,
+    "mismatches": {}
+  },
+  "val_C1": {
+    "images": 548,
+    "sha256": "9b2c583e00d4abd6dde347197829312737e1bc4db61768baf78aac263870a914",
+    "at500": 473,
+    "at1000": 340,
+    "mismatches": {}
+  },
+  "val_D1": {
+    "images": 548,
+    "sha256": "3fa677b8088dd2fbb26dcc0b916cc77ed32f651ed51e305459e486c9f6a492e3",
+    "at500": 280,
+    "at1000": 22,
+    "mismatches": {}
+  },
+  "val_E1": {
+    "images": 548,
+    "sha256": "475f811dadabfbb7788a7950e0589249e213dfad9974a1ca2a3b87adf549de66",
+    "at500": 473,
+    "at1000": 334,
+    "mismatches": {}
+  },
+  "val_F1": {
+    "images": 548,
+    "sha256": "03957d1b71371287aa95e0886482f328a7c5251f1a07b15353190535bfb6e733",
+    "at500": 473,
+    "at1000": 334,
+    "mismatches": {}
+  },
+  "test-dev_A1": {
+    "images": 1610,
+    "sha256": "178e4044c32107deee17feb619a9ef13369d68cd00a0162a7822942b4dcf6849",
+    "at500": 591,
+    "at1000": 57,
+    "mismatches": {}
+  },
+  "test-dev_B1": {
+    "images": 1610,
+    "sha256": "6e5a5010647eb42ef3155a14e9af19b87e264660187929590150f3eed680347b",
+    "at500": 1260,
+    "at1000": 680,
+    "mismatches": {}
+  },
+  "test-dev_C1": {
+    "images": 1610,
+    "sha256": "7cf0f80fea02a483088e36ac2acbbecb05b9193a18b06bf2192fa948ca113f9a",
+    "at500": 1292,
+    "at1000": 708,
+    "mismatches": {}
+  },
+  "test-dev_D1": {
+    "images": 1610,
+    "sha256": "216f80e9db61712d896c31816adffeba7c75d6c9c327fea490c791cc32b548d9",
+    "at500": 606,
+    "at1000": 64,
+    "mismatches": {}
+  },
+  "test-dev_E1": {
+    "images": 1610,
+    "sha256": "5b8f5c4b4d504c28157a085afbd68573bbcfb88d83e339e3d8f15acee5ab6e0f",
+    "at500": 1276,
+    "at1000": 714,
+    "mismatches": {}
+  },
+  "test-dev_F1": {
+    "images": 1610,
+    "sha256": "6bb23bc3591c6130c83246a56259516f14c63b08d4957833e244652b5006896b",
+    "at500": 1274,
+    "at1000": 716,
+    "mismatches": {}
+  }
+}

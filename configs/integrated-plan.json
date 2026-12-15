@@ -1,0 +1,219 @@
+{
+  "description": "Planned experiments only. No training is launched by this manifest.",
+  "version": "2026-12-14",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seed_audit": "Compare sample order and transformed image/label digests for first 32 batches of epochs 1 and 2 before counting independent seeds.",
+  "data": {
+    "train": 6471,
+    "val": 548,
+    "test-dev": 1610,
+    "manifest": "results/formal/dataset_manifest.json"
+  },
+  "init_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "common_recipe": "configs/train.json",
+  "stage_overrides": {
+    "main": {
+      "epochs": 100,
+      "lr0": 0.001,
+      "warmup_epochs": 3
+    },
+    "finetune": {
+      "epochs": 20,
+      "lr0": 0.0003,
+      "warmup_epochs": 2
+    }
+  },
+  "selection": "last.pt",
+  "jobs": [
+    {
+      "id": "A0",
+      "seed": 0,
+      "model": "B0",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "B0",
+      "seed": 0,
+      "model": "P2",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "C0",
+      "seed": 0,
+      "model": "PPT",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "D0",
+      "seed": 0,
+      "model": "B0",
+      "parent": "A0",
+      "stage": "finetune",
+      "trim_p5": false
+    },
+    {
+      "id": "E0",
+      "seed": 0,
+      "model": "PPT",
+      "parent": "C0",
+      "stage": "finetune",
+      "trim_p5": false
+    },
+    {
+      "id": "F0",
+      "seed": 0,
+      "model": "PPT-P2-P4",
+      "parent": "C0",
+      "stage": "finetune",
+      "trim_p5": true
+    },
+    {
+      "id": "A1",
+      "seed": 1,
+      "model": "B0",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "B1",
+      "seed": 1,
+      "model": "P2",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "C1",
+      "seed": 1,
+      "model": "PPT",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "D1",
+      "seed": 1,
+      "model": "B0",
+      "parent": "A1",
+      "stage": "finetune",
+      "trim_p5": false
+    },
+    {
+      "id": "E1",
+      "seed": 1,
+      "model": "PPT",
+      "parent": "C1",
+      "stage": "finetune",
+      "trim_p5": false
+    },
+    {
+      "id": "F1",
+      "seed": 1,
+      "model": "PPT-P2-P4",
+      "parent": "C1",
+      "stage": "finetune",
+      "trim_p5": true
+    },
+    {
+      "id": "A2",
+      "seed": 2,
+      "model": "B0",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "B2",
+      "seed": 2,
+      "model": "P2",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "C2",
+      "seed": 2,
+      "model": "PPT",
+      "parent": "init",
+      "stage": "main",
+      "trim_p5": false
+    },
+    {
+      "id": "D2",
+      "seed": 2,
+      "model": "B0",
+      "parent": "A2",
+      "stage": "finetune",
+      "trim_p5": false
+    },
+    {
+      "id": "E2",
+      "seed": 2,
+      "model": "PPT",
+      "parent": "C2",
+      "stage": "finetune",
+      "trim_p5": false
+    },
+    {
+      "id": "F2",
+      "seed": 2,
+      "model": "PPT-P2-P4",
+      "parent": "C2",
+      "stage": "finetune",
+      "trim_p5": true
+    }
+  ],
+  "evaluation": {
+    "splits": [
+      "val",
+      "test-dev"
+    ],
+    "imgsz": 640,
+    "batch": 1,
+    "dtype": "FP32",
+    "tf32": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 500,
+    "rounds": 3,
+    "warmup_per_round": 32,
+    "variants": {
+      "D00": [
+        "stock",
+        "stock"
+      ],
+      "D11": [
+        "pinned",
+        "optimized"
+      ],
+      "F00": [
+        "stock",
+        "stock"
+      ],
+      "F10": [
+        "pinned",
+        "stock"
+      ],
+      "F01": [
+        "stock",
+        "optimized"
+      ],
+      "F11": [
+        "pinned",
+        "optimized"
+      ]
+    }
+  },
+  "criteria": "docs/integrated-training-evaluation.md"
+}

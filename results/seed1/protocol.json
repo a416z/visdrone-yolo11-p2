@@ -1,0 +1,577 @@
+{
+  "weights": {
+    "A1": {
+      "parent": null,
+      "total_epochs": 100,
+      "sha256": "a8b2112466e1c29f1db0b44515282b18e184203f4f3d4494807940132d874f2d",
+      "epoch": 100,
+      "parameters": 2591790,
+      "strides": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    },
+    "B1": {
+      "parent": null,
+      "total_epochs": 100,
+      "sha256": "a01f4db04bcfb079ac0fd0de5a3a927ca8af8b2b9fd038dfd54c37a68e1edcb6",
+      "epoch": 100,
+      "parameters": 2667720,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ]
+    },
+    "C1": {
+      "parent": null,
+      "total_epochs": 100,
+      "sha256": "5ba27b32ddd4e5a64f0e9a29d7a4e6078e9053ba47f8776de04417c7210b9409",
+      "epoch": 100,
+      "parameters": 2621832,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ]
+    },
+    "D1": {
+      "parent": "A1",
+      "total_epochs": 120,
+      "sha256": "486ff2ca8a3c733a487cb96c64083a076977c4e5d4f959f98ec11c351c4e7105",
+      "epoch": 20,
+      "parameters": 2591790,
+      "strides": [
+        8.0,
+        16.0,
+        32.0
+      ]
+    },
+    "E1": {
+      "parent": "C1",
+      "total_epochs": 120,
+      "sha256": "73d4efab4f760c1376a1d58c0ee304302ea86a62c2512840c35b68a7e0d9d0f7",
+      "epoch": 20,
+      "parameters": 2621832,
+      "strides": [
+        8.0,
+        16.0,
+        32.0,
+        4.0
+      ]
+    },
+    "F1": {
+      "parent": "C1",
+      "total_epochs": 120,
+      "sha256": "ab404e9ba4317d054d769338d6cbfc6ce97507b1cc58a9f7d0c01110d816caf4",
+      "epoch": 20,
+      "parameters": 1881598,
+      "strides": [
+        8.0,
+        16.0,
+        4.0
+      ]
+    }
+  },
+  "splits": {
+    "val": {
+      "pairs": 548,
+      "name_size_annotation_index_sha256": "8e43d3ac7dc347f292244d6323049e36dfda7374567a24f6686c748cbe4494d6"
+    },
+    "test-dev": {
+      "pairs": 1610,
+      "name_size_annotation_index_sha256": "f058d571f0c13a4f8ec0dd30c0a646ea2669f0886214f28675e83779409dd514"
+    }
+  },
+  "inference": {
+    "imgsz": [
+      640,
+      640
+    ],
+    "letterbox": true,
+    "rect": false,
+    "batch": 1,
+    "dtype": "FP32",
+    "tf32": false,
+    "tta": false,
+    "conf_gt": 0.001,
+    "class_aware_nms_iou": 0.7,
+    "max_det": 500,
+    "backend": "PyTorch eager",
+    "fuse_conv_bn": true
+  },
+  "metrics": {
+    "primary": "AP_S",
+    "also": [
+      "AP_tiny",
+      "AP",
+      "AP50",
+      "AP75",
+      "AP_M",
+      "AP_L",
+      "AR500",
+      "AR500_S",
+      "crowded_hit_rate",
+      "cap_rate",
+      "per_class_AP",
+      "per_class_AP_S"
+    ],
+    "area_px2": {
+      "tiny": [
+        0,
+        256
+      ],
+      "S": [
+        0,
+        1024
+      ],
+      "M": [
+        1024,
+        9216
+      ],
+      "L": [
+        9216,
+        10000000000.0
+      ]
+    },
+    "iou": [
+      0.5,
+      0.95,
+      0.05
+    ],
+    "crowded_min_small_gt": {
+      "val": 67,
+      "test-dev": 40
+    }
+  },
+  "timing": {
+    "split": "test-dev",
+    "rounds": 3,
+    "warmup_per_round": 32,
+    "primary": "P95_ms",
+    "batch": 1,
+    "scope": "BGR RAM to CPU detections; CUDA synchronized",
+    "models": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "F1"
+    ],
+    "F1_implementations": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "end_to_end_comparison": [
+      "D1_00",
+      "D1_11",
+      "F1_00",
+      "F1_11"
+    ]
+  },
+  "contrasts": [
+    "B1-A1",
+    "C1-A1",
+    "C1-B1",
+    "D1-A1",
+    "E1-C1",
+    "F1-E1",
+    "F1-D1"
+  ],
+  "environment": {
+    "sources": {
+      "eval-plan.json": "4be548b996c5e917a1dae24a71353ad66257126ba836484871c1ae7f5583abce",
+      "run.py": "52a47274ef89f5bcdb2117835bce2346ce9bf3ab65b0cfaae6c7af677ebb3db8",
+      "score.py": "23e0984485a6a5dab7377198a66d907c1765bf63626cbb9b9a5785bbdb48c843",
+      "phase_final.py": "083e6a744499aa617448c6d257f1aea13b4508e82da02c959bd1fc0f6ddd809d",
+      "evaluate.py": "29ad80fce918b86c32491a4bb0d83a78f5203edef9759021c71f465020ffb12a",
+      "sparse_p2.py": "9243cbf07ec68840c5d25e617866a00c978d8e01250c572c13a8101cc065eb5d",
+      "visdrone_ignore.py": "96730bd3a635848f122a28ee441c3e0d6604e29fde43964eaea8b0d13ab02a83",
+      "metrics.py": "382608fba9727c9238ad6feb1d111b5999c1217fda4dd6d6640e97e1145b2081",
+      "nms.py": "386cd0e3e38fddef5d434fbcfd58264bedfa37295534e9a2b7174a3436d4db62",
+      "report.py": "32c707198c482c56d3d088e8573192492a716a95a65bf82c688969a8efcc6267"
+    },
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "torchvision": "0.23.0+cu126",
+    "ultralytics": "8.4.184",
+    "pycocotools": "2.0.11",
+    "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+    "thop": "2.2.3"
+  },
+  "training": {
+    "A1": {
+      "job": "A1-CIoU",
+      "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3",
+      "matched_NWD_protocol_sha256": "154d392a33f7f1b4750eb0bde99732d9cae16ba4c06a2b08132d19b377179823",
+      "model": "B0",
+      "seed": 1,
+      "epochs": 100,
+      "recipe": {
+        "imgsz": 640,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 2,
+        "device": 0,
+        "amp": true,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "cos_lr": true,
+        "mosaic": 1.0,
+        "close_mosaic": 10,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "patience": 0,
+        "deterministic": true,
+        "pretrained": false,
+        "max_det": 500,
+        "val": true,
+        "cache": false,
+        "save": true
+      },
+      "shared_init_sha256": "2b9645a9d84992ebf03f513fbc73f0b416b952423036abf6d382e6200867d9c0",
+      "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "loader_seed": 6148914691236517205,
+      "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+      "dataset": {
+        "train": {
+          "images": 6471,
+          "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+        },
+        "val": {
+          "images": 548,
+          "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+        },
+        "test-dev": {
+          "images": 1610
+        }
+      },
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "B1": {
+      "job": "B1",
+      "training_script_sha256": "f9755f2d8151d81588e2bcd0509f15fac968ed93fa77ef94466e25c22afab1d9",
+      "parent_sha256": null,
+      "model_input_sha256": "41c8fead80ea858353f7cd3988f11351cc081617f20e98fce67999593fb815d1",
+      "parameters": 2667720,
+      "strides": [
+        8,
+        16,
+        32,
+        4
+      ],
+      "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3",
+      "matched_A1_protocol_sha256": "ed43f221896fcada19a88d5adb91abe77197df0444906e280740d2861b280c68",
+      "model": "P2",
+      "seed": 1,
+      "epochs": 100,
+      "recipe": {
+        "imgsz": 640,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 2,
+        "device": 0,
+        "amp": true,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "cos_lr": true,
+        "mosaic": 1.0,
+        "close_mosaic": 10,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "patience": 0,
+        "deterministic": true,
+        "pretrained": false,
+        "max_det": 500,
+        "val": true,
+        "cache": false,
+        "save": true
+      },
+      "shared_init_sha256": "2b9645a9d84992ebf03f513fbc73f0b416b952423036abf6d382e6200867d9c0",
+      "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "loader_seed": 6148914691236517205,
+      "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+      "dataset": {
+        "train": {
+          "images": 6471,
+          "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+        },
+        "val": {
+          "images": 548,
+          "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+        },
+        "test-dev": {
+          "images": 1610
+        }
+      },
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "C1": {
+      "job": "C1",
+      "training_script_sha256": "f9755f2d8151d81588e2bcd0509f15fac968ed93fa77ef94466e25c22afab1d9",
+      "parent_sha256": null,
+      "model_input_sha256": "41c8fead80ea858353f7cd3988f11351cc081617f20e98fce67999593fb815d1",
+      "parameters": 2621832,
+      "strides": [
+        8,
+        16,
+        32,
+        4
+      ],
+      "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3",
+      "matched_A1_protocol_sha256": "ed43f221896fcada19a88d5adb91abe77197df0444906e280740d2861b280c68",
+      "model": "PPT",
+      "seed": 1,
+      "epochs": 100,
+      "recipe": {
+        "imgsz": 640,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 2,
+        "device": 0,
+        "amp": true,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "cos_lr": true,
+        "mosaic": 1.0,
+        "close_mosaic": 10,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "patience": 0,
+        "deterministic": true,
+        "pretrained": false,
+        "max_det": 500,
+        "val": true,
+        "cache": false,
+        "save": true
+      },
+      "shared_init_sha256": "2b9645a9d84992ebf03f513fbc73f0b416b952423036abf6d382e6200867d9c0",
+      "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "loader_seed": 6148914691236517205,
+      "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+      "dataset": {
+        "train": {
+          "images": 6471,
+          "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+        },
+        "val": {
+          "images": 548,
+          "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+        },
+        "test-dev": {
+          "images": 1610
+        }
+      },
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "D1": {
+      "job": "D1",
+      "training_script_sha256": "f9755f2d8151d81588e2bcd0509f15fac968ed93fa77ef94466e25c22afab1d9",
+      "parent_sha256": "a8b2112466e1c29f1db0b44515282b18e184203f4f3d4494807940132d874f2d",
+      "model_input_sha256": "a8b2112466e1c29f1db0b44515282b18e184203f4f3d4494807940132d874f2d",
+      "parameters": 2591790,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3",
+      "matched_A1_protocol_sha256": "ed43f221896fcada19a88d5adb91abe77197df0444906e280740d2861b280c68",
+      "model": "B0",
+      "seed": 1,
+      "epochs": 20,
+      "recipe": {
+        "imgsz": 640,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 2,
+        "device": 0,
+        "amp": true,
+        "optimizer": "AdamW",
+        "lr0": 0.0003,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 2.0,
+        "cos_lr": true,
+        "mosaic": 1.0,
+        "close_mosaic": 10,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "patience": 0,
+        "deterministic": true,
+        "pretrained": false,
+        "max_det": 500,
+        "val": true,
+        "cache": false,
+        "save": true
+      },
+      "shared_init_sha256": null,
+      "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "loader_seed": 6148914691236517205,
+      "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+      "dataset": {
+        "train": {
+          "images": 6471,
+          "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+        },
+        "val": {
+          "images": 548,
+          "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+        },
+        "test-dev": {
+          "images": 1610
+        }
+      },
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "E1": {
+      "job": "E1",
+      "training_script_sha256": "f9755f2d8151d81588e2bcd0509f15fac968ed93fa77ef94466e25c22afab1d9",
+      "parent_sha256": "5ba27b32ddd4e5a64f0e9a29d7a4e6078e9053ba47f8776de04417c7210b9409",
+      "model_input_sha256": "5ba27b32ddd4e5a64f0e9a29d7a4e6078e9053ba47f8776de04417c7210b9409",
+      "parameters": 2621832,
+      "strides": [
+        8,
+        16,
+        32,
+        4
+      ],
+      "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3",
+      "matched_A1_protocol_sha256": "ed43f221896fcada19a88d5adb91abe77197df0444906e280740d2861b280c68",
+      "model": "PPT",
+      "seed": 1,
+      "epochs": 20,
+      "recipe": {
+        "imgsz": 640,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 2,
+        "device": 0,
+        "amp": true,
+        "optimizer": "AdamW",
+        "lr0": 0.0003,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 2.0,
+        "cos_lr": true,
+        "mosaic": 1.0,
+        "close_mosaic": 10,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "patience": 0,
+        "deterministic": true,
+        "pretrained": false,
+        "max_det": 500,
+        "val": true,
+        "cache": false,
+        "save": true
+      },
+      "shared_init_sha256": null,
+      "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "loader_seed": 6148914691236517205,
+      "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+      "dataset": {
+        "train": {
+          "images": 6471,
+          "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+        },
+        "val": {
+          "images": 548,
+          "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+        },
+        "test-dev": {
+          "images": 1610
+        }
+      },
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "F1": {
+      "job": "F1",
+      "training_script_sha256": "f9755f2d8151d81588e2bcd0509f15fac968ed93fa77ef94466e25c22afab1d9",
+      "parent_sha256": "5ba27b32ddd4e5a64f0e9a29d7a4e6078e9053ba47f8776de04417c7210b9409",
+      "model_input_sha256": "5ba27b32ddd4e5a64f0e9a29d7a4e6078e9053ba47f8776de04417c7210b9409",
+      "parameters": 1881598,
+      "strides": [
+        8,
+        16,
+        4
+      ],
+      "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3",
+      "matched_A1_protocol_sha256": "ed43f221896fcada19a88d5adb91abe77197df0444906e280740d2861b280c68",
+      "model": "PPT-P2-P4",
+      "seed": 1,
+      "epochs": 20,
+      "recipe": {
+        "imgsz": 640,
+        "batch": 4,
+        "nbs": 64,
+        "workers": 2,
+        "device": 0,
+        "amp": true,
+        "optimizer": "AdamW",
+        "lr0": 0.0003,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 2.0,
+        "cos_lr": true,
+        "mosaic": 1.0,
+        "close_mosaic": 10,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "patience": 0,
+        "deterministic": true,
+        "pretrained": false,
+        "max_det": 500,
+        "val": true,
+        "cache": false,
+        "save": true
+      },
+      "shared_init_sha256": null,
+      "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "loader_seed": 6148914691236517205,
+      "source_sha256": "705e6f45f6aad33769afdc976f8bb7ff14224d57994ac370962adfc9f7bb0a42",
+      "dataset": {
+        "train": {
+          "images": 6471,
+          "names_sizes_labels_sha256": "70104bda45f67671616fcd542eac81c399722027ecacfcc003cad5ae4574246b"
+        },
+        "val": {
+          "images": 548,
+          "names_sizes_labels_sha256": "a87ae46f4feddab58aa97b7369c6a1f713170d08ef80e2a9e3c9a9d943f28490"
+        },
+        "test-dev": {
+          "images": 1610
+        }
+      },
+      "torch": "2.13.0+cu126",
+      "ultralytics": "8.3.163",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti"
+    }
+  }
+}

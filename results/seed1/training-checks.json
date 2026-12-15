@@ -1,0 +1,155 @@
+{
+  "files": 169,
+  "status": {
+    "state": "finished",
+    "phase": "F1",
+    "started_at": "2026-12-15T00:53:24+08:00",
+    "updated_at": "2026-12-15T08:08:22+08:00",
+    "exit_code": "0"
+  },
+  "weights": {
+    "A": {
+      "last": {
+        "sha256": "a8b2112466e1c29f1db0b44515282b18e184203f4f3d4494807940132d874f2d",
+        "epoch": 100,
+        "parameters": 2591790,
+        "strides": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      },
+      "best": {
+        "sha256": "5edb5bbe1b95be8da417348b61b3ed30c143a476d9d951e04302f7618a87d37e",
+        "epoch": 90,
+        "parameters": 2591790,
+        "strides": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      }
+    },
+    "B": {
+      "last": {
+        "sha256": "a01f4db04bcfb079ac0fd0de5a3a927ca8af8b2b9fd038dfd54c37a68e1edcb6",
+        "epoch": 100,
+        "parameters": 2667720,
+        "strides": [
+          8.0,
+          16.0,
+          32.0,
+          4.0
+        ]
+      },
+      "best": {
+        "sha256": "da23b23a54ff7e12d8a6df52e5e730bfc28317eef225d302a7597eb60e26da2c",
+        "epoch": 90,
+        "parameters": 2667720,
+        "strides": [
+          8.0,
+          16.0,
+          32.0,
+          4.0
+        ]
+      }
+    },
+    "C": {
+      "last": {
+        "sha256": "5ba27b32ddd4e5a64f0e9a29d7a4e6078e9053ba47f8776de04417c7210b9409",
+        "epoch": 100,
+        "parameters": 2621832,
+        "strides": [
+          8.0,
+          16.0,
+          32.0,
+          4.0
+        ]
+      },
+      "best": {
+        "sha256": "249b88c3e6e866557c76b5c8acd8449663b81978e1f155269b1b864edf61623f",
+        "epoch": 90,
+        "parameters": 2621832,
+        "strides": [
+          8.0,
+          16.0,
+          32.0,
+          4.0
+        ]
+      }
+    },
+    "D": {
+      "last": {
+        "sha256": "486ff2ca8a3c733a487cb96c64083a076977c4e5d4f959f98ec11c351c4e7105",
+        "epoch": 20,
+        "parameters": 2591790,
+        "strides": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      },
+      "best": {
+        "sha256": "3eaa2b16ca06c6cd11e57a2ff1b8e96962f0403deb853efcc537a3e509b63f5b",
+        "epoch": 8,
+        "parameters": 2591790,
+        "strides": [
+          8.0,
+          16.0,
+          32.0
+        ]
+      }
+    },
+    "E": {
+      "last": {
+        "sha256": "73d4efab4f760c1376a1d58c0ee304302ea86a62c2512840c35b68a7e0d9d0f7",
+        "epoch": 20,
+        "parameters": 2621832,
+        "strides": [
+          8.0,
+          16.0,
+          32.0,
+          4.0
+        ]
+      },
+      "best": {
+        "sha256": "9de5f0e234c95445b2e88135e9634aaf8753c9666bcbe10579c73baab81f037c",
+        "epoch": 16,
+        "parameters": 2621832,
+        "strides": [
+          8.0,
+          16.0,
+          32.0,
+          4.0
+        ]
+      }
+    },
+    "F": {
+      "last": {
+        "sha256": "ab404e9ba4317d054d769338d6cbfc6ce97507b1cc58a9f7d0c01110d816caf4",
+        "epoch": 20,
+        "parameters": 1881598,
+        "strides": [
+          8.0,
+          16.0,
+          4.0
+        ]
+      },
+      "best": {
+        "sha256": "5c2ae28c45dcd3db3929cba6e0980fe78e72e468577faeb3d17817feba7204a6",
+        "epoch": 16,
+        "parameters": 1881598,
+        "strides": [
+          8.0,
+          16.0,
+          4.0
+        ]
+      }
+    }
+  },
+  "matched_batches_per_job": 64,
+  "trim": {
+    "retained": 33600,
+    "max_error": 0.0
+  }
+}
