@@ -1,16 +1,26 @@
-# 文档索引
+# 技术文档索引
 
-[项目首页](../README.md) · [六组实测](seed1.md) · [四路对照](direct-comparison.md) · [全部数据](../results/README.md) · [GitHub Releases](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[项目首页](../README.md) · [实验数据归档](../results/README.md) · [模型权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
-| 主题 | 文档 |
+## 检测性能与消融实验
+
+| 实验 | 评估内容 |
 | --- | --- |
-| **2026-12-15 六组对照** | [训练曲线、十类结果、同轮数比较与推理消融](seed1.md) · [可复算数据](../results/seed1/README.md) |
-| 整合训练与评测 | [六组训练、同预算对照、推理消融及验收](integrated-training-evaluation.md) · [任务清单](../configs/integrated-plan.json) |
-| 2026-12-14 阶段定版 | [静态三头推理、测试方法与验收标准](phase-final.md) |
-| 模型结构与精度 | [P2 接入、轻量回归、静态三头](architecture.md) · [早期筛选、100 轮正式对照与配对复测](optimization-results.md) |
-| 空间筛减原理 | [分块推理流程](optimization-results.md#分块推理流程) · [论文与实现](optimization-results.md#论文思想与项目实现) · [位置和算量账目](optimization-results.md#筛减与算量实测) |
-| 查询训练与配额 | [A–F 组](query-budget-results.md) · [G–M、C20 单查询与跨图配额](query-budget-followup.md) |
-| 实际执行与尾延迟 | [补齐、索引、分段归因与独立 A/B](runtime-results.md) · [两种结构接入合并优化](direct-comparison.md) · [六轮 R32DW 分块试验](sparse-results.md) |
-| 使用与复现 | [安装、预测、训练与评估](quickstart.md) · [数据准备](data.md) · [复现与结果边界](reproduction.md) |
+| [六组配对消融实验](seed1.md) · 2026-12-15 | [训练协议](seed1.md#模型配置与训练协议) · [评估指标](seed1.md#评估指标) · [检测性能](seed1.md#检测性能) · [推理延迟与资源消耗](seed1.md#推理延迟与资源消耗) · [数据字典与离线复核](../results/seed1/README.md) |
+| [多随机种子实验设计](integrated-training-evaluation.md) | 训练配置、等训练轮数对照、推理消融与预设判据。[实验计划清单](../configs/integrated-plan.json) |
+| [P2–P4 三尺度模型评估](phase-final.md) · 2026-12-14 | 固定模型权重，验证推理输出一致性与延迟分布 |
+| [P2–P4 与 C20 分块推理对照](direct-comparison.md) · 2026-12-11 | 两种网络架构分别采用基准实现与联合优化实现，比较检测精度和尾延迟 |
+| [五组基准实验与早期架构筛选](optimization-results.md) | 随机种子 0，训练 100 个 epoch。[检测精度与计算量](comparison.png) · [训练曲线](training-curves.png) |
 
-五组标准训练的图表见 [精度与计算量](comparison.png) 和 [训练曲线](training-curves.png)。Release 说明见 [v0.2.0 正式权重](release-notes-v0.2.0.md) 和 [v0.1.0 分块演示权重](release-notes.md)。
+## 网络架构与计算效率
+
+| 主题 | 技术文档 |
+| --- | --- |
+| 特征融合与检测头设计 | [多尺度检测架构](architecture.md) · [P2 边界框回归分支](architecture.md#p2-回归头) · [P5 分支裁剪](architecture.md#p5-分支裁剪) |
+| 空间稀疏推理 | [分块推理流程](optimization-results.md#分块推理流程) · [相关方法与实现](optimization-results.md#论文思想与项目实现) · [预测位置数与计算量](optimization-results.md#筛减与算量实测) |
+| 查询头与分块预算 | [查询策略 A–F](query-budget-results.md) · [策略 G–M、C20 单查询与跨图像预算分配](query-budget-followup.md) |
+| 运行时性能分析 | [分阶段延迟、分块填充与索引开销](runtime-results.md) · [R32DW 稀疏推理实验](sparse-results.md) |
+
+## 实验复现
+
+[环境配置与推理](quickstart.md) · [数据集准备](data.md) · [复现条件与局限性](reproduction.md) · [v0.2.0 基准模型权重](release-notes-v0.2.0.md) · [v0.1.0 分块推理示例权重](release-notes.md)
