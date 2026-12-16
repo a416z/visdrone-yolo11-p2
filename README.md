@@ -1,57 +1,97 @@
 # YOLO11-P2 · 航拍图像小目标检测
 
-本项目以 YOLO11n 为基线，在 VisDrone2019-DET 上评估**高分辨率特征融合、边界框回归分支轻量化和多尺度检测头裁剪**对检测精度与推理延迟的影响。新增的 P2 检测分支将最小输出步长从 8 降至 4，在 640 × 640 输入下提供 160 × 160 的预测网格。
+[双随机种子实验](docs/paired-study.md)　·　[网络架构](docs/architecture.md)　·　[评测数据与复核](results/paired-seeds/)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)　·　[技术文档](docs/README.md)
 
-[消融实验报告](docs/seed1.md) · [评估指标定义](docs/seed1.md#评估指标) · [网络架构](docs/architecture.md) · [实验数据与复核](results/seed1/README.md) · [快速预测](#快速预测) · [模型权重下载](https://github.com/a416z/visdrone-yolo11-p2/releases)
+本项目以 YOLO11n 为基线，研究**高分辨率特征融合与检测尺度选择对航拍目标检测的影响**。在特征金字塔中增加步长为 4 的 P2 检测分支，再移除 P5 专用预测路径，得到保留深层语义特征的 P2–P4 三尺度检测器。
 
-## 检测性能与推理延迟
+## 主要结果
 
-**VisDrone2019-DET test-dev · 1,610 张图像 · 随机种子 1 · 2026-12-15**
+在 VisDrone2019-DET test-dev 上，P2–P4 模型 **H** 相对原始基线 **D** 的小目标平均精度（AP<sub>S</sub>）提高 **1.319 个百分点**，平均召回率（AR@500）提高 **4.079 个百分点**。大目标 AP 降低 1.850 个百分点，两个种子下 H 的单帧 P95 延迟均高于 D。
 
-标准四尺度检测器 **B1** 的小目标平均精度（AP<sub>S</sub>）为 **6.227%**，整体平均精度（AP）为 **14.209%**，平均召回率（AR@500）为 **26.351%**，三项指标均在本次六组实验中排名第一。
+[![H 相对 D 的配对差值。两个种子的小目标 AP 分别提高 1.470 和 1.169 个百分点，大目标 AP 分别降低 1.303 和 2.397 个百分点。](docs/paired-effects.svg)](docs/paired-study.md#同训练预算对照)
 
-在累计训练 120 个 epoch 的条件下，**F1（P2–P4）** 相对 **D1（P3–P5）** 的 AP<sub>S</sub> 提高 **1.171 个百分点**，大目标平均精度 AP<sub>L</sub> 降低 **1.624 个百分点**。F1 的参数量减少 27.40%，单次前向计算量从 6.509 增至 7.504 GFLOPs。
+**图 1　检测尺度调整对精度和召回率的影响。** 圆点和菱形分别表示随机种子 1 和 2 的配对差值，色条表示均值。各模型均训练 100 轮、微调 20 轮，使用末轮权重。输入 640 × 640，每图最多 500 框，差值按未舍入数据计算。
 
-![六组模型在相同推理配置下的小目标平均精度、整体平均精度与第 95 百分位单帧延迟](docs/seed1-overview.png)
+| 模型 | 检测尺度 | AP<sub>S</sub> ↑ | AP ↑ | AR@500 ↑ | AP<sub>L</sub> ↑ | 参数量 | GFLOPs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| D · YOLO11n | P3–P5 | 4.921% | 13.280% | 22.266% | **33.999%** | 2.592 M | **6.509** |
+| G · 标准四尺度 | P2–P5 | 6.229% | 14.236% | 26.321% | 32.237% | 2.668 M | 10.441 |
+| H · 标准三尺度 | P2–P4 | **6.241%** | **14.265%** | **26.344%** | 32.149% | **1.927 M** | 9.846 |
 
-图中各模型均使用基准推理实现。AP 在 0.50 至 0.95 的十个交并比（IoU）阈值上计算，对十个类别取宏平均。AP<sub>S</sub> 对应原图边界框面积 ≤ 1,024 px² 的目标。AR@500 限定每图最多 500 个检测结果。P95 表示单帧延迟的第 95 百分位数，计时范围从内存中的图像输入到 CPU 端检测结果输出。
+**模型选择。** 密集小目标场景优先评估 H。407 张密集图像中，有 374 张在两个随机种子下均比 D 覆盖更多小目标。对大目标精度或尾延迟有严格要求时，建议同时评估 D。
 
-## 结构消融与运行时优化
+[逐种子指标](docs/paired-study.md#同训练预算对照) · [密集场景与类别分析](docs/paired-study.md#密集场景覆盖率) · [推理延迟](docs/paired-study.md#推理性能) · [离线复核](results/paired-seeds/README.md#离线复核)
 
-A1、B1、C1 分别训练 100 个 epoch。D1 在 A1 基础上微调 20 个 epoch。E1 与 F1 从同一 C1 检查点出发，分别保留和移除 P5 预测分支，再各微调 20 个 epoch。评估统一采用各阶段末轮检查点 `last.pt`。
+## 网络结构
 
-| 实验变量 | 配对比较 | test-dev 结果 |
+对输入图像中 16 × 16 像素的目标，步长为 8 的 P3 特征图上约有 2 × 2 个空间位置与之对应。P2 将步长减至 4，覆盖范围增至约 4 × 4 个位置。新增分支将上采样后的 P3 特征与主干第 2 层的浅层特征拼接，融合后用于分类和边界框回归。
+
+[![H 的主干、特征融合与检测路径。P5 深层特征参与融合，P2、P3 和 P4 用于预测。](docs/p2-path.svg)](docs/architecture.md)
+
+**图 2　H 的特征融合与预测路径。** 绿色表示新增的 P2 分支。移除原四尺度网络的第 20–22 层及 P5 预测头后，主干第 10 层继续参与特征融合。图中标注裁剪后的层号。
+
+[四尺度模型 YAML](configs/models/yolo11n-p2-head64.yaml) · [检测层索引与通道配置](docs/architecture.md) · [模型构建代码](models/)
+
+## 结构消融
+
+| 实验变量 | 配对 | ΔAP<sub>S</sub> | ΔAP | ΔAP<sub>L</sub> |
+| --- | --- | ---: | ---: | ---: |
+| 引入 P2 检测分支 | G − D | +1.308 | +0.955 | −1.762 |
+| 裁剪 P5 专用预测路径 | H − G | +0.012 | +0.029 | −0.088 |
+| 调整三尺度预测层 | H − D | +1.319 | +0.985 | −1.850 |
+
+表中数值为两次同种子配对差值的均值，单位为百分点。小目标精度增益主要来自 P2。G 和 H 从同一份四尺度权重独立微调，裁剪 P5 后参数量减少 **27.75%**，小目标 AP 接近。
+
+**推理延迟。** 在 RTX 4070 Laptop GPU 上，H 相对 G 的基准实现 P95 延迟分别降低 **8.83% 和 9.28%**。启用输入缓冲区复用与候选框预筛选后，降幅分别为 8.95% 和 6.93%。各批次均按轮配对后取中位数。[测速方法与原始记录](docs/paired-study.md#推理性能)
+
+**轻量化对照。** 种子 1 下，轻量回归头 F1 相对 H1 减少了 23.79% 的计算量，小目标 AP 下降 0.299 个百分点，优化实现的 P95 增加 0.113 ms。[五种结构的同批次测试](docs/p2-study.md#五组同轮数对照)
+
+<details>
+<summary><strong>补充实验　SPD-Conv、SAHI、NWD 与动态分块</strong></summary>
+
+| 方法 | 实验条件 | 主要观察 |
 | --- | --- | --- |
-| 高分辨率 P2 检测分支 | B1 相对 A1 | AP<sub>S</sub> 提高 **1.364** 个百分点，AR@500 提高 **4.138** 个百分点 |
-| P2 边界框回归分支轻量化 | C1 相对 B1 | 全模型计算量降低 **22.44%**。AP<sub>S</sub> 和 AP 分别降低 0.199、0.416 个百分点，均超出预设容差 |
-| P5 检测分支裁剪 | F1 相对 E1 | 参数量减少 **28.23%**，AP<sub>S</sub> 降低 0.002 个百分点，P95 延迟相对降幅为 **7.13%** |
-| 相同训练轮数下的模型比较 | F1 相对 D1 | ΔAP 为 **+0.887** 个百分点，ΔAR@500 为 **+3.886** 个百分点。在 407 张密集场景图像中，按[小目标覆盖率定义](docs/seed1.md#评估指标)统计，覆盖数净增 3,485 个 |
-| 固定权重的推理优化 | F1 优化实现相对基准实现 | P95 延迟中位数从 **17.276 ms** 降至 **15.849 ms**，三轮配对降幅中位数为 **8.84%**。val 与 test-dev 共 2,158 张图像的检测输出逐图一致 |
+| SPD-Conv | 6 轮，仅替换第 3 层下采样 | AP<sub>S</sub> 提高 0.57 个百分点，计算量增加 21.75% |
+| SAHI | 同一份 6 轮模型权重，640 像素切片，重叠率 25% | AP<sub>S</sub> 提高 3.56 个百分点，平均延迟约为整图推理的 21.2 倍 |
+| NWD | 100 轮，在验证集对照 CIoU | NWD 的 AP<sub>S</sub> 低 0.492 个百分点，主实验采用 CIoU + DFL |
+| C20 动态分块 | 与静态轻量三尺度模型在同批图像上交替测试 | 动态分块 P95 高 4.730 ms |
 
-**延迟比较。** 推理优化包括复用锁页内存输入缓冲区和在非极大值抑制（NMS）前预筛选候选框。在 RTX 4070 Laptop GPU 上，D1 采用相同优化时，P95 为 **15.462 ms**，比 F1 低 **0.387 ms**。报告中的延迟降幅均按同轮配对计算后取中位数。
+各项采用独立对照，训练预算和计时条件不同。[实验设计与结果](docs/p2-study.md#补充实验)
 
-**适用范围。** 本次实验使用单一随机种子。test-dev 已多次用于项目回归测试，跨随机种子的稳定性和目标设备上的实时性能仍需独立验证。
+</details>
 
-[训练曲线与分类别结果](docs/seed1-details.png) · [检测指标](results/seed1/accuracy-500.csv) · [延迟分位数](results/seed1/latency.csv) · [评估判据](docs/seed1.md#预设判据与实验结果) · [实验协议](results/seed1/protocol.json)
+## 评测范围
 
-## 网络架构与推理方法
+VisDrone2019-DET 包含航拍视角下的行人、车辆等十类目标，未标注无人机本体。主表使用两个随机种子，轻量化实验仅使用种子 1。test-dev 已多次用于项目回归测试，同种子模型间的配对差值仅作描述性分析。跨场景泛化和机载视频系统的实时性仍需独立验证。
 
-```mermaid
-flowchart TD
-    B0["YOLO11n 基线 · P3–P5"] -->|融合步长为 4 的浅层特征| P2["标准四尺度检测器 · P2–P5"]
-    P2 -->|缩减回归分支通道数| R32["R32 / R32DW"]
-    P2 -->|分组卷积与深度可分离卷积| PPT["PPT 轻量回归分支 · P2–P5"]
-    PPT -->|移除 P5 预测分支及专用融合层| Static["三尺度检测器 · P2–P4"]
-    PPT -->|基于 P3 查询热图的空间稀疏推理| Sparse["C20 · 自适应 Top-K 分块选择"]
-    Static --> Runtime["锁页内存复用与 NMS 前候选框预筛选"]
-    Sparse --> Runtime
+## 快速预测
+
+公开版本 [v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组 seed 0 基准权重。以下示例使用**标准 P2 四尺度模型**。本轮 13 组训练的[评测汇总](results/paired-seeds/)可离线复核，新增权重未随本次更新发布。
+
+**1. 配置环境**　支持 Python 3.9–3.13。GPU 环境参见 [PyTorch 安装说明](docs/quickstart.md#gpu-安装)。
+
+```bash
+git clone https://github.com/a416z/visdrone-yolo11-p2.git
+cd visdrone-yolo11-p2
+python -m venv .venv
 ```
 
-PPT 是本仓库对轻量化 P2 回归分支的配置标识。C20 是独立的动态分块实验，保留四个检测尺度。上图展示模型结构的演化，实际训练依赖见[实验分组](docs/seed1.md#模型配置与训练协议)。
+Windows PowerShell 执行 `./.venv/Scripts/Activate.ps1`，Linux 执行 `source .venv/bin/activate`。激活虚拟环境后运行 `python -m pip install -r requirements.txt`。
 
-[特征融合与检测头结构](docs/architecture.md) · [稀疏推理方法](docs/optimization-results.md#论文思想与项目实现) · [分块预算与查询策略](docs/query-budget-followup.md) · [推理实现对照](docs/direct-comparison.md)
+**2. 运行预测**　将[标准 P2 权重][p2]放入 `weights/formal/`，将示例图像路径替换为本地文件路径。
 
-## 历史实验与模型权重
+```bash
+python predict.py --weights weights/formal/P2_seed0_epoch100_last.pt --source /path/to/image.jpg --device cpu
+```
+
+结果保存在 `runs/predict/`。使用第一张 GPU 时指定 `--device 0`。[模型校验与评估](docs/quickstart.md#权重与正式评分) · [分块推理示例](docs/quickstart.md#查询头与分块推理)
+
+## 实验归档
+
+[双随机种子配对分析](docs/paired-study.md) · [种子 1 八组扩展实验](docs/p2-study.md) · [首批六组消融实验](docs/seed1.md) · [历次数据归档](results/README.md)
+
+<details>
+<summary><strong>基准模型权重、训练曲线与分块推理实验</strong></summary>
 
 ### 五组基准实验 · 随机种子 0
 
@@ -76,33 +116,9 @@ VisDrone2019-DET test-dev，输入分辨率 640 × 640。各模型采用相同�
 | [动态分块预算分析](docs/query-budget-followup.md) | C20 相对稠密四尺度检测器平均减少 64.6% 的预测位置。在 30,660 个有效分块的验证集预算内，最佳在线策略保留 5,260 个 P2 独有目标，低于预设的 5,272 个 |
 | [检测数量上限敏感性分析](docs/optimization-results.md#候选框上限与复训核验) | 在 RTX 2080 Ti 上对比每图 500 与 1,000 个检测结果上限，另见[预处理与后处理消融](docs/runtime-results.md) |
 
-## 快速预测
+</details>
 
-使用 Python **3.9–3.13**。项目已在独立 Python 3.9 环境通过安装与推理检查。GPU 用户可按 [GPU 安装说明](docs/quickstart.md#gpu-安装) 选择 PyTorch 构建。
-
-```bash
-git clone https://github.com/a416z/visdrone-yolo11-p2.git
-cd visdrone-yolo11-p2
-python -m venv .venv
-```
-
-Windows PowerShell 运行 `./.venv/Scripts/Activate.ps1`。Linux 运行 `source .venv/bin/activate`。激活后安装依赖。
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-以下示例采用 **PPT 四尺度模型（P2–P5，随机种子 0）**。随机种子 1 的六组检查点及 12 月 14 日的三尺度模型权重未随仓库发布。
-
-将 [PPT 模型权重][ppt] 放入 `weights/formal/`，执行预测。将 `--device cpu` 改为 `--device 0` 可使用 GPU。结果写入 `runs/predict/`。
-
-```bash
-python predict.py --weights weights/formal/PPT_seed0_epoch100_last.pt --source /path/to/image.jpg --device cpu
-```
-
-[v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组基准模型权重。[v0.1.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.1.0) 提供匹配的六轮 R32DW 检测器与查询头，用于 [分块复现](docs/quickstart.md#查询头与分块推理)。PPT 特征融合与三尺度模型的权重发布范围见 [实验范围说明](docs/optimization-results.md#当前结论)。
-
-## 文档与代码
+## 仓库导航
 
 | 入口 | 内容 |
 | --- | --- |

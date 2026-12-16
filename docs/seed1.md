@@ -1,5 +1,7 @@
 # YOLO11-P2 检测头消融与推理性能评估
 
+> 本页保留首批 A1–F1 的原始报告和测速记录。后续结果见[八组扩展实验](p2-study.md)和[双随机种子配对分析](paired-study.md)。
+
 [项目首页](../README.md) · [实验设计](integrated-training-evaluation.md) · [数据字典与复核方法](../results/seed1/README.md) · [评估判据与结果](#预设判据与实验结果)
 
 **VisDrone2019-DET · 随机种子 1 · 2026-12-15**

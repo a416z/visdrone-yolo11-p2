@@ -2,6 +2,18 @@
 
 [项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
+## 2026-12-16 双随机种子配对评测
+
+[实验分析](../docs/paired-study.md) · [数据字典与离线复核](paired-seeds/) · [训练记录](paired-seeds/training.csv) · [两套划分的评分](paired-seeds/metrics.csv) · [配对差值](paired-seeds/paired_deltas.csv) · [逐轮计时](paired-seeds/p95.csv)
+
+A、B、D、G、H 覆盖随机种子 1 和 2。C、E、F 仅有种子 1。13 个阶段累计 660 轮，完整训练日志由[首批 360 轮](seed1/epochs.csv)和[新增 300 轮](paired-seeds/epochs-new.csv)组成。
+
+## 2026-12-15 八组扩展评测
+
+[模型选择与分析](../docs/p2-study.md) · [八组精度、五组配对测速及三轮记录](seed1-extended/)
+
+本次增加 G1 和 H1，重新对 D1–H1 计时。下方首批实验的延迟仅在原批次内比较。
+
 ## 2026-12-15 检测头消融与推理性能评估
 
 [消融实验报告](../docs/seed1.md) · [数据字典与复核步骤](seed1/README.md) · [360 轮训练日志](seed1/epochs.csv) · [val 与 test-dev 精度](seed1/accuracy-500.csv) · [三轮推理延迟统计](seed1/latency.csv) · [预设判据与结果](seed1/acceptance.json)

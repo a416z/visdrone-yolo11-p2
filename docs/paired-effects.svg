@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="402" viewBox="0 0 1040 402" role="img" aria-labelledby="title desc">
+<title id="title">VisDrone2019-DET · 检测尺度调整的配对效应</title>
+<desc id="desc">对比 P2–P4 模型 H 与 P3–P5 基线 D。两个种子的小目标 AP 分别增加 1.470 和 1.169 个百分点，大目标 AP 分别降低 1.303 和 2.397 个百分点。矩形表示平均差值，圆点和菱形分别表示两次配对观测。</desc>
+<style>text {font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1040" height="402" fill="#f8fafc" rx="14"/>
+<text x="24" y="36" fill="#102c47" font-size="21" font-weight="700" text-anchor="start">VisDrone2019-DET  /  test-dev</text>
+<text x="371" y="36" fill="#47617a" font-size="16" font-weight="500" text-anchor="start">1,610 张图像  ·  640 × 640</text>
+<circle cx="795" cy="30" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<text x="811" y="36" fill="#47617a" font-size="16" font-weight="600" text-anchor="start">种子 1</text>
+<path d="M919 24l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="935" y="36" fill="#47617a" font-size="16" font-weight="600" text-anchor="start">种子 2</text>
+<path d="M24 54L1016 54" stroke="#d8e1ea" stroke-width="1"/>
+<text x="24" y="86" fill="#102c47" font-size="17" font-weight="700" text-anchor="start">评价指标</text>
+<text x="240" y="86" fill="#102c47" font-size="17" font-weight="700" text-anchor="end">D 均值 (%)</text>
+<text x="352" y="86" fill="#102c47" font-size="17" font-weight="700" text-anchor="end">H 均值 (%)</text>
+<text x="1016" y="86" fill="#102c47" font-size="17" font-weight="700" text-anchor="end">平均差值</text>
+<text x="647" y="86" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">H − D  配对差值（百分点）</text>
+<path d="M396 101L396 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="396" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">−3</text>
+<path d="M460 101L460 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="460" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">−2</text>
+<path d="M524 101L524 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="524" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">−1</text>
+<path d="M588 101L588 358" stroke="#93a8bb" stroke-width="1.8"/>
+<text x="588" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">0</text>
+<path d="M652 101L652 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="652" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">1</text>
+<path d="M716 101L716 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="716" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">2</text>
+<path d="M780 101L780 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="780" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">3</text>
+<path d="M844 101L844 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="844" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">4</text>
+<path d="M908 101L908 358" stroke="#dce6ee" stroke-width="1"/>
+<text x="908" y="383" fill="#47617a" font-size="15" font-weight="500" text-anchor="middle">5</text>
+<text x="24" y="128" fill="#102c47" font-size="18" font-weight="600" text-anchor="start">极小目标 AP</text>
+<text x="240" y="128" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">1.861</text>
+<text x="352" y="128" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">2.834</text>
+<rect x="588" y="114" width="62.29" height="16" fill="#b9e5de"/>
+<circle cx="654.1" cy="118" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<path d="M646.48 120l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="1016" y="128" fill="#006e65" font-size="19" font-weight="700" text-anchor="end">+0.973</text>
+<text x="24" y="171" fill="#102c47" font-size="18" font-weight="600" text-anchor="start">小目标 AP</text>
+<text x="240" y="171" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">4.921</text>
+<text x="352" y="171" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">6.241</text>
+<rect x="588" y="157" width="84.43" height="16" fill="#b9e5de"/>
+<circle cx="682.08" cy="161" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<path d="M662.79 163l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="1016" y="171" fill="#006e65" font-size="19" font-weight="700" text-anchor="end">+1.319</text>
+<text x="24" y="214" fill="#102c47" font-size="18" font-weight="600" text-anchor="start">中目标 AP</text>
+<text x="240" y="214" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">21.033</text>
+<text x="352" y="214" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">21.884</text>
+<rect x="588" y="200" width="54.46" height="16" fill="#b9e5de"/>
+<circle cx="652.72" cy="204" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<path d="M632.21 206l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="1016" y="214" fill="#006e65" font-size="19" font-weight="700" text-anchor="end">+0.851</text>
+<text x="24" y="257" fill="#102c47" font-size="18" font-weight="600" text-anchor="start">大目标 AP</text>
+<text x="240" y="257" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">33.999</text>
+<text x="352" y="257" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">32.149</text>
+<rect x="469.59" y="243" width="118.41" height="16" fill="#f7d3bc"/>
+<circle cx="504.58" cy="247" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<path d="M434.59 249l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="1016" y="257" fill="#9f4a1d" font-size="19" font-weight="700" text-anchor="end">−1.850</text>
+<path d="M24 272L1016 272" stroke="#d8e1ea" stroke-width="1"/>
+<text x="24" y="300" fill="#102c47" font-size="18" font-weight="600" text-anchor="start">整体 AP</text>
+<text x="240" y="300" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">13.280</text>
+<text x="352" y="300" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">14.265</text>
+<rect x="588" y="286" width="63.01" height="16" fill="#b9e5de"/>
+<circle cx="665.33" cy="290" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<path d="M636.69 292l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="1016" y="300" fill="#006e65" font-size="19" font-weight="700" text-anchor="end">+0.985</text>
+<text x="24" y="343" fill="#102c47" font-size="18" font-weight="600" text-anchor="start">AR@500</text>
+<text x="240" y="343" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">22.266</text>
+<text x="352" y="343" fill="#102c47" font-size="18" font-weight="500" text-anchor="end">26.344</text>
+<rect x="588" y="329" width="261.03" height="16" fill="#b9e5de"/>
+<circle cx="855.87" cy="333" r="5" fill="#185b97" stroke="#fff" stroke-width="1"/>
+<path d="M842.2 335l6 6 -6 6 -6 -6Z" fill="#006e65" stroke="#fff" stroke-width="1"/>
+<text x="1016" y="343" fill="#006e65" font-size="19" font-weight="700" text-anchor="end">+4.079</text>
+</svg>

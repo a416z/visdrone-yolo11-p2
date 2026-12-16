@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 436" width="1000" height="436" role="img" aria-labelledby="title desc">
+<title id="title">H 高分辨率特征融合与检测尺度</title><desc id="desc">P2、P3、P4 检测分支的特征流。主干的 P5 特征参与融合，P5 专用预测路径已裁剪。</desc>
+<style>text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums}</style>
+<rect width="1000" height="436" fill="#f6f9fc" rx="14"/>
+<text x="28" y="35" fill="#102c47" font-size="19" font-weight="700" text-anchor="start">Backbone</text>
+<text x="299" y="35" fill="#102c47" font-size="19" font-weight="700" text-anchor="start">Neck</text>
+<text x="804" y="35" fill="#102c47" font-size="19" font-weight="700" text-anchor="start">Detect</text>
+<text x="974" y="35" fill="#006e65" font-size="18" font-weight="700" text-anchor="end">H</text>
+<path d="M28 51L972 51" stroke="#d3deea" stroke-width="1"/>
+<rect x="28" y="69" width="172" height="60" rx="6" fill="#e1f4ee" stroke="#8fc9bc"/>
+<text x="114.0" y="93" fill="#006e65" font-size="17" font-weight="700" text-anchor="middle">P2   ·   层 2</text>
+<text x="114.0" y="116" fill="#006e65" font-size="15" font-weight="500" text-anchor="middle">160 × 160</text>
+<path d="M114 129 L114 155" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M114 155 L118.8 146.0 L109.2 146.0Z" fill="#47617a"/>
+<rect x="28" y="155" width="172" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="114.0" y="179" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">P3   ·   层 4</text>
+<text x="114.0" y="202" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">80 × 80</text>
+<path d="M114 215 L114 241" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M114 241 L118.8 232.0 L109.2 232.0Z" fill="#47617a"/>
+<rect x="28" y="241" width="172" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="114.0" y="265" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">P4   ·   层 6</text>
+<text x="114.0" y="288" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">40 × 40</text>
+<path d="M114 301 L114 327" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M114 327 L118.8 318.0 L109.2 318.0Z" fill="#47617a"/>
+<rect x="28" y="327" width="172" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="114.0" y="351" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">P5   ·   层 10</text>
+<text x="114.0" y="374" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">20 × 20</text>
+<rect x="294" y="327" width="177" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="382.5" y="351" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">深层特征上采样</text>
+<text x="382.5" y="374" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">层 11  ·  ×2</text>
+<rect x="294" y="241" width="177" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="382.5" y="265" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">P4 特征融合</text>
+<text x="382.5" y="288" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">层 12–13</text>
+<rect x="294" y="155" width="177" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="382.5" y="179" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">P3 特征融合</text>
+<text x="382.5" y="202" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">层 14–16</text>
+<rect x="294" y="69" width="177" height="60" rx="6" fill="#e1f4ee" stroke="#8fc9bc"/>
+<text x="382.5" y="93" fill="#006e65" font-size="17" font-weight="700" text-anchor="middle">P3 上采样</text>
+<text x="382.5" y="116" fill="#006e65" font-size="15" font-weight="500" text-anchor="middle">层 20  ·  ×2</text>
+<rect x="551" y="69" width="182" height="60" rx="6" fill="#e1f4ee" stroke="#8fc9bc"/>
+<text x="642.0" y="93" fill="#006e65" font-size="17" font-weight="700" text-anchor="middle">拼接与特征融合</text>
+<text x="642.0" y="116" fill="#006e65" font-size="15" font-weight="500" text-anchor="middle">层 21–22</text>
+<rect x="551" y="241" width="182" height="60" rx="6" fill="#edf3f9" stroke="#bed0e0"/>
+<text x="642.0" y="265" fill="#102c47" font-size="17" font-weight="700" text-anchor="middle">下采样与特征融合</text>
+<text x="642.0" y="288" fill="#102c47" font-size="15" font-weight="500" text-anchor="middle">层 17–19</text>
+<rect x="804" y="69" width="168" height="60" rx="6" fill="#006e65" stroke="#006e65"/>
+<text x="888.0" y="93" fill="white" font-size="17" font-weight="700" text-anchor="middle">P2   ·   步长 4</text>
+<text x="888.0" y="116" fill="white" font-size="15" font-weight="500" text-anchor="middle">160 × 160</text>
+<path d="M733 99 L804 99" stroke="#006e65" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M804 99 L795.0 103.8 L795.0 94.2Z" fill="#006e65"/>
+<rect x="804" y="155" width="168" height="60" rx="6" fill="#325677" stroke="#325677"/>
+<text x="888.0" y="179" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">P3   ·   步长 8</text>
+<text x="888.0" y="202" fill="#ffffff" font-size="15" font-weight="500" text-anchor="middle">80 × 80</text>
+<path d="M471 185 L804 185" stroke="#325d8a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M804 185 L795.0 189.8 L795.0 180.2Z" fill="#325d8a"/>
+<rect x="804" y="241" width="168" height="60" rx="6" fill="#325677" stroke="#325677"/>
+<text x="888.0" y="265" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">P4   ·   步长 16</text>
+<text x="888.0" y="288" fill="#ffffff" font-size="15" font-weight="500" text-anchor="middle">40 × 40</text>
+<path d="M733 271 L804 271" stroke="#325d8a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M804 271 L795.0 275.8 L795.0 266.2Z" fill="#325d8a"/>
+<path d="M200 185 L294 185" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M294 185 L285.0 189.8 L285.0 180.2Z" fill="#47617a"/>
+<path d="M200 271 L294 271" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M294 271 L285.0 275.8 L285.0 266.2Z" fill="#47617a"/>
+<path d="M200 357 L294 357" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M294 357 L285.0 361.8 L285.0 352.2Z" fill="#47617a"/>
+<path d="M382 155 L382 129" stroke="#006e65" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M382 129 L377.2 138.0 L386.8 138.0Z" fill="#006e65"/>
+<path d="M382 241 L382 215" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M382 215 L377.2 224.0 L386.8 224.0Z" fill="#47617a"/>
+<path d="M382 327 L382 301" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M382 301 L377.2 310.0 L386.8 310.0Z" fill="#47617a"/>
+<path d="M200 99 L250 99 L250 60 L642 60 L642 69" stroke="#006e65" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M642 69 L646.8 60.0 L637.2 60.0Z" fill="#006e65"/>
+<path d="M471 99 L551 99" stroke="#006e65" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M551 99 L542.0 103.8 L542.0 94.2Z" fill="#006e65"/>
+<path d="M471 271 L551 271" stroke="#47617a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M551 271 L542.0 275.8 L542.0 266.2Z" fill="#47617a"/>
+<path d="M642 185 L642 241" stroke="#325d8a" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M642 241 L646.8 232.0 L637.2 232.0Z" fill="#325d8a"/>
+<circle cx="642" cy="185" r="3.7" fill="#325d8a"/>
+<text x="552" y="352" fill="#102c47" font-size="17" font-weight="650" text-anchor="start">P5 专用融合层与预测分支已裁剪</text>
+<text x="552" y="378" fill="#47617a" font-size="16" font-weight="500" text-anchor="start">主干第 10 层仍为 P4、P3、P2 提供语义信息</text>
+<text x="28" y="418" fill="#47617a" font-size="15" font-weight="500" text-anchor="start">层号按裁剪后的 H 编号，图中按空间分辨率排列输出。</text>
+<text x="972" y="418" fill="#47617a" font-size="15" font-weight="600" text-anchor="end">Detect 输入  [P3, P4, P2]</text>
+</svg>
