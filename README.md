@@ -1,22 +1,41 @@
 # YOLO11-P2 · 航拍图像小目标检测
 
-[双随机种子实验](docs/paired-study.md)　·　[网络架构](docs/architecture.md)　·　[评测数据与复核](results/paired-seeds/)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)　·　[技术文档](docs/README.md)
+[主干网络消融](docs/backbone-ablation.md)　·　[检测尺度消融](docs/paired-study.md)　·　[网络结构](docs/architecture.md)　·　[评测数据](results/README.md)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
-本项目以 YOLO11n 为基线，研究**高分辨率特征融合与检测尺度选择对航拍目标检测的影响**。在特征金字塔中增加步长为 4 的 P2 检测分支，再移除 P5 专用预测路径，得到保留深层语义特征的 P2–P4 三尺度检测器。
+本项目研究高分辨率特征融合和主干网络深层特征对航拍小目标检测的影响。推荐模型 **YOLO11-P2（H）** 在 YOLO11n 上增加步长为 4 的 P2 检测分支，移除 P5 专用预测路径，保留主干网络的深层语义特征。
+
+## 最新进展 · 主干网络消融
+
+**2026-12-17　VisDrone2019-DET 验证集**　固定 P2–P4 检测头，比较三种主干结构。移除 C2PSA 后，小目标 AP 平均下降 **0.593 个百分点**。同时移除第 8 层 C3k2 和第 10 层 C2PSA 后，降幅扩大至 **1.030 个百分点**。
+
+[![三种主干结构的小目标 AP 均值。H 为 9.832%，L 为 9.239%，J 为 8.803%。两次观测中 H 均最高。](docs/backbone-val.svg)](docs/backbone-ablation.md#验证集结果)
+
+**图 1　主干结构与小目标平均精度。** 每个种子下三组均从同一份标准四尺度模型 B 的第 100 轮权重独立微调 20 轮，共新增 120 轮。与 H 相比，L 和 J 的参数量分别减少 12.96% 和 30.91%，但在两个种子下均未达到预设精度与召回要求。
+
+本轮采用同机重新微调的 H 作对照，仅评测 val 的 548 张图像。L 和 J 尚无 test-dev 评分或实测延迟。
+
+[逐种子对照](docs/backbone-ablation.md#验证集结果) · [微调曲线与续训记录](docs/backbone-ablation.md#微调曲线与断点续训) · [三组模型配置](configs/models/ablation/) · [数据与离线复核](results/backbone-val/)
 
 ## 主要结果
 
-在 VisDrone2019-DET test-dev 上，P2–P4 模型 **H** 相对原始基线 **D** 的小目标平均精度（AP<sub>S</sub>）提高 **1.319 个百分点**，平均召回率（AR@500）提高 **4.079 个百分点**。大目标 AP 降低 1.850 个百分点，两个种子下 H 的单帧 P95 延迟均高于 D。
+**检测尺度对照 · test-dev**　P2–P4 模型 **H** 相对原始基线 **D** 的小目标平均精度（AP<sub>S</sub>）提高 **1.319 个百分点**，平均召回率（AR@500）提高 **4.079 个百分点**。大目标 AP 降低 1.850 个百分点，两个种子下 H 的单帧 P95 延迟均高于 D。
 
-[![H 相对 D 的配对差值。两个种子的小目标 AP 分别提高 1.470 和 1.169 个百分点，大目标 AP 分别降低 1.303 和 2.397 个百分点。](docs/paired-effects.svg)](docs/paired-study.md#同训练预算对照)
-
-**图 1　检测尺度调整对精度和召回率的影响。** 圆点和菱形分别表示随机种子 1 和 2 的配对差值，色条表示均值。各模型均训练 100 轮、微调 20 轮，使用末轮权重。输入 640 × 640，每图最多 500 框，差值按未舍入数据计算。
+下表报告两个随机种子在 1,610 张 test-dev 图像上的平均结果。各模型均累计训练 120 轮，采用 640 × 640 输入和每图 500 框上限。
 
 | 模型 | 检测尺度 | AP<sub>S</sub> ↑ | AP ↑ | AR@500 ↑ | AP<sub>L</sub> ↑ | 参数量 | GFLOPs |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | D · YOLO11n | P3–P5 | 4.921% | 13.280% | 22.266% | **33.999%** | 2.592 M | **6.509** |
 | G · 标准四尺度 | P2–P5 | 6.229% | 14.236% | 26.321% | 32.237% | 2.668 M | 10.441 |
 | H · 标准三尺度 | P2–P4 | **6.241%** | **14.265%** | **26.344%** | 32.149% | **1.927 M** | 9.846 |
+
+<details>
+<summary><strong>查看两个随机种子的分尺度精度与召回率差值图</strong></summary>
+
+[![H 相对 D 的配对差值。两个种子的小目标 AP 分别提高 1.470 和 1.169 个百分点，大目标 AP 分别降低 1.303 和 2.397 个百分点。](docs/paired-effects.svg)](docs/paired-study.md#同训练预算对照)
+
+**检测尺度调整对精度和召回率的影响。** 圆点和菱形分别表示随机种子 1 和 2 的配对差值，色条表示均值。各模型均训练 100 轮、微调 20 轮，使用末轮权重。输入 640 × 640，每图最多 500 框，差值按未舍入数据计算。
+
+</details>
 
 **模型选择。** 密集小目标场景优先评估 H。407 张密集图像中，有 374 张在两个随机种子下均比 D 覆盖更多小目标。对大目标精度或尾延迟有严格要求时，建议同时评估 D。
 
@@ -30,9 +49,11 @@
 
 **图 2　H 的特征融合与预测路径。** 绿色表示新增的 P2 分支。移除原四尺度网络的第 20–22 层及 P5 预测头后，主干第 10 层继续参与特征融合。图中标注裁剪后的层号。
 
-[四尺度模型 YAML](configs/models/yolo11n-p2-head64.yaml) · [检测层索引与通道配置](docs/architecture.md) · [模型构建代码](models/)
+[H 三尺度模型 YAML](configs/models/ablation/yolo11n-p2-h.yaml) · [B 四尺度模型 YAML](configs/models/yolo11n-p2-head64.yaml) · [检测层索引与通道配置](docs/architecture.md) · [模型构建代码](models/)
 
 ## 结构消融
+
+以下配对均来自[检测尺度实验](docs/paired-study.md)，使用同一批 test-dev 评测结果。
 
 | 实验变量 | 配对 | ΔAP<sub>S</sub> | ΔAP | ΔAP<sub>L</sub> |
 | --- | --- | ---: | ---: | ---: |
@@ -62,11 +83,11 @@
 
 ## 评测范围
 
-VisDrone2019-DET 包含航拍视角下的行人、车辆等十类目标，未标注无人机本体。主表使用两个随机种子，轻量化实验仅使用种子 1。test-dev 已多次用于项目回归测试，同种子模型间的配对差值仅作描述性分析。跨场景泛化和机载视频系统的实时性仍需独立验证。
+VisDrone2019-DET 包含航拍视角下的行人、车辆等十类目标，未标注无人机本体。主干网络和检测尺度消融均使用两个随机种子，轻量回归头 F 的对照仅使用种子 1。test-dev 已多次用于项目回归测试，同种子模型间的配对差值仅作描述性分析。跨场景泛化和机载视频系统的实时性仍需独立验证。
 
 ## 快速预测
 
-公开版本 [v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组 seed 0 基准权重。以下示例使用**标准 P2 四尺度模型**。本轮 13 组训练的[评测汇总](results/paired-seeds/)可离线复核，新增权重未随本次更新发布。
+公开版本 [v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组 seed 0 基准权重。以下示例使用**标准 P2 四尺度模型**。[检测尺度实验](results/paired-seeds/)与[主干网络消融](results/backbone-val/)均提供离线复核脚本。新增微调权重未随本次更新发布。
 
 **1. 配置环境**　支持 Python 3.9–3.13。GPU 环境参见 [PyTorch 安装说明](docs/quickstart.md#gpu-安装)。
 
@@ -88,7 +109,7 @@ python predict.py --weights weights/formal/P2_seed0_epoch100_last.pt --source /p
 
 ## 实验归档
 
-[双随机种子配对分析](docs/paired-study.md) · [种子 1 八组扩展实验](docs/p2-study.md) · [首批六组消融实验](docs/seed1.md) · [历次数据归档](results/README.md)
+[主干网络消融](docs/backbone-ablation.md) · [双随机种子配对分析](docs/paired-study.md) · [种子 1 八组扩展实验](docs/p2-study.md) · [首批六组消融实验](docs/seed1.md) · [历次数据归档](results/README.md)
 
 <details>
 <summary><strong>基准模型权重、训练曲线与分块推理实验</strong></summary>

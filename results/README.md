@@ -2,6 +2,12 @@
 
 [项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
+## 2026-12-17 主干网络消融
+
+[实验报告](../docs/backbone-ablation.md) · [数据字典与复核](backbone-val/) · [120 轮日志](backbone-val/epochs.csv) · [独立验证集评分](backbone-val/val.csv) · [配对差值](backbone-val/contrasts.csv)
+
+H、L、J 在两个随机种子下各自从 B 独立微调 20 轮。本轮 H 为同机重训的对照，单独归档。合并下方检测尺度实验，两批共完成 19 个训练阶段、780 轮，共用的 B1、B2 主训练只计一次。
+
 ## 2026-12-16 双随机种子配对评测
 
 [实验分析](../docs/paired-study.md) · [数据字典与离线复核](paired-seeds/) · [训练记录](paired-seeds/training.csv) · [两套划分的评分](paired-seeds/metrics.csv) · [配对差值](paired-seeds/paired_deltas.csv) · [逐轮计时](paired-seeds/p95.csv)

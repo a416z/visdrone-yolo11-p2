@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="417" viewBox="0 0 1040 417" role="img" aria-labelledby="title desc">
+<title id="title">六组模型的 20 轮微调曲线</title><desc id="desc">同一纵轴范围，按随机种子分图。空心圆标注中断前的最后一轮。两次末轮 mAP50–95 均为 H 高于 L、L 高于 J。</desc>
+<style>text {font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1040" height="417" rx="14" fill="#f8fafc"/>
+<text x="24" y="37" font-size="22" fill="#102c47" font-weight="700" text-anchor="start">六组模型的 20 轮微调曲线</text>
+<path d="M24 56L1016 56" stroke="#d6e1e9" stroke-width="1"/>
+<text x="1016" y="36" font-size="17" fill="#486177" font-weight="500" text-anchor="end">训练器验证指标   /   mAP50–95 (%)</text>
+<path d="M28 389L61 389" stroke="#006e65" stroke-width="4"/>
+<text x="72" y="395" font-size="17" fill="#006e65" font-weight="700" text-anchor="start">H</text>
+<path d="M133 389L166 389" stroke="#265b9b" stroke-width="4"/>
+<text x="177" y="395" font-size="17" fill="#265b9b" font-weight="700" text-anchor="start">L</text>
+<path d="M238 389L271 389" stroke="#a34c20" stroke-width="4"/>
+<text x="282" y="395" font-size="17" fill="#a34c20" font-weight="700" text-anchor="start">J</text>
+<circle cx="389" cy="389" r="5" stroke="#486177" stroke-width="2" fill="white"/>
+<text x="406" y="395" font-size="16" fill="#486177" font-weight="500" text-anchor="start">中断前的最后一轮</text>
+<text x="1016" y="395" font-size="16" fill="#486177" font-weight="500" text-anchor="end">横轴为微调轮次</text>
+<text x="63" y="88" font-size="18" fill="#102c47" font-weight="650" text-anchor="start">随机种子 1</text>
+<path d="M63 314.5L424 314.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="51" y="319.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">15</text>
+<path d="M63 273.5L424 273.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="51" y="278.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">16</text>
+<path d="M63 232.5L424 232.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="51" y="237.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">17</text>
+<path d="M63 191.5L424 191.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="51" y="196.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">18</text>
+<path d="M63 150.5L424 150.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="51" y="155.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">19</text>
+<path d="M63 109.5L424 109.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="51" y="114.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">20</text>
+<path d="M63 112L63 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="63" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">1</text>
+<path d="M139 112L139 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="139" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">5</text>
+<path d="M234 112L234 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="234" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">10</text>
+<path d="M329 112L329 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="329" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">15</text>
+<path d="M424 112L424 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="424" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">20</text>
+<polyline points="63,194.53 82,164.28 101,170.34 120,158.45 139,155.05 158,154.64 177,156.9 196,154.97 215,153.62 234,151.65 253,166.41 272,165.79 291,156.03 310,156.03 329,158.21 348,150.05 367,152.1 386,149.6 405,149.84 424,149.43" fill="none" stroke="#006e65" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="386" cy="149.6" r="5" fill="white" stroke="#006e65" stroke-width="2.5"/>
+<circle cx="424" cy="149.43" r="3.5" fill="#006e65"/>
+<text x="434" y="154.43" font-size="15" fill="#006e65" font-weight="650" text-anchor="start">19.026</text>
+<polyline points="63,247.14 82,211.79 101,192.36 120,201.5 139,183.59 158,177.36 177,188.55 196,175.02 215,174.77 234,176.94 253,184.0 272,180.96 291,177.36 310,173.21 329,168.54 348,171.16 367,168.17 386,167.23 405,167.84 424,168.33" fill="none" stroke="#265b9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="424" cy="168.33" r="3.5" fill="#265b9b"/>
+<text x="434" y="173.33" font-size="15" fill="#265b9b" font-weight="650" text-anchor="start">18.565</text>
+<polyline points="63,318.15 82,252.06 101,229.38 120,234.43 139,227.87 158,226.06 177,211.51 196,207.98 215,204.82 234,208.84 253,221.84 272,202.73 291,202.57 310,197.94 329,189.74 348,187.11 367,190.19 386,187.85 405,187.69 424,189.53" fill="none" stroke="#a34c20" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="215" cy="204.82" r="5" fill="white" stroke="#a34c20" stroke-width="2.5"/>
+<circle cx="424" cy="189.53" r="3.5" fill="#a34c20"/>
+<text x="434" y="194.53" font-size="15" fill="#a34c20" font-weight="650" text-anchor="start">18.048</text>
+<text x="573" y="88" font-size="18" fill="#102c47" font-weight="650" text-anchor="start">随机种子 2</text>
+<path d="M573 314.5L934 314.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="561" y="319.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">15</text>
+<path d="M573 273.5L934 273.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="561" y="278.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">16</text>
+<path d="M573 232.5L934 232.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="561" y="237.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">17</text>
+<path d="M573 191.5L934 191.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="561" y="196.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">18</text>
+<path d="M573 150.5L934 150.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="561" y="155.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">19</text>
+<path d="M573 109.5L934 109.5" stroke="#d6e1e9" stroke-width="1"/>
+<text x="561" y="114.5" font-size="15" fill="#486177" font-weight="500" text-anchor="end">20</text>
+<path d="M573 112L573 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="573" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">1</text>
+<path d="M649 112L649 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="649" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">5</text>
+<path d="M744 112L744 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="744" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">10</text>
+<path d="M839 112L839 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="839" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">15</text>
+<path d="M934 112L934 335" stroke="#e6edf2" stroke-width="1"/>
+<text x="934" y="356" font-size="15" fill="#486177" font-weight="500" text-anchor="middle">20</text>
+<polyline points="573,183.59 592,162.47 611,153.78 630,157.06 649,152.55 668,146.15 687,148.78 706,142.46 725,146.52 744,144.19 763,148.33 782,149.97 801,142.14 820,144.31 839,141.07 858,141.32 877,136.6 896,134.63 915,136.15 934,137.46" fill="none" stroke="#006e65" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="839" cy="141.07" r="5" fill="white" stroke="#006e65" stroke-width="2.5"/>
+<circle cx="934" cy="137.46" r="3.5" fill="#006e65"/>
+<text x="944" y="142.46" font-size="15" fill="#006e65" font-weight="650" text-anchor="start">19.318</text>
+<polyline points="573,230.45 592,201.3 611,191.58 630,198.18 649,188.71 668,182.81 687,177.36 706,179.73 725,183.38 744,181.99 763,191.79 782,182.73 801,176.74 820,175.31 839,172.44 858,174.69 877,168.58 896,170.92 915,170.1 934,168.21" fill="none" stroke="#265b9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="934" cy="168.21" r="3.5" fill="#265b9b"/>
+<text x="944" y="173.21" font-size="15" fill="#265b9b" font-weight="650" text-anchor="start">18.568</text>
+<polyline points="573,291.54 592,244.51 611,237.21 630,227.33 649,234.43 668,218.6 687,213.07 706,212.94 725,208.6 744,207.94 763,219.67 782,208.72 801,205.44 820,203.1 839,201.5 858,199.41 877,196.13 896,199.58 915,198.92 934,197.9" fill="none" stroke="#a34c20" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="934" cy="197.9" r="3.5" fill="#a34c20"/>
+<text x="944" y="202.9" font-size="15" fill="#a34c20" font-weight="650" text-anchor="start">17.844</text>
+</svg>

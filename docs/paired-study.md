@@ -1,6 +1,6 @@
 # YOLO11-P2 检测尺度消融与跨随机种子评估
 
-[项目首页](../README.md) · [网络结构](architecture.md) · [数据与复核脚本](../results/paired-seeds/) · [种子 1 扩展实验](p2-study.md)
+[项目首页](../README.md) · [网络结构](architecture.md) · [数据与复核脚本](../results/paired-seeds/) · [种子 1 扩展实验](p2-study.md) · [后续主干消融](backbone-ablation.md)
 
 **2026-12-16 · VisDrone2019-DET · 随机种子 1、2**
 

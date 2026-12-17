@@ -1,6 +1,6 @@
 # 安装、训练与评估
 
-[项目首页](../README.md) · [文档索引](README.md) · [历史实验](optimization-results.md) · [双随机种子结果](paired-study.md) · [八组实验](p2-study.md) · [首批六组复核](seed1.md)
+[项目首页](../README.md) · [文档索引](README.md) · [主干消融](backbone-ablation.md) · [历史实验](optimization-results.md) · [双随机种子结果](paired-study.md) · [八组实验](p2-study.md) · [首批六组复核](seed1.md)
 
 ## GPU 安装
 

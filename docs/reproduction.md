@@ -1,5 +1,11 @@
 # 实验复现条件与局限性
 
+## 主干网络消融（H、L、J）
+
+本轮重新训练对照模型 H，与 L、J 一起在 val 上评测。训练采用 Ultralytics 8.3.163，独立评分使用 8.4.184。六组均为从同种子 B 末轮权重初始化的 20 轮微调，三次续训的增强随机状态未恢复。[配对条件与限制](backbone-ablation.md#微调曲线与断点续训)
+
+[三个模型的 YAML](../configs/models/ablation/)定义网络结构。复现初始化还需要 B1、B2 权重和[层映射](architecture.md#主干网络消融)。仓库通用训练入口没有注册 H、L、J 组别。本轮提供[离线复核与绘图](../results/backbone-val/README.md#离线复核)，无需下载权重。
+
 ## 双随机种子配对实验
 
 [本次报告](paired-study.md)采用两个种子分别比较 A → D、B → G 和 B → H。各配对使用相同的种子和训练预算。运行 `python tools/verify_paired.py` 可用 Python 标准库复算[公开统计数据](../results/paired-seeds/)中的配对差值、密集场景覆盖率和延迟。逐框重评还需要原始预测或本次检查点，两者均未随本次报告发布。
