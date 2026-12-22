@@ -1,5 +1,17 @@
 # 实验复现条件与局限性
 
+## 小目标损失与混合精度推理
+
+从仓库根目录执行以下命令即可离线核对两组实验，使用 Python 3.9 及以上版本的标准库。
+
+```bash
+python tools/verify_backbone.py
+python tools/verify_q1.py
+python tools/verify_r3.py
+```
+
+[Q1](q1-nwd.md) 用同机 H 作训练对照。重训还需本地 B 权重及训练器扩展，仓库通用训练入口未启用 Q1。[R3](../results/r3-val/) 用同机 H 权重研究推理精度分配，运行模型还需该页指定权重与 CUDA 环境。验证集筛选结果和 test-dev 分开报告。
+
 ## 主干网络消融（H、L、J）
 
 本轮重新训练对照模型 H，与 L、J 一起在 val 上评测。训练采用 Ultralytics 8.3.163，独立评分使用 8.4.184。六组均为从同种子 B 末轮权重初始化的 20 轮微调，三次续训的增强随机状态未恢复。[配对条件与限制](backbone-ablation.md#微调曲线与断点续训)

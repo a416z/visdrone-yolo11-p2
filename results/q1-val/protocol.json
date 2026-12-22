@@ -1,0 +1,12 @@
+{
+  "reference": "../backbone-val/protocol.json",
+  "architecture": "H",
+  "experiment": "Q1",
+  "loss": "CIoU + small-object NWD + DFL",
+  "nwd_weight": 0.1,
+  "nwd_C_px": 12.8,
+  "area_lt_input_px2": 1024,
+  "nwd_source_sha256": "ede8a71b0300d1f0ab7085508166234656d75eb95b18bb1a8a5b8692021cf368",
+  "augmentation_rng_restored": false,
+  "goal_AP_S_pp": 0.3
+}

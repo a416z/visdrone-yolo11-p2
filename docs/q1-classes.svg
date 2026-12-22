@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="618" viewBox="0 0 1040 618" role="img" aria-labelledby="title desc">
+<title id="title">Q1 相对 H 的逐类小目标 AP 变化（百分点）</title>
+<desc id="desc">按两个种子的均值排序。卡车、公交车、行人和汽车均在两个种子下下降。</desc>
+<rect width="1040" height="618" rx="16" fill="#f8fafc"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#172e48" font-size="17">
+<text x="30" y="41" fill="#172e48" text-anchor="start" font-weight="700" font-size="25">小目标 AP 的逐类变化</text>
+<text x="30" y="73" fill="#45607b" text-anchor="start" font-weight="400" font-size="17">Q1 − H   /   百分点      ·      VisDrone2019-DET val，548 张图像</text>
+<circle cx="756" cy="48" r="5.5" fill="#006780"/>
+<text x="770" y="54" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">种子 1</text>
+<path d="M877 41 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="891" y="54" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">种子 2</text>
+<text x="30" y="119" fill="#45607b" text-anchor="start" font-weight="600" font-size="17">类别</text>
+<text x="991" y="119" fill="#45607b" text-anchor="end" font-weight="600" font-size="17">均值</text>
+<path d="M204 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="204" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">-0.5</text>
+<path d="M294 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="294" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">-0.4</text>
+<path d="M384 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="384" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">-0.3</text>
+<path d="M474 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="474" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">-0.2</text>
+<path d="M564 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="564" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">-0.1</text>
+<path d="M654 132 V562" stroke="#8295a8" stroke-width="1.5"/>
+<text x="654" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">0</text>
+<path d="M744 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="744" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">+0.1</text>
+<path d="M834 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="834" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">+0.2</text>
+<path d="M924 132 V562" stroke="#dce4ec" stroke-width="1.5"/>
+<text x="924" y="119" fill="#45607b" text-anchor="middle" font-weight="400" font-size="17">+0.3</text>
+<text x="30" y="160" fill="#172e48" text-anchor="start" font-weight="600" font-size="17">truck</text>
+<path d="M260.26 150 L552.75 158" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="260.26" cy="150" r="5.5" fill="#006780"/>
+<path d="M552.75 151 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="160" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.275</text>
+<text x="30" y="203" fill="#172e48" text-anchor="start" font-weight="600" font-size="17">bus</text>
+<path d="M454.76 193 L364.73 201" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="454.76" cy="193" r="5.5" fill="#006780"/>
+<path d="M364.73 194 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="203" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.271</text>
+<text x="30" y="246" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">pedestrian</text>
+<path d="M579.53 236 L619.56 244" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="579.53" cy="236" r="5.5" fill="#006780"/>
+<path d="M619.56 237 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="246" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.061</text>
+<text x="30" y="289" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">car</text>
+<path d="M629.32 279 L579.96 287" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="629.32" cy="279" r="5.5" fill="#006780"/>
+<path d="M579.96 280 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="289" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.055</text>
+<text x="30" y="332" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">bicycle</text>
+<path d="M662.8 322 L561.44 330" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="662.8" cy="322" r="5.5" fill="#006780"/>
+<path d="M561.44 323 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="332" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.047</text>
+<text x="30" y="375" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">motor</text>
+<path d="M517.43 365 L737.89 373" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="517.43" cy="365" r="5.5" fill="#006780"/>
+<path d="M737.89 366 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="375" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.029</text>
+<text x="30" y="418" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">people</text>
+<path d="M690.52 408 L578.26 416" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="690.52" cy="408" r="5.5" fill="#006780"/>
+<path d="M578.26 409 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="418" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.022</text>
+<text x="30" y="461" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">awning-tricycle</text>
+<path d="M747.26 451 L553.27 459" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="747.26" cy="451" r="5.5" fill="#006780"/>
+<path d="M553.27 452 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="461" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">-0.004</text>
+<text x="30" y="504" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">tricycle</text>
+<path d="M563.41 494 L758.98 502" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="563.41" cy="494" r="5.5" fill="#006780"/>
+<path d="M758.98 495 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="504" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">+0.008</text>
+<text x="30" y="547" fill="#172e48" text-anchor="start" font-weight="400" font-size="17">van</text>
+<path d="M879.75 537 L626.13 545" stroke="#8fa8ba" stroke-width="2"/>
+<circle cx="879.75" cy="537" r="5.5" fill="#006780"/>
+<path d="M626.13 538 l7 7 -7 7 -7 -7Z" fill="#b74816"/>
+<text x="991" y="547" fill="#172e48" text-anchor="end" font-weight="600" font-size="17">+0.110</text>
+<text x="30" y="596" fill="#45607b" text-anchor="start" font-weight="400" font-size="16">每行连接同一类别的两个种子。负值表示加入辅助损失后 AP 下降。</text>
+</g>
+</svg>

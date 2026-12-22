@@ -1,10 +1,16 @@
 # YOLO11-P2 · 航拍图像小目标检测
 
-[主干网络消融](docs/backbone-ablation.md)　·　[检测尺度消融](docs/paired-study.md)　·　[网络结构](docs/architecture.md)　·　[评测数据](results/README.md)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[小目标损失](docs/q1-nwd.md)　·　[主干网络消融](docs/backbone-ablation.md)　·　[检测尺度消融](docs/paired-study.md)　·　[网络结构](docs/architecture.md)　·　[评测数据](results/README.md)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
 本项目研究高分辨率特征融合和主干网络深层特征对航拍小目标检测的影响。推荐模型 **YOLO11-P2（H）** 在 YOLO11n 上增加步长为 4 的 P2 检测分支，移除 P5 专用预测路径，保留主干网络的深层语义特征。
 
-## 最新进展 · 主干网络消融
+## 最新进展 · 训练与推理分开验证
+
+**2026-12-22　保留 H 的原始训练配置。** 在 VisDrone2019-DET 验证集的 548 张图像上，为小目标增加 NWD 辅助损失后，两个种子的 AP<sub>S</sub> 分别下降 **0.062 和 0.067 个百分点**。卡车和公交车的平均降幅最大。[逐类分析与续训限制](docs/q1-nwd.md) · [40 轮日志与复核](results/q1-val/)
+
+**混合精度推理。** 使用原 H 权重，R3 从解码开始保留 FP32。在 RTX 4070 Laptop GPU 上，相对 FP32 CUDA Graph 的同场短测 P95 分别降低 **18.64% 和 17.94%**。每组连续运行 15 分钟后，按分钟统计的 P95 中位数约为 **9.06 ms**。短测与连续运行的差距仍待解释。[完整测试条件与数据](results/r3-val/) · [推理实现](infer_r3.py)
+
+## 主干网络消融
 
 **2026-12-17　VisDrone2019-DET 验证集**　固定 P2–P4 检测头，比较三种主干结构。移除 C2PSA 后，小目标 AP 平均下降 **0.593 个百分点**。同时移除第 8 层 C3k2 和第 10 层 C2PSA 后，降幅扩大至 **1.030 个百分点**。
 
@@ -74,7 +80,7 @@
 | --- | --- | --- |
 | SPD-Conv | 6 轮，仅替换第 3 层下采样 | AP<sub>S</sub> 提高 0.57 个百分点，计算量增加 21.75% |
 | SAHI | 同一份 6 轮模型权重，640 像素切片，重叠率 25% | AP<sub>S</sub> 提高 3.56 个百分点，平均延迟约为整图推理的 21.2 倍 |
-| NWD | 100 轮，在验证集对照 CIoU | NWD 的 AP<sub>S</sub> 低 0.492 个百分点，主实验采用 CIoU + DFL |
+| NWD（早期实验，区别于 [Q1 辅助损失](docs/q1-nwd.md)） | 100 轮，在验证集对照 CIoU | NWD 的 AP<sub>S</sub> 低 0.492 个百分点，主实验采用 CIoU + DFL |
 | C20 动态分块 | 与静态轻量三尺度模型在同批图像上交替测试 | 动态分块 P95 高 4.730 ms |
 
 各项采用独立对照，训练预算和计时条件不同。[实验设计与结果](docs/p2-study.md#补充实验)
@@ -87,7 +93,7 @@ VisDrone2019-DET 包含航拍视角下的行人、车辆等十类目标，未标
 
 ## 快速预测
 
-公开版本 [v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组 seed 0 基准权重。以下示例使用**标准 P2 四尺度模型**。[检测尺度实验](results/paired-seeds/)与[主干网络消融](results/backbone-val/)均提供离线复核脚本。新增微调权重未随本次更新发布。
+公开版本 [v0.2.0](https://github.com/a416z/visdrone-yolo11-p2/releases/tag/v0.2.0) 提供五组 seed 0 基准权重。以下示例使用**标准 P2 四尺度模型**。[实验数据归档](results/README.md)提供离线复核脚本。新增微调权重未随本次更新发布，R3 需要另备指定的本机 H 权重。
 
 **1. 配置环境**　支持 Python 3.9–3.13。GPU 环境参见 [PyTorch 安装说明](docs/quickstart.md#gpu-安装)。
 

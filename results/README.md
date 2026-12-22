@@ -2,6 +2,11 @@
 
 [项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
+## 2026-12-22 小目标损失与混合精度推理
+
+- [Q1 训练](q1-val/) · [分析报告](../docs/q1-nwd.md) · [22 项差值](q1-val/contrasts.csv)。在此前 19 个训练阶段的基础上新增两个 20 轮微调，共 21 个阶段、820 轮。
+- [R3 推理](r3-val/) · [逐轮延迟](r3-val/timing.csv) · [连续运行记录](r3-val/soak.csv)。复用主干消融中的 H1 和 H2，未增加训练轮数。
+
 ## 2026-12-17 主干网络消融
 
 [实验报告](../docs/backbone-ablation.md) · [数据字典与复核](backbone-val/) · [120 轮日志](backbone-val/epochs.csv) · [独立验证集评分](backbone-val/val.csv) · [配对差值](backbone-val/contrasts.csv)
