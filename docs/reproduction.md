@@ -1,14 +1,17 @@
 # 实验复现条件与局限性
 
-## 小目标损失与混合精度推理
+## 正样本分配、小目标损失与混合精度推理
 
-从仓库根目录执行以下命令即可离线核对两组实验，使用 Python 3.9 及以上版本的标准库。
+从仓库根目录执行以下命令即可用 Python 3.9 及以上版本的标准库离线复核各组统计。
 
 ```bash
 python tools/verify_backbone.py
+python tools/verify_q2.py
 python tools/verify_q1.py
 python tools/verify_r3.py
 ```
+
+[Q2-C](q2-assignment.md) 使用本轮新训练的 H1、H2。校验程序从[公开表格](../results/q2-val/)复算回放、逐类均值、配对差值和采用条件，同时核对[两个训练模块](../experiments/q2/)的源码摘要。运行 `python tools/plot_q2.py` 可重建逐类图。重新训练还需要同种子 B 权重、数据集和实验训练器，重新评分需要末轮权重或逐框预测。
 
 [Q1](q1-nwd.md) 用同机 H 作训练对照。重训还需本地 B 权重及训练器扩展，仓库通用训练入口未启用 Q1。[R3](../results/r3-val/) 用同机 H 权重研究推理精度分配，运行模型还需该页指定权重与 CUDA 环境。验证集筛选结果和 test-dev 分开报告。
 

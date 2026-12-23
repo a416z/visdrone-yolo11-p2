@@ -1,12 +1,16 @@
 # YOLO11-P2 · 航拍图像小目标检测
 
-[小目标损失](docs/q1-nwd.md)　·　[主干网络消融](docs/backbone-ablation.md)　·　[检测尺度消融](docs/paired-study.md)　·　[网络结构](docs/architecture.md)　·　[评测数据](results/README.md)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[正样本分配](docs/q2-assignment.md)　·　[小目标损失](docs/q1-nwd.md)　·　[主干网络消融](docs/backbone-ablation.md)　·　[检测尺度消融](docs/paired-study.md)　·　[网络结构](docs/architecture.md)　·　[评测数据](results/README.md)　·　[快速预测](#快速预测)　·　[基准权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
 本项目研究高分辨率特征融合和主干网络深层特征对航拍小目标检测的影响。推荐模型 **YOLO11-P2（H）** 在 YOLO11n 上增加步长为 4 的 P2 检测分支，移除 P5 专用预测路径，保留主干网络的深层语义特征。
 
 ## 最新进展 · 训练与推理分开验证
 
-**2026-12-22　保留 H 的原始训练配置。** 在 VisDrone2019-DET 验证集的 548 张图像上，为小目标增加 NWD 辅助损失后，两个种子的 AP<sub>S</sub> 分别下降 **0.062 和 0.067 个百分点**。卡车和公交车的平均降幅最大。[逐类分析与续训限制](docs/q1-nwd.md) · [40 轮日志与复核](results/q1-val/)
+**2026-12-23　正样本分配实验结束，保留 H。** Q2-C 结合整图微移和正样本重新分配。在 VisDrone2019-DET 验证集的 548 张图像上，相对本轮重训的 H，小目标 AP 分别变化 **+0.065 和 −0.024 个百分点**，平均 **+0.021**。极小目标召回率两次均提高，但小目标 AP75 两次均下降，未达到两个种子均提高小目标 AP 且平均提升至少 0.30 个百分点的采用条件。
+
+[结果与逐类图](docs/q2-assignment.md) · [80 轮日志与离线复核](results/q2-val/) · [实验代码](experiments/q2/)
+
+**2026-12-22　小目标辅助损失。** 为小目标增加 NWD 辅助损失后，两个种子的 AP<sub>S</sub> 分别下降 **0.062 和 0.067 个百分点**。卡车和公交车的平均降幅最大。[逐类分析与续训限制](docs/q1-nwd.md) · [40 轮日志与复核](results/q1-val/)
 
 **混合精度推理。** 使用原 H 权重，R3 从解码开始保留 FP32。在 RTX 4070 Laptop GPU 上，相对 FP32 CUDA Graph 的同场短测 P95 分别降低 **18.64% 和 17.94%**。每组连续运行 15 分钟后，按分钟统计的 P95 中位数约为 **9.06 ms**。短测与连续运行的差距仍待解释。[完整测试条件与数据](results/r3-val/) · [推理实现](infer_r3.py)
 

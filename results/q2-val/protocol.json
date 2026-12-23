@@ -1,0 +1,140 @@
+{
+  "shared_protocol": "../backbone-val/protocol.json",
+  "architecture": "H",
+  "evaluation_epoch": 20,
+  "images": 548,
+  "inference": {
+    "imgsz": [
+      640,
+      640
+    ],
+    "letterbox": true,
+    "rect": false,
+    "batch": 1,
+    "dtype": "FP32",
+    "tf32": false,
+    "tta": false,
+    "conf_gt": 0.001,
+    "class_aware_nms_iou": 0.7,
+    "max_det": 500,
+    "backend": "PyTorch eager",
+    "fuse_conv_bn": true
+  },
+  "training": {
+    "recipe": {
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 64,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "optimizer": "AdamW",
+      "lr0": 0.0003,
+      "lrf": 0.01,
+      "weight_decay": 0.0005,
+      "warmup_epochs": 2.0,
+      "cos_lr": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "patience": 0,
+      "deterministic": true,
+      "pretrained": false,
+      "max_det": 500,
+      "val": true,
+      "cache": false,
+      "save": true
+    },
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "torch": "2.8.0+cu126",
+    "ultralytics": "8.3.163",
+    "cv2": "5.0.0",
+    "loss_sha256": "7db39673722ed103898966e2fa65d603dfb5a2d4d895e86d994b08ee8b3bc9d3"
+  },
+  "evaluation": {
+    "torch": "2.8.0+cu126",
+    "torchvision": "0.23.0+cu126",
+    "ultralytics": "8.4.184"
+  },
+  "crowded_images": 137,
+  "crowded_gt": 13435,
+  "crowded_min_small_gt": 67,
+  "limits_pp": {
+    "AP_S": -0.05,
+    "AP_all": -0.1,
+    "AR500_all": -0.1,
+    "AP_L": -0.5
+  },
+  "adoption": {
+    "both_AP_S_positive": true,
+    "min_mean_AP_S_pp": 0.3
+  },
+  "decision": {
+    "passed": true,
+    "adopted": false
+  },
+  "replay": {
+    "batches_per_panel": 128,
+    "mosaic_batches": 64,
+    "min_tiny_drop_pp": 1.0,
+    "min_other_drop_pp": -0.1
+  },
+  "smoke": {
+    "stage": "complete",
+    "results": {
+      "control": {
+        "median_s": 0.15596305000000044,
+        "peak_MiB": 2307.66064453125,
+        "steps": 29,
+        "transfers": 0,
+        "moved": 0,
+        "last_losses": [
+          1.3104416131973267,
+          1.0575904846191406,
+          1.0265536308288574
+        ],
+        "max_parameter_change": 2.2936612367630005e-05
+      },
+      "C": {
+        "median_s": 0.16322884999999943,
+        "peak_MiB": 2307.66064453125,
+        "steps": 29,
+        "transfers": 50,
+        "moved": 28,
+        "last_losses": [
+          1.3230849504470825,
+          1.06668221950531,
+          1.025576114654541
+        ],
+        "max_parameter_change": 3.035925328731537e-05
+      }
+    },
+    "matched": 32,
+    "overhead_pct": 4.65866754978117,
+    "formal_allowed": true
+  },
+  "initial_sources_sha256": {
+    "train_q2c.py": "274be1b15df381fc8d2f6545dd38957256bce8e5bec77ff8af5f60eab49b948d",
+    "tal_q2c.py": "6122ae9076bc4207893e65de4223b4e5d00f6ed68c3ef3b70cb3addd7ccfc183",
+    "shift_q2.py": "aa7d1a38a28dbdaef0ba2dee661aeec76f4f032f4e534ce871b49c9f9f4266c8",
+    "train_j.py": "6c29a84edf8667eb0719815b9fa897c8a011f4d1ededa4312741f6b959ec16b3"
+  },
+  "C2_resume": {
+    "start_epoch": 13,
+    "total_epochs": 20,
+    "optimizer_steps": 1621,
+    "ema_updates": 1625,
+    "checkpoint_sha256": "4909a2f13c39a12c2b824c950baa79338cf406ca2f4b7be1142bc31e2c9a03c6",
+    "mosaic_closed_before_workers": true,
+    "script_sha256": "5c3ebcd6cba344ced9765a9cfa572b1a0277d1f170d09427359ee025301fb18b",
+    "augmentation_rng_restored": false,
+    "replayed_batches": 3236,
+    "sources_sha256": {
+      "train_j.py": "5c3ebcd6cba344ced9765a9cfa572b1a0277d1f170d09427359ee025301fb18b",
+      "train_q2c.py": "9718c32c685629ebc695f24bd3d7a86ecb4dbe9ce1b3d0ae44a4e8a76f9d52d1",
+      "tal_q2c.py": "6122ae9076bc4207893e65de4223b4e5d00f6ed68c3ef3b70cb3addd7ccfc183",
+      "shift_q2.py": "aa7d1a38a28dbdaef0ba2dee661aeec76f4f032f4e534ce871b49c9f9f4266c8"
+    }
+  }
+}
