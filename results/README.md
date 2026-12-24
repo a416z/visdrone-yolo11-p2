@@ -2,6 +2,10 @@
 
 [项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
+## 2026-12-24 · Q9 局部放大与跨尺度融合
+
+[全量对照](../docs/q9.md) · [Q3–Q8 诊断](../docs/q3-q8.md) · [推理代码](../experiments/q9/) · [评分与复核](../results/q9-val/)
+
 ## 2026-12-23 正样本分配
 
 [Q2 报告](../docs/q2-assignment.md) · [数据字典与复核](q2-val/) · [训练回放](q2-val/replay.csv) · [80 轮日志](q2-val/epochs.csv) · [独立评分](q2-val/val.csv) · [22 项配对差值](q2-val/contrasts.csv)

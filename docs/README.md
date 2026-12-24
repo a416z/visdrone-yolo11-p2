@@ -2,6 +2,10 @@
 
 [项目首页](../README.md) · [实验数据归档](../results/README.md) · [模型权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
 
+## 2026-12-24 · Q9 局部放大与跨尺度融合
+
+[全量对照](../docs/q9.md) · [Q3–Q8 诊断](../docs/q3-q8.md) · [推理代码](../experiments/q9/) · [评分与复核](../results/q9-val/)
+
 ## 检测性能与消融实验
 
 | 实验 | 评估内容 |

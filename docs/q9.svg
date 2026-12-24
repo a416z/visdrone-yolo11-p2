@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" font-family="Arial, Microsoft YaHei, sans-serif">
+<title>VisDrone val · 两个随机种子的分尺度 AP 均值</title>
+<rect width="1000" height="310" rx="18" fill="#f4f7fb"/>
+<text x="32" y="44" font-size="21" font-weight="700" fill="#17314a">输入策略</text>
+<text x="248" y="44" font-size="21" font-weight="700" fill="#17314a">小目标 AP</text>
+<text x="630" y="44" font-size="21" font-weight="700" fill="#17314a">大目标 AP</text>
+<text x="32" y="90" font-size="21" font-weight="700" fill="#627d98">全图 640</text>
+<rect x="248" y="74" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="74" width="54.116" height="16" rx="4" fill="#627d98"/>
+<text x="480" y="90" font-size="21" font-weight="700" fill="#627d98">9.839%</text>
+<rect x="630" y="74" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="74" width="215.746" height="16" rx="4" fill="#627d98"/>
+<text x="862" y="90" font-size="21" font-weight="700" fill="#627d98">39.227%</text>
+<text x="32" y="142" font-size="21" font-weight="700" fill="#627d98">全图 1024</text>
+<rect x="248" y="126" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="126" width="82.661" height="16" rx="4" fill="#627d98"/>
+<text x="480" y="142" font-size="21" font-weight="700" fill="#627d98">15.029%</text>
+<rect x="630" y="126" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="126" width="180.302" height="16" rx="4" fill="#627d98"/>
+<text x="862" y="142" font-size="21" font-weight="700" fill="#627d98">32.782%</text>
+<text x="32" y="194" font-size="21" font-weight="700" fill="#627d98">Q8 · 固定象限</text>
+<rect x="248" y="178" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="178" width="77.431" height="16" rx="4" fill="#627d98"/>
+<text x="480" y="194" font-size="21" font-weight="700" fill="#627d98">14.078%</text>
+<rect x="630" y="178" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="178" width="206.804" height="16" rx="4" fill="#627d98"/>
+<text x="862" y="194" font-size="21" font-weight="700" fill="#627d98">37.601%</text>
+<rect x="15" y="215" width="970" height="47" rx="9" fill="#dbf3eb"/>
+<text x="32" y="246" font-size="21" font-weight="700" fill="#00766b">Q9-D · 滑动选区</text>
+<rect x="248" y="230" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="230" width="82.817" height="16" rx="4" fill="#00766b"/>
+<text x="480" y="246" font-size="21" font-weight="700" fill="#00766b">15.058%</text>
+<rect x="630" y="230" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="230" width="216.146" height="16" rx="4" fill="#00766b"/>
+<text x="862" y="246" font-size="21" font-weight="700" fill="#00766b">39.299%</text>
+<text x="32" y="292" font-size="17" font-weight="500" fill="#17314a">VisDrone2019-DET val   /   548 张图像   /   双种子均值   /   两列刻度均为 0–40%</text>
+</svg>
