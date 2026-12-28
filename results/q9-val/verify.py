@@ -30,31 +30,48 @@ for seed in ("H1", "H2"):
 
 if "--plot" in sys.argv:
     svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" font-family="Arial, Microsoft YaHei, sans-serif">',
-        "<title>VisDrone val · 两个随机种子的分尺度 AP 均值</title>",
-        '<rect width="1000" height="310" rx="18" fill="#f4f7fb"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 408" width="1080" height="408" '
+        'role="img" aria-labelledby="heading detail">',
+        '<title id="heading">VisDrone 验证集上不同输入策略的分尺度 AP</title>',
+        '<desc id="detail">同一组 H 权重，548 张图像，两个种子的平均精度。小目标和大目标共享从零开始的纵轴。</desc>',
+        '<style>text{font-family:"Times New Roman","Liberation Serif","Noto Serif CJK SC","Noto Serif SC",'
+        '"Songti SC",SimSun,serif;font-variant-numeric:tabular-nums}</style>',
+        '<rect width="1080" height="408" fill="white"/>',
     ]
 
-    def label(x, y, s, color="#17314a", bold=500, sz=21):
-        svg.append(f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{bold}" fill="{color}">{s}</text>')
+    def label(x, y, s, size=21):
+        svg.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="#202326" text-anchor="middle">{s}</text>')
 
-    label(32, 44, "输入策略", bold=700)
-    label(248, 44, "小目标 AP", bold=700)
-    label(630, 44, "大目标 AP", bold=700)
-    for i, (k, name) in enumerate(
-        [("base", "全图 640"), ("1024", "全图 1024"), ("predcrop", "Q8 · 固定象限"), ("D", "Q9-D · 滑动选区")]
+    def bar(x, y, width, height, color):
+        svg.append(f'<rect x="{x}" y="{y:.2f}" width="{width}" height="{height:.2f}" fill="{color}"/>')
+
+    label(64, 36, "AP (%)")
+    palette = ("#2c5574", "#acb8be")
+    for col, name in enumerate(("小目标", "大目标")):
+        x = 400 + col * 164
+        bar(x, 18, 27, 17, palette[col])
+        label(x + 76, 35, name)
+    for tick in range(0, 41, 10):
+        y = 350 - tick * 6.6
+        label(51, y + 7, tick)
+        bar(81, y, 961, 1, "#d5d9dc")
+    for i, (key, name) in enumerate(
+        [
+            ("base", "全图 640"),
+            ("1024", "全图 1024"),
+            ("predcrop", "Q8 固定象限"),
+            ("D", "Q9-D 滑动选区"),
+        ]
     ):
-        y = 90 + i * 52
-        color = ["#627d98", "#627d98", "#627d98", "#00766b"][i]
-        if i == 3:
-            svg.append('<rect x="15" y="215" width="970" height="47" rx="9" fill="#dbf3eb"/>')
-        label(32, y, name, color, 700)
-        for x, m in [(248, "AP_S"), (630, "AP_L")]:
-            v = rows[k, "mean"][m]
-            svg.append(
-                f'<rect x="{x}" y="{y - 16}" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="{x}" y="{y - 16}" width="{v * 5.5:.3f}" height="16" rx="4" fill="{color}"/>'
-            )
-            label(x + 232, y, f"{v:.3f}%", color, 700)
-    label(32, 292, "VisDrone2019-DET val   /   548 张图像   /   双种子均值   /   两列刻度均为 0–40%", sz=17)
+        x = 201 + i * 240
+        label(x, 388, name, 23)
+        for col, m in enumerate(("AP_S", "AP_L")):
+            value = rows[key, "mean"][m]
+            height = value * 6.6
+            cx = x + (col - 0.5) * 90
+            bar(cx - 36, 350 - height, 72, height, palette[col])
+            label(cx, 339 - height, f"{value:.3f}", 21)
+    bar(80, 65, 1.2, 286, "#202326")
+    bar(80, 350, 962, 1.2, "#202326")
     svg.append("</svg>")
-    (D.parents[1] / "docs/q9.svg").write_text("\n".join(svg) + "\n", encoding="utf8")
+    (D.parents[1] / "docs/q9.svg").write_bytes(("\n".join(svg) + "\n").encode())

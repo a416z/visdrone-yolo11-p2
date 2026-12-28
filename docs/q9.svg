@@ -1,29 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" font-family="Arial, Microsoft YaHei, sans-serif">
-<title>VisDrone val · 两个随机种子的分尺度 AP 均值</title>
-<rect width="1000" height="310" rx="18" fill="#f4f7fb"/>
-<text x="32" y="44" font-size="21" font-weight="700" fill="#17314a">输入策略</text>
-<text x="248" y="44" font-size="21" font-weight="700" fill="#17314a">小目标 AP</text>
-<text x="630" y="44" font-size="21" font-weight="700" fill="#17314a">大目标 AP</text>
-<text x="32" y="90" font-size="21" font-weight="700" fill="#627d98">全图 640</text>
-<rect x="248" y="74" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="74" width="54.116" height="16" rx="4" fill="#627d98"/>
-<text x="480" y="90" font-size="21" font-weight="700" fill="#627d98">9.839%</text>
-<rect x="630" y="74" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="74" width="215.746" height="16" rx="4" fill="#627d98"/>
-<text x="862" y="90" font-size="21" font-weight="700" fill="#627d98">39.227%</text>
-<text x="32" y="142" font-size="21" font-weight="700" fill="#627d98">全图 1024</text>
-<rect x="248" y="126" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="126" width="82.661" height="16" rx="4" fill="#627d98"/>
-<text x="480" y="142" font-size="21" font-weight="700" fill="#627d98">15.029%</text>
-<rect x="630" y="126" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="126" width="180.302" height="16" rx="4" fill="#627d98"/>
-<text x="862" y="142" font-size="21" font-weight="700" fill="#627d98">32.782%</text>
-<text x="32" y="194" font-size="21" font-weight="700" fill="#627d98">Q8 · 固定象限</text>
-<rect x="248" y="178" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="178" width="77.431" height="16" rx="4" fill="#627d98"/>
-<text x="480" y="194" font-size="21" font-weight="700" fill="#627d98">14.078%</text>
-<rect x="630" y="178" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="178" width="206.804" height="16" rx="4" fill="#627d98"/>
-<text x="862" y="194" font-size="21" font-weight="700" fill="#627d98">37.601%</text>
-<rect x="15" y="215" width="970" height="47" rx="9" fill="#dbf3eb"/>
-<text x="32" y="246" font-size="21" font-weight="700" fill="#00766b">Q9-D · 滑动选区</text>
-<rect x="248" y="230" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="248" y="230" width="82.817" height="16" rx="4" fill="#00766b"/>
-<text x="480" y="246" font-size="21" font-weight="700" fill="#00766b">15.058%</text>
-<rect x="630" y="230" width="220" height="16" rx="4" fill="#dbe3ed"/><rect x="630" y="230" width="216.146" height="16" rx="4" fill="#00766b"/>
-<text x="862" y="246" font-size="21" font-weight="700" fill="#00766b">39.299%</text>
-<text x="32" y="292" font-size="17" font-weight="500" fill="#17314a">VisDrone2019-DET val   /   548 张图像   /   双种子均值   /   两列刻度均为 0–40%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 408" width="1080" height="408" role="img" aria-labelledby="heading detail">
+<title id="heading">VisDrone 验证集上不同输入策略的分尺度 AP</title>
+<desc id="detail">同一组 H 权重，548 张图像，两个种子的平均精度。小目标和大目标共享从零开始的纵轴。</desc>
+<style>text{font-family:"Times New Roman","Liberation Serif","Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1080" height="408" fill="white"/>
+<text x="64" y="36" font-size="21" fill="#202326" text-anchor="middle">AP (%)</text>
+<rect x="400" y="18.00" width="27" height="17.00" fill="#2c5574"/>
+<text x="476" y="35" font-size="21" fill="#202326" text-anchor="middle">小目标</text>
+<rect x="564" y="18.00" width="27" height="17.00" fill="#acb8be"/>
+<text x="640" y="35" font-size="21" fill="#202326" text-anchor="middle">大目标</text>
+<text x="51" y="357.0" font-size="21" fill="#202326" text-anchor="middle">0</text>
+<rect x="81" y="350.00" width="961" height="1.00" fill="#d5d9dc"/>
+<text x="51" y="291.0" font-size="21" fill="#202326" text-anchor="middle">10</text>
+<rect x="81" y="284.00" width="961" height="1.00" fill="#d5d9dc"/>
+<text x="51" y="225.0" font-size="21" fill="#202326" text-anchor="middle">20</text>
+<rect x="81" y="218.00" width="961" height="1.00" fill="#d5d9dc"/>
+<text x="51" y="159.0" font-size="21" fill="#202326" text-anchor="middle">30</text>
+<rect x="81" y="152.00" width="961" height="1.00" fill="#d5d9dc"/>
+<text x="51" y="93.0" font-size="21" fill="#202326" text-anchor="middle">40</text>
+<rect x="81" y="86.00" width="961" height="1.00" fill="#d5d9dc"/>
+<text x="201" y="388" font-size="23" fill="#202326" text-anchor="middle">全图 640</text>
+<rect x="120.0" y="285.06" width="72" height="64.94" fill="#2c5574"/>
+<text x="156.0" y="274.0606275894503" font-size="21" fill="#202326" text-anchor="middle">9.839</text>
+<rect x="210.0" y="91.10" width="72" height="258.90" fill="#acb8be"/>
+<text x="246.0" y="80.10420209270353" font-size="21" fill="#202326" text-anchor="middle">39.227</text>
+<text x="441" y="388" font-size="23" fill="#202326" text-anchor="middle">全图 1024</text>
+<rect x="360.0" y="250.81" width="72" height="99.19" fill="#2c5574"/>
+<text x="396.0" y="239.80664921697863" font-size="21" fill="#202326" text-anchor="middle">15.029</text>
+<rect x="450.0" y="133.64" width="72" height="216.36" fill="#acb8be"/>
+<text x="486.0" y="122.63709363620424" font-size="21" fill="#202326" text-anchor="middle">32.782</text>
+<text x="681" y="388" font-size="23" fill="#202326" text-anchor="middle">Q8 固定象限</text>
+<rect x="600.0" y="257.08" width="72" height="92.92" fill="#2c5574"/>
+<text x="636.0" y="246.08311023828378" font-size="21" fill="#202326" text-anchor="middle">14.078</text>
+<rect x="690.0" y="101.83" width="72" height="248.17" fill="#acb8be"/>
+<text x="726.0" y="90.83492207229656" font-size="21" fill="#202326" text-anchor="middle">37.601</text>
+<text x="921" y="388" font-size="23" fill="#202326" text-anchor="middle">Q9-D 滑动选区</text>
+<rect x="840.0" y="250.62" width="72" height="99.38" fill="#2c5574"/>
+<text x="876.0" y="239.61907002070342" font-size="21" fill="#202326" text-anchor="middle">15.058</text>
+<rect x="930.0" y="90.63" width="72" height="259.37" fill="#acb8be"/>
+<text x="966.0" y="79.62502217749108" font-size="21" fill="#202326" text-anchor="middle">39.299</text>
+<rect x="80" y="65.00" width="1.2" height="286.00" fill="#202326"/>
+<rect x="80" y="350.00" width="962" height="1.20" fill="#202326"/>
 </svg>
