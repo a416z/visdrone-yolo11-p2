@@ -1,10 +1,10 @@
 # 实验数据归档
 
-[项目首页](../README.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
+[项目首页](../README.md) · [阶段成果展示](../docs/milestones.md) · [文档索引](../docs/README.md) · [复现说明](../docs/reproduction.md)
 
 ## 2026-12-24 · Q9 局部放大与跨尺度融合
 
-[全量对照](../docs/q9.md) · [Q3–Q8 诊断](../docs/q3-q8.md) · [推理代码](../experiments/q9/) · [评分与复核](../results/q9-val/)
+[548 张逐图命中变化](q9-val/stage-hits.csv) · [选区统计与复核](q9-val/README.md#逐图命中与选区示例) · [全量对照](../docs/q9.md) · [Q3–Q8 诊断](../docs/q3-q8.md) · [推理代码](../experiments/q9/) · [评分与复核](../results/q9-val/)
 
 ## 2026-12-23 正样本分配
 

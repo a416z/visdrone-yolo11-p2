@@ -1,6 +1,10 @@
 # 技术文档索引
 
-[项目首页](../README.md) · [实验数据归档](../results/README.md) · [模型权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
+[项目首页](../README.md) · **[阶段成果展示](milestones.md)** · [实验数据归档](../results/README.md) · [模型权重](https://github.com/a416z/visdrone-yolo11-p2/releases)
+
+## 从检测结构到局部放大
+
+[阶段报告](milestones.md)从一个验证样本出发，说明为什么保留 P2、怎样选出唯一的放大窗口，以及哪些图像的命中数反而减少。[查看选区实例](stage-window.svg) · [比较两档 IoU 下的收益范围](stage-hits.svg)
 
 ## 2026-12-24 · Q9 局部放大与跨尺度融合
 

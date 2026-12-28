@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="442" viewBox="0 0 1080 442" role="img" aria-labelledby="heading detail">
+<title id="heading">两次都检出更多小目标的图像占比</title><desc id="detail">按原图有效小目标数分组。同一张图在 H1、H2 下都净增命中才计入有色部分。</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1080" height="442" rx="18" fill="#f5f8fb"/>
+<text x="36" y="48" font-size="28" fill="#102d48" font-weight="700" text-anchor="start">两次都检出更多小目标的图像占比</text>
+<text x="1044" y="47" font-size="20" fill="#48617a" font-weight="400" text-anchor="end">Q9-D  对比  全图 640</text>
+<text x="36" y="124" font-size="21" fill="#102d48" font-weight="700" text-anchor="start">含小目标的图像</text>
+<text x="36" y="155" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">524 张</text>
+<text x="285" y="111" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">IoU ≥ 0.50</text>
+<rect x="419" y="94" width="422" height="19" rx="4" fill="#dbe4ed"/>
+<rect x="419" y="94" width="328.58" height="19" rx="4" fill="#00796c"/>
+<text x="865" y="111" font-size="19" fill="#102d48" font-weight="400" text-anchor="start">408 张</text>
+<text x="1040" y="112" font-size="22" fill="#00796c" font-weight="700" text-anchor="end">77.9%</text>
+<text x="285" y="148" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">IoU ≥ 0.75</text>
+<rect x="419" y="131" width="422" height="19" rx="4" fill="#dbe4ed"/>
+<rect x="419" y="131" width="261.74" height="19" rx="4" fill="#356299"/>
+<text x="865" y="148" font-size="19" fill="#102d48" font-weight="400" text-anchor="start">325 张</text>
+<text x="1040" y="149" font-size="22" fill="#356299" font-weight="700" text-anchor="end">62.0%</text>
+<rect x="36" y="174" width="1008" height="1" rx="0" fill="#ccd9e3"/>
+<text x="36" y="230" font-size="21" fill="#102d48" font-weight="700" text-anchor="start">密集图  ·  至少 67 个</text>
+<text x="36" y="261" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">137 张</text>
+<text x="285" y="217" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">IoU ≥ 0.50</text>
+<rect x="419" y="200" width="422" height="19" rx="4" fill="#dbe4ed"/>
+<rect x="419" y="200" width="397.36" height="19" rx="4" fill="#00796c"/>
+<text x="865" y="217" font-size="19" fill="#102d48" font-weight="400" text-anchor="start">129 张</text>
+<text x="1040" y="218" font-size="22" fill="#00796c" font-weight="700" text-anchor="end">94.2%</text>
+<text x="285" y="254" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">IoU ≥ 0.75</text>
+<rect x="419" y="237" width="422" height="19" rx="4" fill="#dbe4ed"/>
+<rect x="419" y="237" width="341.91" height="19" rx="4" fill="#356299"/>
+<text x="865" y="254" font-size="19" fill="#102d48" font-weight="400" text-anchor="start">111 张</text>
+<text x="1040" y="255" font-size="22" fill="#356299" font-weight="700" text-anchor="end">81.0%</text>
+<rect x="36" y="280" width="1008" height="1" rx="0" fill="#ccd9e3"/>
+<text x="36" y="336" font-size="21" fill="#102d48" font-weight="700" text-anchor="start">其余图  ·  1–66 个</text>
+<text x="36" y="367" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">387 张</text>
+<text x="285" y="323" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">IoU ≥ 0.50</text>
+<rect x="419" y="306" width="422" height="19" rx="4" fill="#dbe4ed"/>
+<rect x="419" y="306" width="304.23" height="19" rx="4" fill="#00796c"/>
+<text x="865" y="323" font-size="19" fill="#102d48" font-weight="400" text-anchor="start">279 张</text>
+<text x="1040" y="324" font-size="22" fill="#00796c" font-weight="700" text-anchor="end">72.1%</text>
+<text x="285" y="360" font-size="19" fill="#48617a" font-weight="400" text-anchor="start">IoU ≥ 0.75</text>
+<rect x="419" y="343" width="422" height="19" rx="4" fill="#dbe4ed"/>
+<rect x="419" y="343" width="233.35" height="19" rx="4" fill="#356299"/>
+<text x="865" y="360" font-size="19" fill="#102d48" font-weight="400" text-anchor="start">214 张</text>
+<text x="1040" y="361" font-size="22" fill="#356299" font-weight="700" text-anchor="end">55.3%</text>
+<text x="36" y="413" font-size="18" fill="#48617a" font-weight="400" text-anchor="start">各行从 0 到 100%。灰色部分包括命中数持平、减少或两个种子变化方向不同的图像。</text>
+</svg>
